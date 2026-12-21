@@ -20,11 +20,11 @@
 | **单提交 BoltDB 写次数 / `fsmTarget` 同步阻塞** | 3.694 次 / 46,694 ms | **0.293 次 / 0.0 ms** | **-12.61× / -100%** |
 | **单元测试与 3 节点 Leader 硬崩溃容灾** | — | **18/18 Go 包 PASS · 0 条写入丢失** | **三节点比特级强一致** |
 
-![rqlite四阶段消融实验吞吐量对比](./charts/fig1_ablation_throughput.png)
+![rqlite 3节点性能优化概览](./charts/simple_fig2_perf_overview.png)
 
 ---
 
-## 课程实验报告（大连理工大学学术规范排版，17 页）
+## 课程实验报告（精简清晰版，9 页）
 
 - **Word 可编辑版**：[大连理工大学_rqlite分布式数据库性能优化实验报告_李从斌.docx](./大连理工大学_rqlite分布式数据库性能优化实验报告_李从斌.docx)
 - **PDF 提交/打印版**：[大连理工大学_rqlite分布式数据库性能优化实验报告_李从斌.pdf](./大连理工大学_rqlite分布式数据库性能优化实验报告_李从斌.pdf)
@@ -36,9 +36,9 @@
 
 ```text
 rqlite-perf-opt/
-├── 大连理工大学_rqlite分布式数据库性能优化实验报告_李从斌.docx  # 17 页正式学术排版报告 (Word)
-├── 大连理工大学_rqlite分布式数据库性能优化实验报告_李从斌.pdf   # 17 页正式学术排版报告 (PDF)
-├── REPORT.md                         # 完整 Markdown 实验与实证报告（含 8 张 300-DPI 图表）
+├── 大连理工大学_rqlite分布式数据库性能优化实验报告_李从斌.docx  # 9 页精简课程实验报告 (Word)
+├── 大连理工大学_rqlite分布式数据库性能优化实验报告_李从斌.pdf   # 9 页精简课程实验报告 (PDF)
+├── REPORT.md                         # 精简 Markdown 实验报告
 ├── README.md                         # 项目总览与一键复现指南
 ├── rqlite/                           # 优化后的 rqlite v10.10.2 完整源码（25 文件，+2,376/-180 LOC）
 ├── patches/                          # 4 份分阶段增量补丁 + 1 份总补丁（UTF-8 LF unified diff）
@@ -56,11 +56,10 @@ rqlite-perf-opt/
 │   ├── ablation_summary.json / .csv
 │   ├── failover_verification.json
 │   └── tracing/{baseline,optimized,before_after_trace_comparison.json}
-├── charts/                           # 8 张 300-DPI 论文级架构图、遥测图与实验数据图
-└── scripts/                          # 图表生成与大工模板 Word/PDF 自动构建脚本
-    ├── generate_svg_diagrams.py
-    ├── generate_charts.py
-    └── build_dut_report.py
+├── charts/                           # 实验架构图、容灾示意图与性能对比图
+└── scripts/                          # 图表生成与 Word/PDF 报告构建脚本
+    ├── generate_clean_charts.py
+    └── build_human_dut_report.py
 ```
 
 > 注：本地便携工具链（`.tools/`）、编译产出的 `.exe` 二进制（`bin/`）、压测临时数据目录（`bench/data_run/`）及 40+ MB 原始 `.trace` 二进制流已通过 `.gitignore` 排除，克隆后可直接用 Go（`CGO_ENABLED=1` + GCC）从源码一键重建。
