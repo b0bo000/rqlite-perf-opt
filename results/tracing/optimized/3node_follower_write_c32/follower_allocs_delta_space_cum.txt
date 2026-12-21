@@ -1,0 +1,37 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: alloc_space
+Time: 2026-12-20 01:48:24 CST
+Showing nodes accounting for 5.50MB, 10.59% of 51.96MB total
+Showing top 30 nodes out of 251
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%    22.99MB 44.25%  net/http.(*conn).serve
+         0     0%     0%    20.72MB 39.88%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0%     0%    17.99MB 34.62%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0%     0%    17.99MB 34.62%  net/http.serverHandler.ServeHTTP
+    0.50MB  0.96%  0.96%    14.01MB 26.97%  github.com/rqlite/rqlite/v10/http.(*Service).execute
+         0     0%  0.96%    14.01MB 26.97%  github.com/rqlite/rqlite/v10/http.(*Service).handleExecute
+         0     0%  0.96%    10.63MB 20.47%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0%  0.96%    10.10MB 19.44%  github.com/hashicorp/raft.(*Raft).runFSM.func2 (inline)
+         0     0%  0.96%    10.10MB 19.44%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).Process
+         0     0%  0.96%    10.10MB 19.44%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).ProcessCommand
+         0     0%  0.96%    10.10MB 19.44%  github.com/rqlite/rqlite/v10/store.(*FSM).ApplyBatch
+         0     0%  0.96%    10.10MB 19.44%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply
+         0     0%  0.96%    10.10MB 19.44%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply.func2
+         0     0%  0.96%    10.10MB 19.44%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApplyBatch
+         0     0%  0.96%     9.04MB 17.40%  github.com/hashicorp/raft.(*Raft).appendEntries
+         0     0%  0.96%     9.04MB 17.40%  github.com/hashicorp/raft.(*Raft).processRPC
+         0     0%  0.96%     9.04MB 17.40%  github.com/hashicorp/raft.(*Raft).run
+         0     0%  0.96%     9.04MB 17.40%  github.com/hashicorp/raft.(*Raft).runFollower
+         0     0%  0.96%     8.54MB 16.43%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0%  0.96%     8.54MB 16.43%  github.com/rqlite/raft-boltdb/v2.(*BoltStore).StoreLogs
+         0     0%  0.96%     8.01MB 15.42%  github.com/rqlite/rqlite/v10/http.ParseRequest
+         0     0%  0.96%     7.60MB 14.63%  github.com/rqlite/rqlite/v10/command.UnmarshalExecuteBatch
+       5MB  9.62% 10.59%     6.50MB 12.52%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand
+         0     0% 10.59%     6.50MB 12.52%  github.com/hashicorp/raft.(*NetworkTransport).handleConn
+         0     0% 10.59%     6.10MB 11.74%  github.com/rqlite/rqlite/v10/command.gzUncompress
+         0     0% 10.59%     6.03MB 11.61%  go.etcd.io/bbolt.(*Tx).Commit
+         0     0% 10.59%     5.01MB  9.65%  encoding/json.(*Decoder).Decode
+         0     0% 10.59%     4.53MB  8.72%  go.etcd.io/bbolt.(*Bucket).spill
+         0     0% 10.59%     4.51MB  8.68%  encoding/json/v2.Unmarshal
+         0     0% 10.59%     4.51MB  8.68%  encoding/json/v2.makeInterfaceArshaler.func2

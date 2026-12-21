@@ -1,0 +1,24 @@
+﻿Main binary filename not available.
+Type: delay
+Active filters:
+   focus=rqlite|hashicorp/raft|bbolt|sqlite|database/sql|net/http\.\(\*conn\)\.serv…
+Showing nodes accounting for 29.87s, 100% of 29.87s total
+Dropped 29 nodes (cum <= 0.15s)
+      flat  flat%   sum%        cum   cum%
+    29.87s   100%   100%     29.87s   100%  internal/poll.(*FD).execIO
+         0     0%   100%     16.04s 53.68%  internal/poll.(*FD).Accept
+         0     0%   100%     16.04s 53.68%  internal/poll.(*FD).acceptOne
+         0     0%   100%     16.04s 53.68%  net.(*TCPListener).Accept
+         0     0%   100%     16.04s 53.68%  net.(*TCPListener).accept
+         0     0%   100%     16.04s 53.68%  net.(*netFD).accept
+         0     0%   100%     13.84s 46.32%  internal/poll.(*FD).Read
+         0     0%   100%     13.84s 46.32%  net.(*conn).Read
+         0     0%   100%     13.84s 46.32%  net.(*netFD).Read
+         0     0%   100%      8.02s 26.84%  github.com/rqlite/rqlite/v10/tcp.(*Mux).Serve
+         0     0%   100%      8.02s 26.84%  github.com/rqlite/rqlite/v10/http.(*Service).Start.func2
+         0     0%   100%      8.02s 26.84%  net/http.(*Server).Serve
+         0     0%   100%      7.24s 24.22%  bufio.(*Reader).ReadByte
+         0     0%   100%      7.24s 24.22%  bufio.(*Reader).fill
+         0     0%   100%      7.24s 24.22%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand
+         0     0%   100%      7.24s 24.22%  github.com/hashicorp/raft.(*NetworkTransport).handleConn
+         0     0%   100%      6.55s 21.94%  github.com/rqlite/rqlite/v10/tcp/pool.(*idleConn).watch

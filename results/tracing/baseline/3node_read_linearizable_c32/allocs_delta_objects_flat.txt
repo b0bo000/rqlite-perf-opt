@@ -1,0 +1,33 @@
+﻿File: rqlited-baseline.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-baseline.exe2026-12-20 00:12:15.9221299 +0800 CST
+Type: alloc_objects
+Time: 2026-12-20 00:34:07 CST
+Showing nodes accounting for 15443384, 59.66% of 25885108 total
+Dropped 155 nodes (cum <= 129425)
+Showing top 25 nodes out of 170
+      flat  flat%   sum%        cum   cum%
+   1675618  6.47%  6.47%    1675618  6.47%  github.com/rqlite/rqlite/v10/db.normalizeRowParameters
+   1245201  4.81% 11.28%    1245201  4.81%  github.com/rqlite/go-sqlite3._Cfunc_GoString (inline)
+   1114130  4.30% 15.59%    1114130  4.30%  reflect.unsafe_New
+   1031760  3.99% 19.57%    1031760  3.99%  net/textproto.readMIMEHeader
+    777023  3.00% 22.58%    9027386 34.87%  github.com/rqlite/rqlite/v10/db.(*Conn).queryStmt
+    727500  2.81% 25.39%    1087953  4.20%  database/sql.rowsColumnInfoSetupConnLocked
+    720906  2.79% 28.17%     720906  2.79%  database/sql.(*Rows).close
+    712722  2.75% 30.92%    1382298  5.34%  github.com/rqlite/go-sqlite3.(*SQLiteConn).RegisterFunc
+    688145  2.66% 33.58%     688145  2.66%  github.com/rqlite/rqlite/v10/command/encoding.NewValuesFromQueryValues
+    688134  2.66% 36.24%    2790764 10.78%  github.com/rqlite/rqlite/v10/http.ParseRequest
+    596101  2.30% 38.54%     923816  3.57%  time.NewTimer
+    524295  2.03% 40.57%    1491454  5.76%  github.com/rqlite/go-sqlite3.(*SQLiteRows).readStepResult
+    507913  1.96% 42.53%     507913  1.96%  github.com/rqlite/rqlite/v10/db.parametersToValues
+    491568  1.90% 44.43%     589873  2.28%  net/textproto.MIMEHeader.Add
+    439104  1.70% 46.13%     439104  1.70%  internal/bytealg.MakeNoZero
+    409606  1.58% 47.71%     409606  1.58%  encoding/json/jsontext.(*stateMachine).pushArray (inline)
+    397918  1.54% 49.25%    1396500  5.39%  github.com/hashicorp/raft.(*Raft).heartbeat
+    366414  1.42% 50.66%    2287400  8.84%  github.com/rqlite/go-sqlite3.(*SQLiteDriver).Open
+    359611  1.39% 52.05%     359611  1.39%  net/http.Header.Clone
+    351101  1.36% 53.41%     351101  1.36%  github.com/rqlite/go-sqlite3._Cfunc_GoStringN (inline)
+    349529  1.35% 54.76%    2605095 10.06%  github.com/rqlite/rqlite/v10/command/encoding.(*Encoder).marshal
+    327715  1.27% 56.02%     327715  1.27%  time.newTimer
+    327684  1.27% 57.29%     327684  1.27%  net/url.parseQuery
+    318770  1.23% 58.52%     318770  1.23%  github.com/rqlite/go-sqlite3.(*SQLiteConn).prepare
+    294916  1.14% 59.66%    2971505 11.48%  github.com/rqlite/rqlite/v10/db.(*pool).acquire

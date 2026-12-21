@@ -1,0 +1,32 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: alloc_space
+Time: 2026-12-20 01:48:24 CST
+Showing nodes accounting for 56.87MB, 86.32% of 65.88MB total
+Showing top 25 nodes out of 194
+      flat  flat%   sum%        cum   cum%
+   10.88MB 16.51% 16.51%    22.95MB 34.83%  github.com/klauspost/compress/flate.NewWriter (inline)
+   10.76MB 16.33% 32.85%    10.76MB 16.33%  github.com/klauspost/compress/flate.(*fastGen).addBlock
+    7.40MB 11.24% 44.08%     7.40MB 11.24%  github.com/klauspost/compress/flate.newFastEnc (inline)
+    2.66MB  4.04% 48.12%    12.07MB 18.32%  github.com/klauspost/compress/flate.(*compressor).init
+    2.02MB  3.06% 51.18%     2.02MB  3.06%  go.etcd.io/bbolt/internal/common.ReadInodeFromPage
+    2.01MB  3.05% 54.22%     2.01MB  3.05%  github.com/klauspost/compress/flate.newHuffmanEncoder (inline)
+       2MB  3.04% 57.26%        2MB  3.04%  google.golang.org/protobuf/internal/impl.consumeStringValidateUTF8
+    1.72MB  2.61% 59.87%     1.72MB  2.61%  runtime/pprof.StartCPUProfile
+    1.55MB  2.35% 62.22%     1.55MB  2.35%  github.com/klauspost/compress/flate.(*dictDecoder).init
+    1.51MB  2.30% 64.52%     1.51MB  2.30%  bytes.Clone
+    1.50MB  2.28% 66.80%     3.50MB  5.31%  github.com/rqlite/rqlite/v10/cluster.(*Service).handleConn
+    1.50MB  2.28% 69.08%     1.50MB  2.28%  runtime/pprof.allFrames
+    1.50MB  2.28% 71.35%     1.50MB  2.28%  reflect.unsafe_New
+       1MB  1.52% 72.88%        1MB  1.52%  go.etcd.io/bbolt.(*Tx).writeMeta
+       1MB  1.52% 74.40%        1MB  1.52%  google.golang.org/protobuf/internal/impl.consumeBytesNoZero
+       1MB  1.52% 75.91%        1MB  1.52%  github.com/rqlite/rqlite/v10/http.NewResponse
+       1MB  1.52% 77.43%        1MB  1.52%  context.withCancel
+       1MB  1.52% 78.95%        2MB  3.04%  github.com/rqlite/rqlite/v10/db.(*Conn).executeStmt
+       1MB  1.52% 80.47%        1MB  1.52%  github.com/rqlite/rqlite/v10/db.parametersToValues
+       1MB  1.52% 81.99%        1MB  1.52%  google.golang.org/protobuf/internal/impl.pointer.AppendPointerSlice
+    0.67MB  1.02% 83.01%     0.67MB  1.02%  compress/flate.(*fastGen).addBlock
+    0.64MB  0.97% 83.98%     0.64MB  0.97%  compress/flate.NewWriter
+    0.53MB  0.81% 84.79%     0.53MB  0.81%  os.init.func1
+    0.51MB  0.77% 85.55%     0.51MB  0.77%  go.etcd.io/bbolt.(*node).put
+    0.50MB  0.77% 86.32%    34.21MB 51.93%  github.com/rqlite/rqlite/v10/command.(*RequestMarshaler).MarshalExecuteBatch

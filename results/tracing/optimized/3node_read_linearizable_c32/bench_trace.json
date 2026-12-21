@@ -1,0 +1,38 @@
+{
+  "name": "3node_read_linearizable_c32_trace",
+  "mode": "read_linearizable",
+  "urls": [
+    "http://127.0.0.1:14005"
+  ],
+  "concurrency": 32,
+  "warmup_seconds": 1,
+  "duration_seconds": 6,
+  "timestamp": "2026-12-19T17:48:23Z",
+  "total_requests": 194193,
+  "success_count": 194193,
+  "error_count": 0,
+  "qps": 32365.5,
+  "effective_stmts_per_sec": 32365.5,
+  "latency": {
+    "count": 194193,
+    "min_ms": 0,
+    "avg_ms": 0.984,
+    "p50_ms": 0.999,
+    "p90_ms": 1.502,
+    "p95_ms": 2.003,
+    "p99_ms": 3.999,
+    "p999_ms": 8,
+    "max_ms": 22
+  },
+  "per_second_qps": [
+    29852,
+    31464,
+    35318,
+    34018,
+    30627,
+    32914
+  ],
+  "served_by_counts": {
+    "127.0.0.1:14005": 194193
+  }
+}

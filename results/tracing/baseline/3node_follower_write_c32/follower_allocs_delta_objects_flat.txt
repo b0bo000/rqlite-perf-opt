@@ -1,0 +1,33 @@
+﻿File: rqlited-baseline.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-baseline.exe2026-12-20 00:12:15.9221299 +0800 CST
+Type: alloc_objects
+Time: 2026-12-20 00:34:21 CST
+Showing nodes accounting for 231676, 98.88% of 234306 total
+Dropped 63 nodes (cum <= 1171)
+Showing top 25 nodes out of 125
+      flat  flat%   sum%        cum   cum%
+     32770 13.99% 13.99%      92846 39.63%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand
+     32768 13.99% 27.97%      32768 13.99%  github.com/hashicorp/raft.(*NetworkTransport).EncodePeer
+     32768 13.99% 41.96%      32768 13.99%  google.golang.org/protobuf/internal/impl.consumeStringValidateUTF8
+     19662  8.39% 50.35%      19662  8.39%  github.com/rqlite/rqlite/v10/http.makeParameter
+     16386  6.99% 57.34%      16386  6.99%  reflect.unsafe_New
+     16384  6.99% 64.33%      16384  6.99%  github.com/hashicorp/go-metrics.(*Metrics).allowMetric
+     10923  4.66% 69.00%      10923  4.66%  github.com/rqlite/rqlite/v10/command/encoding.noEscapeEncode
+     10923  4.66% 73.66%      10923  4.66%  go.etcd.io/bbolt.(*Cursor).search
+      8192  3.50% 77.15%      51884 22.14%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).Process
+      8192  3.50% 80.65%       8192  3.50%  go.etcd.io/bbolt.(*Tx).init
+      6554  2.80% 83.45%       6554  2.80%  context.withCancel
+      5462  2.33% 85.78%       5462  2.33%  github.com/rqlite/rqlite/v10/db.(*Conn).executeStmt
+      5461  2.33% 88.11%       5461  2.33%  github.com/rqlite/rqlite/v10/http.newStatement
+      4681  2.00% 90.11%       4681  2.00%  encoding/json/v2.JoinOptions
+      4681  2.00% 92.10%       4681  2.00%  go.etcd.io/bbolt.(*node).splitTwo
+      3641  1.55% 93.66%       4081  1.74%  go.etcd.io/bbolt.(*Bucket).node
+      2521  1.08% 94.73%       2521  1.08%  syscall.Getenv
+      2341     1% 95.73%      10533  4.50%  go.etcd.io/bbolt.(*DB).beginRWTx
+      1638   0.7% 96.43%       3127  1.33%  net/http.readRequestLimit
+      1489  0.64% 97.07%       1489  0.64%  google.golang.org/protobuf/proto.MarshalOptions.marshal
+      1489  0.64% 97.70%       1489  0.64%  net/http.Header.Clone
+      1489  0.64% 98.34%       1489  0.64%  net/textproto.readMIMEHeader
+      1261  0.54% 98.88%       1261  0.54%  bytes.growSlice
+         0     0% 98.88%       1261  0.54%  bytes.(*Buffer).Write
+         0     0% 98.88%       1261  0.54%  bytes.(*Buffer).grow

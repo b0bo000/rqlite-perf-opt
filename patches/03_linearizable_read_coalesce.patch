@@ -1,0 +1,864 @@
+--- a/store/command_processor.go
++++ b/store/command_processor.go
+@@ -31,17 +31,26 @@
+ 
+ // CommandProcessor processes commands by applying them to the underlying database.
+ type CommandProcessor struct {
+-	logger  *log.Logger
+-	decMgmr *chunking.DechunkerManager
++	logger    *log.Logger
++	decMgmr   *chunking.DechunkerManager
++	skipQuery func() bool
+ }
+ 
+ // NewCommandProcessor returns a new instance of CommandProcessor.
+ func NewCommandProcessor(logger *log.Logger, dm *chunking.DechunkerManager) *CommandProcessor {
+ 	return &CommandProcessor{
+ 		logger:  logger,
+-		decMgmr: dm}
++		decMgmr: dm,
++	}
+ }
+ 
++// SetSkipQuery configures an optional predicate that, when returning true,
++// allows COMMAND_TYPE_QUERY entries to skip local SQLite execution (e.g. on
++// followers that will discard the query result).
++func (c *CommandProcessor) SetSkipQuery(fn func() bool) {
++	c.skipQuery = fn
++}
++
+ // Process processes the given command against the given database.
+ // A non-nil error means the command could not safely be applied and the caller
+ // must stop applying commands. The other return values must not be used in that
+@@ -58,6 +67,10 @@
+ func (c *CommandProcessor) ProcessCommand(cmd *proto.Command, db *sql.SwappableDB) (*proto.Command, bool, any, error) {
+ 	switch cmd.Type {
+ 	case proto.Command_COMMAND_TYPE_QUERY:
++		if c.skipQuery != nil && c.skipQuery() {
++			stats.Add(numFollowerStrongQueriesSkipped, 1)
++			return cmd, false, &fsmQueryResponse{}, nil
++		}
+ 		var qr proto.QueryRequest
+ 		if err := command.UnmarshalSubCommand(cmd, &qr); err != nil {
+ 			return cmd, false, nil, fmt.Errorf("failed to unmarshal query subcommand: %w", err)
+--- /dev/null
++++ b/store/read_index.go
+@@ -0,0 +1,145 @@
++package store
++
++import (
++	"context"
++	"fmt"
++	"sync"
++	"time"
++)
++
++type readIndexResult struct {
++	readIndex uint64
++	preTerm   uint64
++	postTerm  uint64
++	err       error
++}
++
++type readIndexWaiter struct {
++	done chan readIndexResult
++}
++
++// readIndexCoalescer implements a provably linearizable Two-Phase (Active + Pending)
++// ReadIndex coalescer for Raft linearizable reads.
++//
++// Invariant: a reader arriving while an active VerifyLeader round is already in
++// flight NEVER joins the active round; it joins the pending slice. Only after
++// the active round finishes is pending promoted to the next active round, and
++// only THEN are CurrentTerm() and CommitIndex() sampled before executing a
++// single VerifyLeader() heartbeat round for the entire promoted batch. Because
++// every reader in the promoted batch was invoked strictly before CommitIndex()
++// was sampled and before VerifyLeader() confirmed quorum leadership, every
++// write that completed prior to any reader's invocation is guaranteed to have
++// Raft log index <= readIndex.
++type readIndexCoalescer struct {
++	store *Store
++
++	mu      sync.Mutex
++	closed  bool
++	active  bool
++	pending []*readIndexWaiter
++}
++
++func newReadIndexCoalescer(s *Store) *readIndexCoalescer {
++	return &readIndexCoalescer{store: s}
++}
++
++// Close marks the coalescer closed and wakes any queued pending waiters with ErrNotOpen.
++func (rc *readIndexCoalescer) Close() {
++	rc.mu.Lock()
++	rc.closed = true
++	pending := rc.pending
++	rc.pending = nil
++	rc.mu.Unlock()
++
++	for _, w := range pending {
++		w.done <- readIndexResult{err: ErrNotOpen}
++	}
++}
++
++// ReadIndex obtains a linearizable readIndex and the Raft terms sampled before
++// and after VerifyLeader. When idle, it executes immediately on the caller's
++// goroutine with zero added delay. Under concurrency, arriving readers coalesce
++// into the next VerifyLeader round.
++func (rc *readIndexCoalescer) ReadIndex(ctx context.Context, timeout time.Duration) (uint64, uint64, uint64, error) {
++	rc.mu.Lock()
++	if rc.closed {
++		rc.mu.Unlock()
++		return 0, 0, 0, ErrNotOpen
++	}
++
++	// Zero-wait fast path when no VerifyLeader round is in flight.
++	if !rc.active && len(rc.pending) == 0 {
++		rc.active = true
++		rc.mu.Unlock()
++
++		res := rc.execRound(1)
++
++		rc.mu.Lock()
++		if rc.closed || len(rc.pending) == 0 {
++			rc.active = false
++			rc.mu.Unlock()
++		} else {
++			next := rc.pending
++			rc.pending = nil
++			rc.mu.Unlock()
++			go rc.runLoop(next)
++		}
++		return res.readIndex, res.preTerm, res.postTerm, res.err
++	}
++
++	// A VerifyLeader round is already active: enroll in the next phase (pending).
++	w := &readIndexWaiter{done: make(chan readIndexResult, 1)}
++	rc.pending = append(rc.pending, w)
++	rc.mu.Unlock()
++
++	timer := time.NewTimer(timeout)
++	defer timer.Stop()
++
++	select {
++	case res := <-w.done:
++		return res.readIndex, res.preTerm, res.postTerm, res.err
++	case <-ctx.Done():
++		return 0, 0, 0, ctx.Err()
++	case <-timer.C:
++		return 0, 0, 0, fmt.Errorf("timeout waiting for leader verification: %w", ErrWaitForFSMTimeout)
++	}
++}
++
++func (rc *readIndexCoalescer) runLoop(batch []*readIndexWaiter) {
++	for {
++		res := rc.execRound(len(batch))
++		for _, w := range batch {
++			w.done <- res
++		}
++
++		rc.mu.Lock()
++		if rc.closed || len(rc.pending) == 0 {
++			rc.active = false
++			rc.mu.Unlock()
++			return
++		}
++		batch = rc.pending
++		rc.pending = nil
++		rc.mu.Unlock()
++	}
++}
++
++func (rc *readIndexCoalescer) execRound(batchLen int) readIndexResult {
++	s := rc.store
++	stats.Add(numVerifyLeaderBatches, 1)
++	stats.Add(numVerifyLeaderCoalesced, int64(batchLen))
++
++	// Sample term and commit index strictly AFTER all waiters in this batch
++	// were enqueued, then confirm quorum leadership via one VerifyLeader round.
++	preTerm := s.raft.CurrentTerm()
++	readIndex := s.raft.CommitIndex()
++	if err := s.VerifyLeader(); err != nil {
++		return readIndexResult{err: err}
++	}
++	postTerm := s.raft.CurrentTerm()
++	return readIndexResult{
++		readIndex: readIndex,
++		preTerm:   preTerm,
++		postTerm:  postTerm,
++	}
++}
+--- /dev/null
++++ b/store/read_index_test.go
+@@ -0,0 +1,358 @@
++package store
++
++import (
++	"context"
++	"expvar"
++	"fmt"
++	"sync"
++	"sync/atomic"
++	"testing"
++	"time"
++
++	"github.com/rqlite/rqlite/v10/command/proto"
++)
++
++func Test_ReadIndex_CoalescingAndLinearizability_3Node(t *testing.T) {
++	s0, ln0 := mustNewStore(t)
++	defer ln0.Close()
++	if err := s0.Open(); err != nil {
++		t.Fatalf("open s0: %s", err)
++	}
++	defer s0.Close(true)
++	if err := s0.Bootstrap(NewServer(s0.ID(), s0.Addr(), true)); err != nil {
++		t.Fatalf("bootstrap s0: %s", err)
++	}
++	if _, err := s0.WaitForLeader(10 * time.Second); err != nil {
++		t.Fatalf("s0 leader: %s", err)
++	}
++
++	s1, ln1 := mustNewStore(t)
++	defer ln1.Close()
++	if err := s1.Open(); err != nil {
++		t.Fatalf("open s1: %s", err)
++	}
++	defer s1.Close(true)
++	if err := s0.Join(joinRequest(s1.ID(), s1.Addr(), true)); err != nil {
++		t.Fatalf("join s1: %s", err)
++	}
++	if _, err := s1.WaitForLeader(10 * time.Second); err != nil {
++		t.Fatalf("s1 leader: %s", err)
++	}
++
++	s2, ln2 := mustNewStore(t)
++	defer ln2.Close()
++	if err := s2.Open(); err != nil {
++		t.Fatalf("open s2: %s", err)
++	}
++	defer s2.Close(true)
++	if err := s0.Join(joinRequest(s2.ID(), s2.Addr(), true)); err != nil {
++		t.Fatalf("join s2: %s", err)
++	}
++	if _, err := s2.WaitForLeader(10 * time.Second); err != nil {
++		t.Fatalf("s2 leader: %s", err)
++	}
++
++	_, _, err := s0.Execute(context.Background(), executeRequestFromStrings([]string{
++		"CREATE TABLE counter (id INT PRIMARY KEY, v INT)",
++		"INSERT INTO counter VALUES (1, 0)",
++	}, false, true))
++	if err != nil {
++		t.Fatalf("setup failed: %s", err)
++	}
++
++	// Warm up strongReadTerm with the first linearizable read (which upgrades to STRONG once).
++	warmQR := queryRequestFromString("SELECT v FROM counter WHERE id = 1", false, false, false)
++	warmQR.Level = proto.ConsistencyLevel_LINEARIZABLE
++	if _, _, _, err := s0.Query(context.Background(), warmQR); err != nil {
++		t.Fatalf("warmup linearizable query failed: %s", err)
++	}
++
++	batchesBefore := stats.Get(numVerifyLeaderBatches).(*expvar.Int).Value()
++	coalescedBefore := stats.Get(numVerifyLeaderCoalesced).(*expvar.Int).Value()
++
++	// Real-time linearizability invariant:
++	// Any write v = k that has completed before a linearizable read is invoked
++	// MUST be visible to that read (got >= minAllowed).
++	var committedVal atomic.Int64
++	var stopWriters atomic.Bool
++	var errMu sync.Mutex
++	var firstErr error
++	setErr := func(e error) {
++		errMu.Lock()
++		if firstErr == nil {
++			firstErr = e
++		}
++		errMu.Unlock()
++	}
++
++	var writerWG sync.WaitGroup
++	writerWG.Add(1)
++	go func() {
++		defer writerWG.Done()
++		for k := int64(1); k <= 25 && !stopWriters.Load(); k++ {
++			er := executeRequestFromString(fmt.Sprintf("UPDATE counter SET v = %d WHERE id = 1", k), false, true)
++			if _, _, err := s0.Execute(context.Background(), er); err != nil {
++				setErr(fmt.Errorf("write %d failed: %w", k, err))
++				return
++			}
++			committedVal.Store(k)
++		}
++	}()
++
++	const numReaders = 32
++	const readsPerReader = 20
++	var readerWG sync.WaitGroup
++	readerWG.Add(numReaders)
++	for r := 0; r < numReaders; r++ {
++		go func(id int) {
++			defer readerWG.Done()
++			var lastSeen int64
++			for i := 0; i < readsPerReader; i++ {
++				minAllowed := committedVal.Load()
++				qr := queryRequestFromString("SELECT v FROM counter WHERE id = 1", false, false, false)
++				qr.Level = proto.ConsistencyLevel_LINEARIZABLE
++				rows, lvl, _, err := s0.Query(context.Background(), qr)
++				if err != nil {
++					setErr(fmt.Errorf("reader %d iter %d failed: %w", id, i, err))
++					return
++				}
++				if lvl != proto.ConsistencyLevel_LINEARIZABLE {
++					setErr(fmt.Errorf("reader %d iter %d expected LINEARIZABLE, got %v", id, i, lvl))
++					return
++				}
++				got := rows[0].Values[0].Parameters[0].GetI()
++				if got < minAllowed {
++					setErr(fmt.Errorf("LINEARIZABILITY VIOLATION reader %d iter %d: got %d < committed %d", id, i, got, minAllowed))
++					return
++				}
++				if got < lastSeen {
++					setErr(fmt.Errorf("MONOTONIC READ VIOLATION reader %d iter %d: got %d < lastSeen %d", id, i, got, lastSeen))
++					return
++				}
++				lastSeen = got
++			}
++		}(r)
++	}
++
++	readerWG.Wait()
++	stopWriters.Store(true)
++	writerWG.Wait()
++
++	if firstErr != nil {
++		t.Fatal(firstErr)
++	}
++
++	batches := stats.Get(numVerifyLeaderBatches).(*expvar.Int).Value() - batchesBefore
++	coalesced := stats.Get(numVerifyLeaderCoalesced).(*expvar.Int).Value() - coalescedBefore
++	if coalesced != numReaders*readsPerReader {
++		t.Fatalf("expected %d coalesced reads, got %d", numReaders*readsPerReader, coalesced)
++	}
++	if batches >= coalesced {
++		t.Fatalf("expected VerifyLeader coalescing (batches=%d, coalesced=%d)", batches, coalesced)
++	}
++	t.Logf("3-node ReadIndex coalescing: %d linearizable reads in %d VerifyLeader rounds (avg %.2f reads/round)",
++		coalesced, batches, float64(coalesced)/float64(batches))
++
++	// Follower linearizable read must return ErrNotLeader cleanly.
++	qrF := queryRequestFromString("SELECT v FROM counter WHERE id = 1", false, false, false)
++	qrF.Level = proto.ConsistencyLevel_LINEARIZABLE
++	if _, _, _, err := s1.Query(context.Background(), qrF); err != ErrNotLeader {
++		t.Fatalf("expected ErrNotLeader on follower linearizable read, got %v", err)
++	}
++}
++
++func Test_ReadIndex_ContextCancelAndUnsubscribe(t *testing.T) {
++	s, ln := mustNewStore(t)
++	defer ln.Close()
++	if err := s.Open(); err != nil {
++		t.Fatalf("open: %s", err)
++	}
++	defer s.Close(true)
++	if err := s.Bootstrap(NewServer(s.ID(), s.Addr(), true)); err != nil {
++		t.Fatalf("bootstrap: %s", err)
++	}
++	if _, err := s.WaitForLeader(10 * time.Second); err != nil {
++		t.Fatalf("leader: %s", err)
++	}
++
++	// Verify canceled context while waiting on pending ReadIndex returns context.Canceled promptly.
++	rc := s.readIndexCoalescer
++	rc.mu.Lock()
++	rc.active = true
++	rc.mu.Unlock()
++
++	ctx, cancel := context.WithCancel(context.Background())
++	errCh := make(chan error, 1)
++	go func() {
++		_, _, _, err := rc.ReadIndex(ctx, 5*time.Second)
++		errCh <- err
++	}()
++
++	time.Sleep(10 * time.Millisecond)
++	cancel()
++	select {
++	case err := <-errCh:
++		if err != context.Canceled {
++			t.Fatalf("expected context.Canceled, got %v", err)
++		}
++	case <-time.After(2 * time.Second):
++		t.Fatal("timed out waiting for canceled ReadIndex")
++	}
++
++	rc.mu.Lock()
++	rc.active = false
++	rc.pending = nil
++	rc.mu.Unlock()
++
++	// Verify fsmTarget.Unsubscribe cleans up subscribers on timeout (no subscriber leak!).
++	s.strongReadTerm.Store(s.raft.CurrentTerm())
++	ch := s.fsmTarget.Subscribe(s.fsmIdx.Load() + 1000)
++	if s.fsmTarget.Len() != 1 {
++		t.Fatalf("expected 1 subscriber, got %d", s.fsmTarget.Len())
++	}
++	s.fsmTarget.Unsubscribe(ch)
++	if s.fsmTarget.Len() != 0 {
++		t.Fatalf("expected 0 subscribers after Unsubscribe, got %d", s.fsmTarget.Len())
++	}
++}
++
++func Test_IsVoter_CacheUpdatesOnJoinDemotePromote(t *testing.T) {
++	s0, ln0 := mustNewStore(t)
++	defer ln0.Close()
++	if err := s0.Open(); err != nil {
++		t.Fatalf("open s0: %s", err)
++	}
++	defer s0.Close(true)
++	if err := s0.Bootstrap(NewServer(s0.ID(), s0.Addr(), true)); err != nil {
++		t.Fatalf("bootstrap s0: %s", err)
++	}
++	if _, err := s0.WaitForLeader(10 * time.Second); err != nil {
++		t.Fatalf("s0 leader: %s", err)
++	}
++
++	if v, err := s0.IsVoter(); err != nil || !v {
++		t.Fatalf("expected leader s0 IsVoter=true, got %v, %v", v, err)
++	}
++	if got := s0.voterCache.Load(); got != voterCacheTrue {
++		t.Fatalf("expected leader voterCacheTrue, got %d", got)
++	}
++
++	s1, ln1 := mustNewStore(t)
++	defer ln1.Close()
++	if err := s1.Open(); err != nil {
++		t.Fatalf("open s1: %s", err)
++	}
++	defer s1.Close(true)
++	if err := s0.Join(joinRequest(s1.ID(), s1.Addr(), false)); err != nil {
++		t.Fatalf("join s1 non-voter: %s", err)
++	}
++	if _, err := s1.WaitForLeader(10 * time.Second); err != nil {
++		t.Fatalf("s1 leader: %s", err)
++	}
++
++	testPoll(t, func() bool {
++		v, err := s1.IsVoter()
++		return err == nil && !v && s1.voterCache.Load() == voterCacheFalse
++	}, 20*time.Millisecond, 5*time.Second)
++
++	// Promote s1 to voter and verify cache updates to true.
++	if err := s0.Promote(context.Background(), &proto.PromoteNodeRequest{Id: s1.ID()}); err != nil {
++		t.Fatalf("promote s1: %s", err)
++	}
++	testPoll(t, func() bool {
++		v, err := s1.IsVoter()
++		return err == nil && v && s1.voterCache.Load() == voterCacheTrue
++	}, 20*time.Millisecond, 5*time.Second)
++
++	// Demote s1 back to non-voter and verify cache updates to false.
++	if err := s0.Demote(context.Background(), &proto.DemoteNodeRequest{Id: s1.ID()}); err != nil {
++		t.Fatalf("demote s1: %s", err)
++	}
++	testPoll(t, func() bool {
++		v, err := s1.IsVoter()
++		return err == nil && !v && s1.voterCache.Load() == voterCacheFalse
++	}, 20*time.Millisecond, 5*time.Second)
++}
++
++func Test_FollowerStrongQuerySkip_3Node(t *testing.T) {
++	s0, ln0 := mustNewStore(t)
++	defer ln0.Close()
++	if err := s0.Open(); err != nil {
++		t.Fatalf("open s0: %s", err)
++	}
++	defer s0.Close(true)
++	if err := s0.Bootstrap(NewServer(s0.ID(), s0.Addr(), true)); err != nil {
++		t.Fatalf("bootstrap s0: %s", err)
++	}
++	if _, err := s0.WaitForLeader(10 * time.Second); err != nil {
++		t.Fatalf("s0 leader: %s", err)
++	}
++
++	s1, ln1 := mustNewStore(t)
++	defer ln1.Close()
++	if err := s1.Open(); err != nil {
++		t.Fatalf("open s1: %s", err)
++	}
++	defer s1.Close(true)
++	if err := s0.Join(joinRequest(s1.ID(), s1.Addr(), true)); err != nil {
++		t.Fatalf("join s1: %s", err)
++	}
++	if _, err := s1.WaitForLeader(10 * time.Second); err != nil {
++		t.Fatalf("s1 leader: %s", err)
++	}
++
++	s2, ln2 := mustNewStore(t)
++	defer ln2.Close()
++	if err := s2.Open(); err != nil {
++		t.Fatalf("open s2: %s", err)
++	}
++	defer s2.Close(true)
++	if err := s0.Join(joinRequest(s2.ID(), s2.Addr(), true)); err != nil {
++		t.Fatalf("join s2: %s", err)
++	}
++	if _, err := s2.WaitForLeader(10 * time.Second); err != nil {
++		t.Fatalf("s2 leader: %s", err)
++	}
++
++	_, _, err := s0.Execute(context.Background(), executeRequestFromStrings([]string{
++		"CREATE TABLE t (id INT PRIMARY KEY, name TEXT)",
++		"INSERT INTO t VALUES (1, 'rqlite')",
++	}, false, true))
++	if err != nil {
++		t.Fatalf("setup failed: %s", err)
++	}
++
++	skippedBefore := stats.Get(numFollowerStrongQueriesSkipped).(*expvar.Int).Value()
++	const numStrong = 10
++	var lastIdx uint64
++	for i := 0; i < numStrong; i++ {
++		qr := queryRequestFromString("SELECT name FROM t WHERE id = 1", false, false, false)
++		qr.Level = proto.ConsistencyLevel_STRONG
++		rows, lvl, idx, err := s0.Query(context.Background(), qr)
++		if err != nil {
++			t.Fatalf("STRONG query %d failed: %s", i, err)
++		}
++		if lvl != proto.ConsistencyLevel_STRONG {
++			t.Fatalf("expected STRONG, got %v", lvl)
++		}
++		if got := rows[0].Values[0].Parameters[0].GetS(); got != "rqlite" {
++			t.Fatalf("expected 'rqlite', got %q", got)
++		}
++		lastIdx = idx
++	}
++
++	// Wait for both followers to apply up to lastIdx.
++	for name, f := range map[string]*Store{"s1": s1, "s2": s2} {
++		select {
++		case <-f.fsmTarget.Subscribe(lastIdx):
++		case <-time.After(10 * time.Second):
++			t.Fatalf("%s timed out waiting for index %d", name, lastIdx)
++		}
++	}
++
++	skipped := stats.Get(numFollowerStrongQueriesSkipped).(*expvar.Int).Value() - skippedBefore
++	if skipped < int64(2*numStrong) {
++		t.Fatalf("expected at least %d follower STRONG queries skipped, got %d", 2*numStrong, skipped)
++	}
++	t.Logf("Follower STRONG queries skipped: %d for %d leader STRONG queries across 2 followers", skipped, numStrong)
++}
+--- a/store/store.go
++++ b/store/store.go
+@@ -210,12 +210,21 @@
+ 	failedHeartbeatObserved     = "failed_heartbeat_observed"
+ 	nodesReapedOK               = "nodes_reaped_ok"
+ 	nodesReapedFailed           = "nodes_reaped_failed"
+-	numWriteCoalesceBatches     = "num_write_coalesce_batches"
+-	numWriteCoalesceRequests    = "num_write_coalesce_requests"
+-	numFSMApplyBatches          = "num_fsm_apply_batches"
+-	numFSMApplyBatchLogs        = "num_fsm_apply_batch_logs"
++	numWriteCoalesceBatches         = "num_write_coalesce_batches"
++	numWriteCoalesceRequests        = "num_write_coalesce_requests"
++	numFSMApplyBatches              = "num_fsm_apply_batches"
++	numFSMApplyBatchLogs            = "num_fsm_apply_batch_logs"
++	numVerifyLeaderBatches          = "num_verify_leader_batches"
++	numVerifyLeaderCoalesced        = "num_verify_leader_coalesced"
++	numFollowerStrongQueriesSkipped = "num_follower_strong_queries_skipped"
+ )
+ 
++const (
++	voterCacheUnknown int32 = 0
++	voterCacheFalse   int32 = 1
++	voterCacheTrue    int32 = 2
++)
++
+ // stats captures stats for the Store.
+ var stats *expvar.Map
+ 
+@@ -289,6 +298,9 @@
+ 	stats.Add(numWriteCoalesceRequests, 0)
+ 	stats.Add(numFSMApplyBatches, 0)
+ 	stats.Add(numFSMApplyBatchLogs, 0)
++	stats.Add(numVerifyLeaderBatches, 0)
++	stats.Add(numVerifyLeaderCoalesced, 0)
++	stats.Add(numFollowerStrongQueriesSkipped, 0)
+ }
+ 
+ // SnapshotStore is the interface Snapshot stores must implement.
+@@ -362,10 +374,14 @@
+ 	cdcConf     *CDCConfig // nil if CDC is not enabled.
+ 	cdcOutCh    chan *proto.CDCIndexedEventGroup
+ 
+-	dechunkManager *chunking.DechunkerManager
+-	cmdProc        *CommandProcessor
+-	writeCoalescer *writeCoalescer
++	dechunkManager     *chunking.DechunkerManager
++	cmdProc            *CommandProcessor
++	writeCoalescer     *writeCoalescer
++	readIndexCoalescer *readIndexCoalescer
+ 
++	voterCache           atomic.Int32
++	pendingStrongQueries atomic.Int64
++
+ 	// Channels that must be closed for the Store to be considered ready.
+ 	readyChans *rsync.ReadyChannels
+ 
+@@ -585,7 +601,13 @@
+ 	}
+ 	s.dechunkManager = decMgmr
+ 	s.cmdProc = NewCommandProcessor(s.logger, s.dechunkManager)
++	s.cmdProc.SetSkipQuery(func() bool {
++		return s.pendingStrongQueries.Load() == 0
++	})
+ 	s.writeCoalescer = newWriteCoalescer(s)
++	s.readIndexCoalescer = newReadIndexCoalescer(s)
++	s.voterCache.Store(voterCacheUnknown)
++	s.pendingStrongQueries.Store(0)
+ 
+ 	// Create the database directory, if it doesn't already exist.
+ 	parentDBDir := filepath.Dir(s.dbPath)
+@@ -916,7 +938,11 @@
+ 	fut := s.raft.BootstrapCluster(raft.Configuration{
+ 		Servers: Servers(servers).RaftServers(),
+ 	})
+-	return fut.Error()
++	err := fut.Error()
++	if err == nil {
++		s.voterCache.Store(voterCacheUnknown)
++	}
++	return err
+ }
+ 
+ // getServerAddressByID returns the server address for the given server ID.
+@@ -1068,6 +1094,10 @@
+ 	if s.writeCoalescer != nil {
+ 		s.writeCoalescer.Close()
+ 	}
++	if s.readIndexCoalescer != nil {
++		s.readIndexCoalescer.Close()
++	}
++	s.voterCache.Store(voterCacheUnknown)
+ 
+ 	f := s.raft.Shutdown()
+ 	if wait {
+@@ -1150,16 +1180,38 @@
+ 	if !s.open.Is() {
+ 		return false, ErrNotOpen
+ 	}
++	switch s.voterCache.Load() {
++	case voterCacheTrue:
++		return true, nil
++	case voterCacheFalse:
++		return false, nil
++	}
++	return s.refreshVoterCache()
++}
++
++func (s *Store) refreshVoterCache() (bool, error) {
+ 	cfg := s.raft.GetConfiguration()
+ 	if err := cfg.Error(); err != nil {
+ 		return false, err
+ 	}
+-	for _, srv := range cfg.Configuration().Servers {
++	return s.updateVoterCacheFromConfig(cfg.Configuration()), nil
++}
++
++func (s *Store) updateVoterCacheFromConfig(cfg raft.Configuration) bool {
++	for _, srv := range cfg.Servers {
+ 		if srv.ID == raft.ServerID(s.raftID) {
+-			return srv.Suffrage == raft.Voter, nil
++			if srv.Suffrage == raft.Voter {
++				s.voterCache.Store(voterCacheTrue)
++				return true
++			}
++			s.voterCache.Store(voterCacheFalse)
++			return false
+ 		}
+ 	}
+-	return false, nil
++	if len(cfg.Servers) > 0 {
++		s.voterCache.Store(voterCacheFalse)
++	}
++	return false
+ }
+ 
+ // State returns the current node's Raft state
+@@ -1591,7 +1643,7 @@
+ 
+ 	readTerm := s.raft.CurrentTerm()
+ 	if level == proto.ConsistencyLevel_LINEARIZABLE {
+-		err := s.waitForLinearizableRead(readTerm, qr.LinearizableTimeout)
++		err := s.waitForLinearizableRead(ctx, readTerm, qr.LinearizableTimeout)
+ 		if err != nil {
+ 			if err == ErrStrongReadNeeded {
+ 				level = proto.ConsistencyLevel_STRONG
+@@ -1626,12 +1678,15 @@
+ 			return nil, 0, 0, err
+ 		}
+ 
++		s.pendingStrongQueries.Add(1)
+ 		af := s.raft.Apply(b, s.ApplyTimeout)
+-		if af.Error() != nil {
+-			if af.Error() == raft.ErrNotLeader || af.Error() == raft.ErrLeadershipLost {
++		applyErr := af.Error()
++		s.pendingStrongQueries.Add(-1)
++		if applyErr != nil {
++			if applyErr == raft.ErrNotLeader || applyErr == raft.ErrLeadershipLost {
+ 				return nil, 0, 0, ErrNotLeader
+ 			}
+-			return nil, 0, 0, af.Error()
++			return nil, 0, 0, applyErr
+ 		}
+ 		// It's possible that the term has changed since we read it. But that's OK,
+ 		// worst case it will just mean another Strong read. It would be worse to
+@@ -1704,7 +1759,7 @@
+ 	// See the Query() code for a full explanation of this.
+ 	readTerm := s.raft.CurrentTerm()
+ 	if level == proto.ConsistencyLevel_LINEARIZABLE {
+-		err := s.waitForLinearizableRead(readTerm, eqr.LinearizableTimeout)
++		err := s.waitForLinearizableRead(ctx, readTerm, eqr.LinearizableTimeout)
+ 		if err != nil {
+ 			if err == ErrStrongReadNeeded {
+ 				level = proto.ConsistencyLevel_STRONG
+@@ -2183,6 +2238,7 @@
+ 		s.logger.Printf("cluster bootstrap failed: %s", bf.Error())
+ 	} else {
+ 		s.logger.Printf("cluster bootstrap successful, servers: %s", raftServers)
++		s.voterCache.Store(voterCacheUnknown)
+ 	}
+ 	s.bootstrapped = true
+ 	return nil
+@@ -2290,6 +2346,7 @@
+ 		}
+ 		return e.Error()
+ 	}
++	s.voterCache.Store(voterCacheUnknown)
+ 
+ 	stats.Add(numJoins, 1)
+ 	s.logger.Printf("node with ID %s, at %s, joined successfully as %s", id, addr, prettyVoter(voter))
+@@ -2358,6 +2415,7 @@
+ 		}
+ 		return f.Error()
+ 	}
++	s.voterCache.Store(voterCacheUnknown)
+ 
+ 	stats.Add(numDemotes, 1)
+ 	s.logger.Printf("node %s demoted successfully", id)
+@@ -2403,6 +2461,7 @@
+ 		}
+ 		return f.Error()
+ 	}
++	s.voterCache.Store(voterCacheUnknown)
+ 
+ 	stats.Add(numPromotes, 1)
+ 	s.logger.Printf("node %s promoted successfully", id)
+@@ -2466,6 +2525,9 @@
+ 	if f.Error() == raft.ErrNotLeader {
+ 		return ErrNotLeader
+ 	}
++	if f.Error() == nil {
++		s.voterCache.Store(voterCacheUnknown)
++	}
+ 	return f.Error()
+ }
+ 
+@@ -2549,7 +2611,7 @@
+ // waitForLinearizableRead performs the preprocessing needed for a
+ // linearizable read, or times out. Once this function returns without
+ // error subsequent reads on the Leader will be linearizable.
+-func (s *Store) waitForLinearizableRead(currReadTerm uint64, linearizableTimeoutParam int64) error {
++func (s *Store) waitForLinearizableRead(ctx context.Context, currReadTerm uint64, linearizableTimeoutParam int64) error {
+ 	// If linearizable consistency is requested, we will need to check the
+ 	// term when heartbeat processing completes to ensure the Leader didn't
+ 	// change during the processing of a Linearizable read. We also need to
+@@ -2572,26 +2634,40 @@
+ 		return ErrNotReady
+ 	}
+ 
++	lt := time.Duration(linearizableTimeoutParam)
++	if lt == 0 {
++		lt = linearizableTimeout
++	}
++
+ 	// Implement the technique from the Raft dissertation, section
+-	// 6.4 "Processing read-only queries more efficiently".
+-	readIndex := s.raft.CommitIndex()
+-	if err := s.VerifyLeader(); err != nil {
++	// 6.4 "Processing read-only queries more efficiently", coalescing
++	// concurrent VerifyLeader rounds via a provably linearizable
++	// two-phase (active + pending) ReadIndex coalescer.
++	readIndex, preTerm, postTerm, err := s.readIndexCoalescer.ReadIndex(ctx, lt)
++	if err != nil {
+ 		return err
+ 	}
+-	if s.raft.CurrentTerm() != currReadTerm {
++	if preTerm != currReadTerm || postTerm != currReadTerm {
+ 		return ErrStaleRead
+ 	}
+-	lt := time.Duration(linearizableTimeoutParam)
+-	if lt == 0 {
+-		lt = linearizableTimeout
++
++	// Lock-free fast path when the FSM has already applied readIndex.
++	if s.fsmIdx.Load() >= readIndex {
++		return nil
+ 	}
+ 
+-	// Now, wait for it.
++	// Slow path: subscribe and wait, unsubscribing cleanly on cancel/timeout.
+ 	ch := s.fsmTarget.Subscribe(readIndex)
++	timer := time.NewTimer(lt)
++	defer timer.Stop()
+ 	select {
+ 	case <-ch:
+ 		return nil
+-	case <-time.After(lt):
++	case <-ctx.Done():
++		s.fsmTarget.Unsubscribe(ch)
++		return ctx.Err()
++	case <-timer.C:
++		s.fsmTarget.Unsubscribe(ch)
+ 		return fmt.Errorf("index %d: %w", readIndex, ErrWaitForFSMTimeout)
+ 	}
+ }
+@@ -2687,6 +2763,10 @@
+ 	if len(logs) == 1 || s.cdcCollator != nil {
+ 		responses := make([]any, len(logs))
+ 		for i, l := range logs {
++			if l.Type == raft.LogConfiguration {
++				s.updateVoterCacheFromConfig(raft.DecodeConfiguration(l.Data))
++				continue
++			}
+ 			if l.Type != raft.LogCommand {
+ 				continue
+ 			}
+@@ -2759,6 +2839,10 @@
+ 	}
+ 
+ 	for i, l := range logs {
++		if l.Type == raft.LogConfiguration {
++			s.updateVoterCacheFromConfig(raft.DecodeConfiguration(l.Data))
++			continue
++		}
+ 		if l.Type != raft.LogCommand {
+ 			continue
+ 		}
+@@ -3071,6 +3155,7 @@
+ // will not be called concurrently with Apply(), so synchronization with Execute()
+ // is not necessary.
+ func (s *Store) fsmRestore(rc io.ReadCloser) (retErr error) {
++	s.voterCache.Store(voterCacheUnknown)
+ 	hardExitRequired := false
+ 
+ 	defer func() {
+@@ -3232,6 +3317,7 @@
+ 						}
+ 					}
+ 				case raft.LeaderObservation:
++					s.voterCache.Store(voterCacheUnknown)
+ 					s.leaderObserversMu.RLock()
+ 					// check if this node is the leader
+ 					isLeader := signal.LeaderID == raft.ServerID(s.raftID)

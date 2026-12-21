@@ -1,0 +1,38 @@
+﻿Main binary filename not available.
+Type: delay
+Active filters:
+   focus=rqlite|hashicorp/raft|bbolt|sqlite|database/sql|net/http\.\(\*conn\)\.serv…
+Showing nodes accounting for 192.89ms, 75.00% of 257.17ms total
+Dropped 270 nodes (cum <= 1.29ms)
+Showing top 30 nodes out of 62
+      flat  flat%   sum%        cum   cum%
+  165.88ms 64.50% 64.50%   165.88ms 64.50%  runtime.chansend1
+         0     0% 64.50%   110.68ms 43.04%  github.com/rqlite/rqlite/v10/store.(*writeCoalescer).applyBatch
+         0     0% 64.50%   110.68ms 43.04%  github.com/rqlite/rqlite/v10/store.(*writeCoalescer).runLoop
+         0     0% 64.50%    50.80ms 19.75%  github.com/rqlite/rqlite/v10/store.(*readIndexCoalescer).runLoop
+         0     0% 64.50%    24.14ms  9.39%  net/http.(*conn).serve
+         0     0% 64.50%    18.73ms  7.28%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0% 64.50%    18.73ms  7.28%  net/http.serverHandler.ServeHTTP
+         0     0% 64.50%    18.60ms  7.23%  github.com/rqlite/rqlite/v10/http.(*Service).handleQuery
+         0     0% 64.50%    18.43ms  7.17%  github.com/rqlite/rqlite/v10/proxy.(*Proxy).Query
+         0     0% 64.50%    18.43ms  7.17%  github.com/rqlite/rqlite/v10/store.(*Store).Query
+         0     0% 64.50%    17.94ms  6.98%  github.com/rqlite/rqlite/v10/db.(*DB).QueryWithContext
+         0     0% 64.50%    17.94ms  6.98%  github.com/rqlite/rqlite/v10/db.(*SwappableDB).QueryWithContext
+         0     0% 64.50%    15.76ms  6.13%  github.com/rqlite/rqlite/v10/db.(*Conn).Query
+         0     0% 64.50%    15.76ms  6.13%  github.com/rqlite/rqlite/v10/db.(*Conn).queryStmt
+         0     0% 64.50%    14.81ms  5.76%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0% 64.50%    14.73ms  5.73%  database/sql.(*Rows).close
+         0     0% 64.50%    14.73ms  5.73%  database/sql.(*Rows).Close
+         0     0% 64.50%    14.71ms  5.72%  database/sql.(*Rows).Next
+   14.47ms  5.63% 70.13%    14.47ms  5.63%  context.(*cancelCtx).cancel
+         0     0% 70.13%    14.47ms  5.63%  context.WithCancel.func1
+         0     0% 70.13%     9.38ms  3.65%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 70.13%     9.38ms  3.65%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 70.13%     9.38ms  3.65%  github.com/hashicorp/raft.(*Raft).runLeader
+         0     0% 70.13%     7.66ms  2.98%  github.com/hashicorp/raft.asyncNotifyCh
+    7.66ms  2.98% 73.11%     7.66ms  2.98%  runtime.selectnbsend
+         0     0% 73.11%     5.23ms  2.03%  net/http.(*response).finishRequest
+         0     0% 73.11%     5.23ms  2.03%  github.com/hashicorp/raft.(*Raft).verifyLeader
+         0     0% 73.11%     4.88ms  1.90%  internal/poll.(*FD).SetReadDeadline
+    4.88ms  1.90% 75.00%     4.88ms  1.90%  internal/poll.setDeadlineImpl
+         0     0% 75.00%     4.88ms  1.90%  net.(*conn).SetReadDeadline

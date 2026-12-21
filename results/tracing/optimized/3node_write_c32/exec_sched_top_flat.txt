@@ -1,0 +1,31 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 97219.70us, 82.21% of 118251.09us total
+Dropped 110 nodes (cum <= 591.25us)
+Showing top 25 nodes out of 39
+      flat  flat%   sum%        cum   cum%
+90799.88us 76.79% 76.79% 90799.88us 76.79%  runtime.chansend1
+ 2393.45us  2.02% 78.81%  2393.45us  2.02%  runtime.selectgo
+ 1245.10us  1.05% 79.86%  1245.10us  1.05%  runtime.systemstack_switch
+ 1080.76us  0.91% 80.78%  1080.76us  0.91%  runtime.selectnbsend
+  873.73us  0.74% 81.52%   873.73us  0.74%  internal/poll.setDeadlineImpl
+  576.26us  0.49% 82.00%   576.26us  0.49%  sync.(*Cond).Broadcast
+  240.94us   0.2% 82.21%   911.14us  0.77%  runtime.gcStart
+    9.59us 0.0081% 82.21%  1006.61us  0.85%  runtime.mallocgc
+         0     0% 82.21%  1167.90us  0.99%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0% 82.21%  1403.20us  1.19%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 82.21%  1108.53us  0.94%  github.com/hashicorp/raft.(*Raft).pipelineReplicate
+         0     0% 82.21%     1089us  0.92%  github.com/hashicorp/raft.(*Raft).pipelineSend
+         0     0% 82.21%  1108.53us  0.94%  github.com/hashicorp/raft.(*Raft).replicate
+         0     0% 82.21%  1403.20us  1.19%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 82.21%  1403.20us  1.19%  github.com/hashicorp/raft.(*Raft).runLeader
+         0     0% 82.21%  1108.53us  0.94%  github.com/hashicorp/raft.(*Raft).startStopReplication.func1
+         0     0% 82.21%  1087.87us  0.92%  github.com/hashicorp/raft.(*netPipeline).AppendEntries
+         0     0% 82.21%   903.62us  0.76%  github.com/hashicorp/raft.(*netPipeline).decodeResponses
+         0     0% 82.21%  3090.13us  2.61%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0% 82.21%  1080.76us  0.91%  github.com/hashicorp/raft.asyncNotifyCh
+         0     0% 82.21%   953.15us  0.81%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0% 82.21%   930.38us  0.79%  github.com/rqlite/rqlite/v10/http.(*Service).execute
+         0     0% 82.21%   930.38us  0.79%  github.com/rqlite/rqlite/v10/http.(*Service).handleExecute
+         0     0% 82.21%   888.38us  0.75%  github.com/rqlite/rqlite/v10/http.ParseRequest
+         0     0% 82.21% 90643.86us 76.65%  github.com/rqlite/rqlite/v10/store.(*writeCoalescer).applyBatch

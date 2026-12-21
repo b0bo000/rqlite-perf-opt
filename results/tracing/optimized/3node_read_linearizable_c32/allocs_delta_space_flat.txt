@@ -1,0 +1,33 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: alloc_space
+Time: 2026-12-20 01:48:02 CST
+Showing nodes accounting for 3253.07MB, 71.15% of 4572.41MB total
+Dropped 173 nodes (cum <= 22.86MB)
+Showing top 25 nodes out of 125
+      flat  flat%   sum%        cum   cum%
+  257.02MB  5.62%  5.62%   257.02MB  5.62%  github.com/rqlite/rqlite/v10/db.normalizeRowParameters
+  250.56MB  5.48% 11.10%   250.56MB  5.48%  net/textproto.readMIMEHeader
+  220.56MB  4.82% 15.92%   220.56MB  4.82%  net/http.Header.Clone (inline)
+  204.01MB  4.46% 20.39%   229.02MB  5.01%  database/sql.rowsColumnInfoSetupConnLocked
+  194.02MB  4.24% 24.63%  1501.63MB 32.84%  github.com/rqlite/rqlite/v10/db.(*Conn).queryStmt
+  190.56MB  4.17% 28.80%   199.06MB  4.35%  net/textproto.MIMEHeader.Add
+  160.04MB  3.50% 32.30%   167.54MB  3.66%  github.com/rqlite/rqlite/v10/http.NewQueryParams
+  156.55MB  3.42% 35.72%   540.12MB 11.81%  net/http.readRequestLimit
+  143.54MB  3.14% 38.86%   143.54MB  3.14%  bytes.growSlice
+  136.53MB  2.99% 41.85%   725.16MB 15.86%  net/http.(*conn).readRequest
+  133.04MB  2.91% 44.76%   133.04MB  2.91%  bytes.Clone (inline)
+  126.04MB  2.76% 47.51%   126.04MB  2.76%  encoding/json/jsontext.NewDecoder (inline)
+  118.02MB  2.58% 50.09%   118.02MB  2.58%  context.(*cancelCtx).propagateCancel
+   93.51MB  2.05% 52.14%  3317.94MB 72.56%  github.com/rqlite/rqlite/v10/http.(*Service).handleQuery
+   90.51MB  1.98% 54.12%    98.01MB  2.14%  encoding/json/jsontext.(*decoderState).fetch
+   88.51MB  1.94% 56.05%   244.52MB  5.35%  github.com/rqlite/rqlite/v10/store.(*readIndexCoalescer).ReadIndex
+   86.01MB  1.88% 57.93%    86.01MB  1.88%  github.com/rqlite/go-sqlite3.(*SQLiteConn).prepare
+   86.01MB  1.88% 59.82%    86.01MB  1.88%  encoding/json/v2.JoinOptions (inline)
+   78.51MB  1.72% 61.53%    78.51MB  1.72%  github.com/rqlite/rqlite/v10/http.NewResponse (inline)
+   78.01MB  1.71% 63.24%   133.01MB  2.91%  time.NewTimer
+   77.50MB  1.69% 64.93%    77.50MB  1.69%  github.com/rqlite/go-sqlite3._Cfunc_GoString (inline)
+   72.51MB  1.59% 66.52%    72.51MB  1.59%  github.com/rqlite/rqlite/v10/http.newStatement
+   71.51MB  1.56% 68.08%   522.56MB 11.43%  database/sql.(*DB).queryDC
+   70.51MB  1.54% 69.63%    70.51MB  1.54%  context.withCancel (inline)
+   69.50MB  1.52% 71.15%    69.50MB  1.52%  reflect.unsafe_New

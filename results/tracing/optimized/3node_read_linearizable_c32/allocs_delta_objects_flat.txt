@@ -1,0 +1,33 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: alloc_objects
+Time: 2026-12-20 01:48:02 CST
+Showing nodes accounting for 49130951, 64.57% of 76084959 total
+Dropped 148 nodes (cum <= 380424)
+Showing top 25 nodes out of 150
+      flat  flat%   sum%        cum   cum%
+   5079117  6.68%  6.68%    5079117  6.68%  github.com/rqlite/go-sqlite3._Cfunc_GoString (inline)
+   5037788  6.62% 13.30%    5037788  6.62%  github.com/rqlite/rqlite/v10/db.normalizeRowParameters
+   4281753  5.63% 18.92%    4281753  5.63%  reflect.unsafe_New
+   3561534  4.68% 23.61%    3561534  4.68%  net/textproto.readMIMEHeader
+   2901263  3.81% 27.42%    4539688  5.97%  database/sql.rowsColumnInfoSetupConnLocked
+   2784196  3.66% 31.08%   31504257 41.41%  github.com/rqlite/rqlite/v10/db.(*Conn).queryStmt
+   1883465  2.48% 33.55%    3734698  4.91%  github.com/rqlite/rqlite/v10/store.(*readIndexCoalescer).ReadIndex
+   1867795  2.45% 36.01%    9222755 12.12%  github.com/rqlite/rqlite/v10/http.ParseRequest
+   1850092  2.43% 38.44%    2407156  3.16%  net/textproto.MIMEHeader.Add
+   1762978  2.32% 40.76%    1762978  2.32%  internal/bytealg.MakeNoZero
+   1756419  2.31% 43.07%    1756419  2.31%  github.com/rqlite/rqlite/v10/command/encoding.NewValuesFromQueryValues
+   1572894  2.07% 45.13%    1572894  2.07%  github.com/rqlite/rqlite/v10/db.parametersToValues
+   1507351  1.98% 47.11%    5271105  6.93%  github.com/rqlite/go-sqlite3.(*SQLiteRows).readStepResult
+   1380844  1.81% 48.93%    1380844  1.81%  net/http.Header.Clone
+   1212433  1.59% 50.52%    1212433  1.59%  database/sql.(*Rows).close
+   1188671  1.56% 52.08%    1188671  1.56%  github.com/rqlite/go-sqlite3.(*SQLiteConn).prepare
+   1107947  1.46% 53.54%    1622928  2.13%  time.NewTimer
+   1103262  1.45% 54.99%    1103262  1.45%  github.com/rqlite/rqlite/v10/http.newStatement
+   1081363  1.42% 56.41%    1081363  1.42%  net/textproto.canonicalMIMEHeaderKey
+   1081360  1.42% 57.83%    1605659  2.11%  net/textproto.MIMEHeader.Set
+   1037686  1.36% 59.20%    2958451  3.89%  github.com/rqlite/go-sqlite3.(*SQLiteRows).bindAndFirstStepLocked
+   1031473  1.36% 60.55%    2787892  3.66%  github.com/rqlite/rqlite/v10/command/encoding.NewRowsFromQueryRows
+   1024682  1.35% 61.90%    7995234 10.51%  net/http.(*conn).readRequest
+   1024079  1.35% 63.25%    1024079  1.35%  github.com/rqlite/rqlite/v10/http.NewResponse
+   1010506  1.33% 64.57%    1502033  1.97%  github.com/rqlite/rqlite/v10/http.NewQueryParams

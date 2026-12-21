@@ -1,0 +1,498 @@
+﻿{
+    "generated_utc":  "2026-12-19T17:53:38.8680421Z",
+    "baseline":  {
+                     "tag":  "baseline",
+                     "binary":  "C:\\Users\\10443\\.gemini\\antigravity\\scratch\\rqlite-perf-opt\\bin\\rqlited-baseline.exe",
+                     "http_pprof_trace_api":  false,
+                     "trace_capture_method":  "cli_trace_profile_graceful_ctrl_break",
+                     "trace_window_note":  "CLI -trace-profile covering ~2s cluster boot + 6s active workload (~8s total)",
+                     "cpu_window_sec":  8,
+                     "status_vars_window_sec":  14
+                 },
+    "optimized":  {
+                      "tag":  "opt_full",
+                      "binary":  "C:\\Users\\10443\\.gemini\\antigravity\\scratch\\rqlite-perf-opt\\bin\\rqlited-opt-full.exe",
+                      "http_pprof_trace_api":  true,
+                      "trace_capture_method":  "http_debug_pprof_trace",
+                      "trace_window_note":  "Live HTTP /debug/pprof/trace?seconds=3 pure steady-state window (3.0s exact)",
+                      "cpu_window_sec":  8,
+                      "status_vars_window_sec":  14
+                  },
+    "workloads":  {
+                      "3node_write_c32":  {
+                                              "throughput_and_latency":  {
+                                                                             "baseline_qps":  64.333,
+                                                                             "optimized_qps":  392,
+                                                                             "qps_speedup_x":  6.09,
+                                                                             "baseline_p50_ms":  486.998,
+                                                                             "optimized_p50_ms":  55.502,
+                                                                             "baseline_avg_ms":  497.255,
+                                                                             "optimized_avg_ms":  80.795,
+                                                                             "baseline_p99_ms":  647.161,
+                                                                             "optimized_p99_ms":  211.697
+                                                                         },
+                                              "write_coalescing_and_fsm":  {
+                                                                               "db_executions_14s":  {
+                                                                                                         "baseline":  951,
+                                                                                                         "optimized":  6273,
+                                                                                                         "ratio_x":  6.6
+                                                                                                     },
+                                                                               "raft_fsm_index_delta_14s":  {
+                                                                                                                "baseline":  952,
+                                                                                                                "optimized":  394
+                                                                                                            },
+                                                                               "num_write_coalesce_batches":  {
+                                                                                                                  "baseline":  0,
+                                                                                                                  "optimized":  393
+                                                                                                              },
+                                                                               "num_write_coalesce_requests":  {
+                                                                                                                   "baseline":  0,
+                                                                                                                   "optimized":  6273
+                                                                                                               },
+                                                                               "avg_requests_per_raft_batch":  15.962,
+                                                                               "num_fsm_apply_batches":  0,
+                                                                               "num_fsm_apply_batch_logs":  0
+                                                                           },
+                                              "boltdb_io":  {
+                                                                "leader_writes_per_committed_tx":  {
+                                                                                                       "baseline":  3.694,
+                                                                                                       "optimized":  0.293,
+                                                                                                       "reduction_x":  12.61
+                                                                                                   },
+                                                                "follower_writes_per_committed_tx":  {
+                                                                                                         "baseline":  3.636,
+                                                                                                         "optimized":  0.293,
+                                                                                                         "reduction_x":  12.42
+                                                                                                     },
+                                                                "leader_write_time_ms":  {
+                                                                                             "baseline":  13798.466,
+                                                                                             "baseline_wall_pct":  98.56,
+                                                                                             "optimized":  4702.017,
+                                                                                             "optimized_wall_pct":  33.586,
+                                                                                             "baseline_ms_per_commit":  14.509,
+                                                                                             "optimized_ms_per_commit":  0.75
+                                                                                         },
+                                                                "follower_write_time_ms":  {
+                                                                                               "baseline":  13789.874,
+                                                                                               "baseline_wall_pct":  98.499,
+                                                                                               "optimized":  5645.831,
+                                                                                               "optimized_wall_pct":  40.327,
+                                                                                               "baseline_ms_per_commit":  14.5,
+                                                                                               "optimized_ms_per_commit":  0.9
+                                                                                           }
+                                                            },
+                                              "cpu_and_trace_hotspots":  {
+                                                                             "leader_cpu_total_s":  {
+                                                                                                        "baseline":  15.38,
+                                                                                                        "optimized":  5.49
+                                                                                                    },
+                                                                             "leader_cpu_bolt_fdatasync_s":  {
+                                                                                                                 "baseline":  7.54,
+                                                                                                                 "baseline_pct":  49.02,
+                                                                                                                 "optimized":  2.42,
+                                                                                                                 "optimized_pct":  44.08
+                                                                                                             },
+                                                                             "leader_cpu_sqlite_fsm_s":  {
+                                                                                                             "baseline":  7.24,
+                                                                                                             "baseline_pct":  47.07,
+                                                                                                             "optimized":  2.12,
+                                                                                                             "optimized_pct":  38.62
+                                                                                                         },
+                                                                             "follower_cpu_total_s":  {
+                                                                                                          "baseline":  13.42,
+                                                                                                          "optimized":  7.75
+                                                                                                      },
+                                                                             "follower_cpu_bolt_fdatasync_s":  {
+                                                                                                                   "baseline":  7.55,
+                                                                                                                   "baseline_pct":  56.26,
+                                                                                                                   "optimized":  3.08,
+                                                                                                                   "optimized_pct":  39.74
+                                                                                                               },
+                                                                             "follower_cpu_sqlite_fsm_s":  {
+                                                                                                               "baseline":  5.6,
+                                                                                                               "baseline_pct":  41.73,
+                                                                                                               "optimized":  4.27,
+                                                                                                               "optimized_pct":  55.1
+                                                                                                           },
+                                                                             "leader_trace_syscall_total_ms":  {
+                                                                                                                   "baseline":  12720,
+                                                                                                                   "optimized_3s":  2298.74
+                                                                                                               },
+                                                                             "leader_trace_bolt_fdatasync_ms":  {
+                                                                                                                    "baseline":  6220,
+                                                                                                                    "baseline_pct":  48.89,
+                                                                                                                    "optimized_3s":  675.6,
+                                                                                                                    "optimized_pct":  29.39
+                                                                                                                },
+                                                                             "leader_trace_sqlite_apply_ms":  {
+                                                                                                                  "baseline":  6290,
+                                                                                                                  "baseline_pct":  49.48,
+                                                                                                                  "optimized_3s":  1578.81,
+                                                                                                                  "optimized_pct":  68.68,
+                                                                                                                  "note":  "1323.64ms in ExecuteBatch.func3 (single batched COMMIT) + 248.66ms single-item Execute; only 5.66ms in batched INSERT executeStmt"
+                                                                                                              },
+                                                                             "follower_trace_bolt_fdatasync_ms":  {
+                                                                                                                      "baseline":  6090,
+                                                                                                                      "baseline_pct":  74.05,
+                                                                                                                      "optimized_3s":  681.83,
+                                                                                                                      "optimized_pct":  26.31
+                                                                                                                  },
+                                                                             "follower_trace_sqlite_apply_ms":  {
+                                                                                                                    "baseline":  1830,
+                                                                                                                    "baseline_pct":  22.21,
+                                                                                                                    "optimized_3s":  1887.03,
+                                                                                                                    "optimized_pct":  72.81
+                                                                                                                },
+                                                                             "new_residual_alloc_hotspot":  "store.(*Store).tryCompressExecuteBatch -\u003e command.gzCompress -\u003e klauspost/compress/flate.NewWriter + fastGen.addBlock = 102.45 MB (53.64% of 191.0 MB total write allocs!)"
+                                                                         }
+                                          },
+                      "3node_mixed_oltp_c32":  {
+                                                   "throughput_and_latency":  {
+                                                                                  "baseline_qps":  223.5,
+                                                                                  "optimized_qps":  382.167,
+                                                                                  "qps_speedup_x":  1.71,
+                                                                                  "optimized_trace_burst_qps":  625.33,
+                                                                                  "read_linearizable_p50_ms":  {
+                                                                                                                   "baseline":  151.866,
+                                                                                                                   "optimized":  0.502,
+                                                                                                                   "reduction_x":  302.52
+                                                                                                               },
+                                                                                  "read_linearizable_avg_ms":  {
+                                                                                                                   "baseline":  172.581,
+                                                                                                                   "optimized":  7.98,
+                                                                                                                   "reduction_x":  21.63
+                                                                                                               },
+                                                                                  "read_weak_p99_ms":  {
+                                                                                                           "baseline":  144.266,
+                                                                                                           "optimized":  1.143,
+                                                                                                           "reduction_x":  126.22
+                                                                                                       },
+                                                                                  "write_sync_count_12s":  {
+                                                                                                               "baseline":  813,
+                                                                                                               "optimized":  1376,
+                                                                                                               "ratio_x":  1.69
+                                                                                                           }
+                                                                              },
+                                                   "ro_conn_pool_and_coalescing":  {
+                                                                                       "sqlite_ro_max_idle_closed":  {
+                                                                                                                         "baseline":  826,
+                                                                                                                         "optimized":  0
+                                                                                                                     },
+                                                                                       "sqlite_ro_open_after":  {
+                                                                                                                    "baseline":  2,
+                                                                                                                    "optimized":  13
+                                                                                                                },
+                                                                                       "num_verify_leader":  {
+                                                                                                                 "baseline":  1578,
+                                                                                                                 "optimized":  1354
+                                                                                                             },
+                                                                                       "num_verify_leader_batches":  {
+                                                                                                                         "baseline":  0,
+                                                                                                                         "optimized":  1354
+                                                                                                                     },
+                                                                                       "num_verify_leader_coalesced":  {
+                                                                                                                           "baseline":  0,
+                                                                                                                           "optimized":  2554
+                                                                                                                       },
+                                                                                       "avg_reads_per_verify_leader":  1.886,
+                                                                                       "num_write_coalesce_batches":  {
+                                                                                                                          "baseline":  0,
+                                                                                                                          "optimized":  96
+                                                                                                                      },
+                                                                                       "num_write_coalesce_requests":  {
+                                                                                                                           "baseline":  0,
+                                                                                                                           "optimized":  1513
+                                                                                                                       },
+                                                                                       "avg_writes_per_raft_batch":  15.76,
+                                                                                       "num_fsm_apply_batches":  1,
+                                                                                       "num_fsm_apply_batch_logs":  24
+                                                                                   },
+                                                   "boltdb_io":  {
+                                                                     "leader_writes_per_committed_tx":  {
+                                                                                                            "baseline":  3.934,
+                                                                                                            "optimized":  0.355,
+                                                                                                            "reduction_x":  11.08
+                                                                                                        },
+                                                                     "leader_write_time_ms":  {
+                                                                                                  "baseline":  11897.957,
+                                                                                                  "baseline_wall_pct":  84.985,
+                                                                                                  "optimized":  2183.319,
+                                                                                                  "optimized_wall_pct":  15.595
+                                                                                              }
+                                                                 },
+                                                   "cpu_and_trace_hotspots":  {
+                                                                                  "cpu_total_s":  {
+                                                                                                      "baseline":  68.83,
+                                                                                                      "optimized":  7.27,
+                                                                                                      "reduction_x":  9.47
+                                                                                                  },
+                                                                                  "cpu_sqlite_driver_open_s":  {
+                                                                                                                   "baseline":  52.09,
+                                                                                                                   "baseline_pct":  75.68,
+                                                                                                                   "optimized":  0,
+                                                                                                                   "optimized_pct":  0
+                                                                                                               },
+                                                                                  "cpu_sqlite_open_pragma_exec_s":  {
+                                                                                                                        "baseline":  51.67,
+                                                                                                                        "baseline_pct":  75.07,
+                                                                                                                        "optimized":  0,
+                                                                                                                        "optimized_pct":  0
+                                                                                                                    },
+                                                                                  "cpu_bolt_fdatasync_s":  {
+                                                                                                               "baseline":  6.59,
+                                                                                                               "baseline_pct":  9.57,
+                                                                                                               "optimized":  1.17,
+                                                                                                               "optimized_pct":  16.09
+                                                                                                           },
+                                                                                  "trace_syscall_sqlite_driver_open_ms":  {
+                                                                                                                              "baseline":  47660,
+                                                                                                                              "baseline_pct":  78.41,
+                                                                                                                              "optimized_3s":  0,
+                                                                                                                              "optimized_pct":  0
+                                                                                                                          },
+                                                                                  "trace_sync_waitForLinearizableRead_ms":  {
+                                                                                                                                "baseline":  71474.71,
+                                                                                                                                "baseline_per_sec_ms":  11912.452,
+                                                                                                                                "optimized_3s":  5508.27,
+                                                                                                                                "optimized_per_sec_ms":  1836.09,
+                                                                                                                                "per_sec_reduction_x":  6.49
+                                                                                                                            },
+                                                                                  "trace_sync_verify_leader_ms":  {
+                                                                                                                      "baseline":  24780.27,
+                                                                                                                      "baseline_per_sec_ms":  4130.045,
+                                                                                                                      "optimized_3s":  464.63,
+                                                                                                                      "optimized_per_sec_ms":  154.877,
+                                                                                                                      "per_sec_reduction_x":  26.67
+                                                                                                                  },
+                                                                                  "trace_sync_fsm_target_wait_ms":  {
+                                                                                                                        "baseline":  46694.43,
+                                                                                                                        "optimized_3s":  0,
+                                                                                                                        "note":  "ReadIndex now completes via coalesced VerifyLeader + already-applied commitIndex; zero goroutines blocked on fsmTarget.Subscribe!"
+                                                                                                                    },
+                                                                                  "new_residual_hotspots":  [
+                                                                                                                "db.(*Conn).ExecuteBatch.func3 (single batched SQLite WAL COMMIT): 5.05s (69.46% CPU), 1399.3ms (56.95% syscall)",
+                                                                                                                "command.gzCompress (unpooled klauspost flate.NewWriter per coalesced write batch): 36.49 MB (37.30% of 97.84 MB allocs)",
+                                                                                                                "writeCoalescer.applyBatch + readIndexCoalescer.runLoop chansend1 wakeup latency: 110.68ms + 50.80ms (62.8% of 257.2ms sched)"
+                                                                                                            ]
+                                                                              }
+                                               },
+                      "3node_read_linearizable_c32":  {
+                                                          "throughput_and_latency":  {
+                                                                                         "baseline_qps":  10080,
+                                                                                         "optimized_qps":  34200.75,
+                                                                                         "qps_speedup_x":  3.39,
+                                                                                         "baseline_avg_ms":  3.17,
+                                                                                         "optimized_avg_ms":  0.931,
+                                                                                         "baseline_p50_ms":  0.538,
+                                                                                         "optimized_p50_ms":  0.708,
+                                                                                         "baseline_p95_ms":  11.765,
+                                                                                         "optimized_p95_ms":  2.001,
+                                                                                         "baseline_p99_ms":  13.896,
+                                                                                         "optimized_p99_ms":  4
+                                                                                     },
+                                                          "ro_conn_pool_and_verify_leader":  {
+                                                                                                 "db_queries_14s":  {
+                                                                                                                        "baseline":  140222,
+                                                                                                                        "optimized":  473452,
+                                                                                                                        "ratio_x":  3.38
+                                                                                                                    },
+                                                                                                 "sqlite_ro_max_idle_closed":  {
+                                                                                                                                   "baseline":  37598,
+                                                                                                                                   "optimized":  0
+                                                                                                                               },
+                                                                                                 "sqlite_ro_open_after":  {
+                                                                                                                              "baseline":  2,
+                                                                                                                              "optimized":  26
+                                                                                                                          },
+                                                                                                 "num_verify_leader":  {
+                                                                                                                           "baseline":  140214,
+                                                                                                                           "optimized":  67970,
+                                                                                                                           "pct_change":  -51.524
+                                                                                                                       },
+                                                                                                 "num_verify_leader_batches":  {
+                                                                                                                                   "baseline":  0,
+                                                                                                                                   "optimized":  67970
+                                                                                                                               },
+                                                                                                 "num_verify_leader_coalesced":  {
+                                                                                                                                     "baseline":  0,
+                                                                                                                                     "optimized":  473444
+                                                                                                                                 },
+                                                                                                 "avg_reads_per_verify_leader":  6.965,
+                                                                                                 "follower_alloc_mb_14s":  {
+                                                                                                                               "baseline":  81.88,
+                                                                                                                               "optimized":  45.93
+                                                                                                                           },
+                                                                                                 "leader_kb_per_query":  {
+                                                                                                                             "baseline":  11.628,
+                                                                                                                             "optimized":  9.86
+                                                                                                                         },
+                                                                                                 "leader_mallocs_per_query":  {
+                                                                                                                                  "baseline":  216.143,
+                                                                                                                                  "optimized":  186.731
+                                                                                                                              }
+                                                                                             },
+                                                          "cpu_and_trace_hotspots":  {
+                                                                                         "cpu_total_s":  {
+                                                                                                             "baseline":  247.64,
+                                                                                                             "optimized":  89.95
+                                                                                                         },
+                                                                                         "cpu_sqlite_driver_open_s":  {
+                                                                                                                          "baseline":  199.55,
+                                                                                                                          "baseline_pct":  80.58,
+                                                                                                                          "optimized":  0,
+                                                                                                                          "optimized_pct":  0
+                                                                                                                      },
+                                                                                         "cpu_sqlite_open_pragma_exec_s":  {
+                                                                                                                               "baseline":  177.52,
+                                                                                                                               "baseline_pct":  71.68,
+                                                                                                                               "optimized":  0,
+                                                                                                                               "optimized_pct":  0
+                                                                                                                           },
+                                                                                         "cpu_sqlite_conn_final_close_s":  {
+                                                                                                                               "baseline":  16.1,
+                                                                                                                               "baseline_pct":  6.5,
+                                                                                                                               "optimized":  0,
+                                                                                                                               "optimized_pct":  0
+                                                                                                                           },
+                                                                                         "cpu_acquire_reader_s":  {
+                                                                                                                      "baseline":  199.55,
+                                                                                                                      "baseline_pct":  80.58,
+                                                                                                                      "optimized":  0.36,
+                                                                                                                      "optimized_pct":  0.4
+                                                                                                                  },
+                                                                                         "trace_syscall_total_s":  {
+                                                                                                                       "baseline_6s":  174.05,
+                                                                                                                       "optimized_3s":  12.3
+                                                                                                                   },
+                                                                                         "trace_syscall_sqlite_open_plus_close_s":  {
+                                                                                                                                        "baseline_6s":  163.67,
+                                                                                                                                        "baseline_pct":  94.04,
+                                                                                                                                        "optimized_3s":  0,
+                                                                                                                                        "optimized_pct":  0
+                                                                                                                                    },
+                                                                                         "trace_syscall_sqlite_prepare_and_query_s":  {
+                                                                                                                                          "optimized_3s":  6.15,
+                                                                                                                                          "optimized_pct":  49.98,
+                                                                                                                                          "detail":  "SQLiteConn.prepareWithCache=2.94s (23.92%, incl. _sqlite3_prepare_v2_internal=1.74s + CString=1.05s!), bindAndFirstStep=1.56s (12.71%), step_values=0.63s, decltype/column_name=0.62s"
+                                                                                                                                      },
+                                                                                         "goroutines_in_sqlite_open_mid_run":  {
+                                                                                                                                   "baseline":  "27 of 32 workers (84.4%)",
+                                                                                                                                   "optimized":  "0 of 32 workers (0%)"
+                                                                                                                               },
+                                                                                         "new_residual_hotspots":  [
+                                                                                                                       "Go runtime lock/scheduler contention at 34k QPS: runtime.osyield.func1 (20.87s / 23.20% CPU), runtime.lock2 (18.04s / 20.06%), runtime.semasleep (15.41s / 17.13%), readIndexCoalescer.runLoop chansend1 (9.56s / 58.97% of 16.21s sched delay)",
+                                                                                                                       "Per-query SQLite prepare/finalize without prepared-statement cache hit: SQLiteConn.prepareWithCache = 2.94s (23.92% of syscall), incl. CString malloc = 1.05s + sqlite3_prepare_v2 = 1.74s!",
+                                                                                                                       "High allocation rate (325.6 MB/s, 4.56 GB / 14s, 88.4M mallocs, 380 GC cycles / 293.6ms STW): db.(*Conn).queryStmt = 1501.6 MB (32.84%, 31.5M objs), http.writeResponse/json.Marshal = 763.2 MB (16.69%), http.readRequest = 725.2 MB (15.86%), http.ParseRequest = 470.1 MB (10.28%)",
+                                                                                                                       "net/http.(*connReader).abortPendingRead sync.Cond.Wait (5.65s / 8.88% sync; 15 goroutines in goroutine_debug1) and database/sql.(*Rows).close -\u003e context.(*cancelCtx).cancel (612.5ms / 3.78% sched)"
+                                                                                                                   ]
+                                                                                     }
+                                                      },
+                      "3node_follower_write_c32":  {
+                                                       "throughput_and_latency":  {
+                                                                                      "baseline_qps":  66.75,
+                                                                                      "optimized_qps":  189.333,
+                                                                                      "qps_speedup_x":  2.84,
+                                                                                      "baseline_p50_ms":  471.219,
+                                                                                      "optimized_p50_ms":  159.349,
+                                                                                      "baseline_avg_ms":  477.805,
+                                                                                      "optimized_avg_ms":  170.529,
+                                                                                      "baseline_p99_ms":  592.045,
+                                                                                      "optimized_p99_ms":  383.231
+                                                                                  },
+                                                       "write_coalescing_and_boltdb":  {
+                                                                                           "db_executions_14s":  {
+                                                                                                                     "baseline":  976,
+                                                                                                                     "optimized":  2657,
+                                                                                                                     "ratio_x":  2.72
+                                                                                                                 },
+                                                                                           "follower1_remote_execs_14s":  {
+                                                                                                                              "baseline":  486,
+                                                                                                                              "optimized":  1329
+                                                                                                                          },
+                                                                                           "leader_num_write_coalesce_batches":  167,
+                                                                                           "leader_num_write_coalesce_requests":  2657,
+                                                                                           "leader_avg_requests_per_raft_batch":  15.91,
+                                                                                           "leader_bolt_writes_per_committed_tx":  {
+                                                                                                                                       "baseline":  4.077,
+                                                                                                                                       "optimized":  0.346,
+                                                                                                                                       "reduction_x":  11.77
+                                                                                                                                   },
+                                                                                           "follower_bolt_writes_per_committed_tx":  {
+                                                                                                                                         "baseline":  4.052,
+                                                                                                                                         "optimized":  0.346,
+                                                                                                                                         "reduction_x":  11.7
+                                                                                                                                     },
+                                                                                           "leader_bolt_write_time_ms":  {
+                                                                                                                             "baseline":  13778.19,
+                                                                                                                             "baseline_wall_pct":  98.416,
+                                                                                                                             "optimized":  2382.635,
+                                                                                                                             "optimized_wall_pct":  17.019
+                                                                                                                         },
+                                                                                           "follower_bolt_write_time_ms":  {
+                                                                                                                               "baseline":  13647.429,
+                                                                                                                               "baseline_wall_pct":  97.482,
+                                                                                                                               "optimized":  2938.188,
+                                                                                                                               "optimized_wall_pct":  20.987
+                                                                                                                           }
+                                                                                       },
+                                                       "follower_pool_and_forwarding_trace":  {
+                                                                                                  "idleConn_watch_net_ms":  {
+                                                                                                                                "baseline":  30750,
+                                                                                                                                "baseline_pct":  10.75,
+                                                                                                                                "optimized_3s":  2376.91,
+                                                                                                                                "optimized_pct":  2,
+                                                                                                                                "per_sec_reduction_x":  6.47
+                                                                                                                            },
+                                                                                                  "idleConn_activate_sync_us":  {
+                                                                                                                                    "baseline":  16799.31,
+                                                                                                                                    "optimized_3s":  323.95,
+                                                                                                                                    "per_sec_reduction_x":  25.93
+                                                                                                                                },
+                                                                                                  "idleConn_watch_sched_us":  {
+                                                                                                                                  "baseline":  2464.74,
+                                                                                                                                  "baseline_pct":  6.97,
+                                                                                                                                  "optimized_3s":  89.72,
+                                                                                                                                  "optimized_pct":  0.38,
+                                                                                                                                  "per_sec_reduction_x":  13.74
+                                                                                                                              },
+                                                                                                  "setReadDeadline_sched_us":  {
+                                                                                                                                   "baseline":  5945.11,
+                                                                                                                                   "baseline_pct":  16.82,
+                                                                                                                                   "optimized_3s":  518.02,
+                                                                                                                                   "optimized_pct":  2.19,
+                                                                                                                                   "optimized_pool_activate_share_us":  70.55,
+                                                                                                                                   "per_sec_reduction_x":  5.74
+                                                                                                                               },
+                                                                                                  "follower_cpu_total_s":  {
+                                                                                                                               "baseline":  15.54,
+                                                                                                                               "optimized":  7.37
+                                                                                                                           },
+                                                                                                  "follower_cpu_bolt_fdatasync_s":  {
+                                                                                                                                        "baseline":  7.58,
+                                                                                                                                        "baseline_pct":  48.78,
+                                                                                                                                        "optimized":  1.55,
+                                                                                                                                        "optimized_pct":  21.03
+                                                                                                                                    },
+                                                                                                  "leader_cpu_total_s":  {
+                                                                                                                             "baseline":  15.63,
+                                                                                                                             "optimized":  6.51
+                                                                                                                         },
+                                                                                                  "leader_cpu_bolt_fdatasync_s":  {
+                                                                                                                                      "baseline":  7.49,
+                                                                                                                                      "baseline_pct":  47.92,
+                                                                                                                                      "optimized":  1.23,
+                                                                                                                                      "optimized_pct":  18.89
+                                                                                                                                  },
+                                                                                                  "leader_trace_raft_applylog_sync_ms":  {
+                                                                                                                                             "baseline":  30020,
+                                                                                                                                             "optimized_3s":  0,
+                                                                                                                                             "note":  "Replaced by writeCoalescer.Submit (92.53s across 32 waiters) feeding 1 coalesced Raft Apply per ~16 writes; leader ApplyLog backpressure eliminated"
+                                                                                                                                         },
+                                                                                                  "new_residual_hotspots":  [
+                                                                                                                                "db.(*Conn).ExecuteBatch.func3 (single batched SQLite COMMIT) on Leader (3.97s / 61.0% CPU; 1.50s / 58.2% syscall) \u0026 Follower (3.99s / 54.1% CPU; 1.56s / 59.4% syscall)",
+                                                                                                                                "Follower-to-Leader forwarding still sends 1 RPC per client write (46.49s / 39.18% net Read wait); batching writes on the Follower proxy before RPC forwarding would further cut cluster RPC RTT and Protobuf marshal/unmarshal overhead"
+                                                                                                                            ]
+                                                                                              }
+                                                   }
+                  }
+}

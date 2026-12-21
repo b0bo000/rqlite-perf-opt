@@ -1,0 +1,38 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: alloc_objects
+Time: 2026-12-20 01:48:38 CST
+Showing nodes accounting for 1069315, 42.04% of 2543844 total
+Dropped 220 nodes (cum <= 12719)
+Showing top 30 nodes out of 154
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%    1201216 47.22%  github.com/hashicorp/raft.(*NetworkTransport).handleConn
+    498312 19.59% 19.59%    1201214 47.22%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand
+         0     0% 19.59%     778668 30.61%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0% 19.59%     698787 27.47%  github.com/hashicorp/raft.(*Raft).runFSM
+     65536  2.58% 22.17%     694429 27.30%  github.com/hashicorp/raft.(*Raft).runFSM.func2 (inline)
+         0     0% 22.17%     628893 24.72%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).Process
+         0     0% 22.17%     628893 24.72%  github.com/rqlite/rqlite/v10/store.(*FSM).ApplyBatch
+         0     0% 22.17%     628893 24.72%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply
+         0     0% 22.17%     628893 24.72%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply.func2
+         0     0% 22.17%     628893 24.72%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApplyBatch
+         0     0% 22.17%     626725 24.64%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).ProcessCommand
+         0     0% 22.17%     479259 18.84%  net/http.(*conn).serve
+    194433  7.64% 29.81%     438114 17.22%  github.com/hashicorp/raft.(*Raft).appendEntries
+      8192  0.32% 30.13%     427402 16.80%  github.com/rqlite/rqlite/v10/command.UnmarshalExecuteBatch
+     65539  2.58% 32.71%     423813 16.66%  github.com/hashicorp/raft.(*Raft).processHeartbeat
+         0     0% 32.71%     399344 15.70%  google.golang.org/protobuf/internal/impl.(*MessageInfo).unmarshal
+         0     0% 32.71%     399344 15.70%  google.golang.org/protobuf/internal/impl.(*MessageInfo).unmarshalPointer
+         0     0% 32.71%     399344 15.70%  google.golang.org/protobuf/internal/impl.(*MessageInfo).unmarshalPointerEager
+         0     0% 32.71%     399344 15.70%  google.golang.org/protobuf/proto.Unmarshal
+         0     0% 32.71%     399344 15.70%  google.golang.org/protobuf/proto.UnmarshalOptions.unmarshal
+         0     0% 32.71%     388984 15.29%  google.golang.org/protobuf/internal/impl.consumeMessageInfo
+         0     0% 32.71%     380792 14.97%  google.golang.org/protobuf/internal/impl.consumeMessageSliceInfo
+         0     0% 32.71%     370213 14.55%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0% 32.71%     370213 14.55%  net/http.serverHandler.ServeHTTP
+      4096  0.16% 32.87%     332659 13.08%  github.com/rqlite/rqlite/v10/http.(*Service).execute
+         0     0% 32.87%     332659 13.08%  github.com/rqlite/rqlite/v10/http.(*Service).handleExecute
+         0     0% 32.87%     216822  8.52%  reflect.New
+    216822  8.52% 41.39%     216822  8.52%  reflect.unsafe_New
+     16385  0.64% 42.04%     193452  7.60%  github.com/rqlite/rqlite/v10/db.(*Conn).executeStmt
+         0     0% 42.04%     180229  7.08%  github.com/hashicorp/go-metrics.(*Metrics).MeasureSinceWithLabels

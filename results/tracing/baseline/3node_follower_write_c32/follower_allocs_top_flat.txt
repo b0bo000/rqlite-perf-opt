@@ -1,0 +1,33 @@
+﻿File: rqlited-baseline.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-baseline.exe2026-12-20 00:12:15.9221299 +0800 CST
+Type: alloc_space
+Time: 2026-12-20 00:34:36 CST
+Showing nodes accounting for 128.89MB, 84.24% of 153.01MB total
+Dropped 135 nodes (cum <= 0.77MB)
+Showing top 25 nodes out of 167
+      flat  flat%   sum%        cum   cum%
+      42MB 27.45% 27.45%    78.01MB 50.98%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand
+   13.61MB  8.89% 36.35%    13.61MB  8.89%  go.etcd.io/bbolt/internal/common.ReadInodeFromPage
+      13MB  8.50% 44.84%    54.23MB 35.44%  github.com/hashicorp/raft.(*Raft).appendEntries
+      10MB  6.54% 51.38%       10MB  6.54%  github.com/hashicorp/go-metrics.(*Metrics).allowMetric
+    7.60MB  4.97% 56.35%     7.60MB  4.97%  go.etcd.io/bbolt.(*node).put
+    5.50MB  3.59% 59.94%       20MB 13.07%  github.com/hashicorp/raft.(*Raft).processHeartbeat
+    4.50MB  2.94% 62.89%     4.50MB  2.94%  github.com/hashicorp/go-msgpack/v2/codec.decByteSlice
+       4MB  2.61% 65.50%        4MB  2.61%  reflect.unsafe_New
+    3.51MB  2.30% 67.80%     3.51MB  2.30%  go.etcd.io/bbolt.(*Tx).writeMeta
+    3.01MB  1.97% 69.76%     3.01MB  1.97%  runtime.mallocgc
+    2.66MB  1.74% 71.50%     2.66MB  1.74%  os.init.func1
+    2.50MB  1.63% 73.14%     2.50MB  1.63%  bytes.growSlice
+    2.50MB  1.63% 74.77%     2.50MB  1.63%  syscall.Getenv
+    1.92MB  1.25% 76.03%     3.55MB  2.32%  compress/flate.NewWriter
+    1.50MB  0.98% 77.01%     1.50MB  0.98%  github.com/rqlite/rqlite/v10/http.makeParameter
+    1.50MB  0.98% 77.99%     1.50MB  0.98%  github.com/hashicorp/raft.(*NetworkTransport).EncodePeer
+    1.34MB  0.88% 78.87%     1.34MB  0.88%  compress/flate.(*fastGen).addBlock
+    1.16MB  0.76% 79.62%     1.16MB  0.76%  runtime/pprof.StartCPUProfile
+    1.06MB   0.7% 80.32%     1.63MB  1.07%  compress/flate.(*compressor).init
+       1MB  0.66% 80.97%        1MB  0.66%  bufio.NewWriterSize
+       1MB  0.65% 81.63%        1MB  0.65%  go.etcd.io/bbolt/internal/common.Pgids.Merge
+       1MB  0.65% 82.28%     3.50MB  2.29%  go.etcd.io/bbolt.(*DB).beginRWTx
+       1MB  0.65% 82.93%        1MB  0.65%  google.golang.org/protobuf/internal/impl.consumeBytesNoZero
+       1MB  0.65% 83.59%     2.50MB  1.63%  github.com/rqlite/rqlite/v10/db.(*Conn).executeStmt
+       1MB  0.65% 84.24%        1MB  0.65%  google.golang.org/protobuf/internal/impl.consumeStringValidateUTF8

@@ -1,0 +1,38 @@
+﻿Main binary filename not available.
+Type: delay
+Active filters:
+   focus=rqlite|hashicorp/raft|bbolt|sqlite|database/sql|net/http\.\(\*conn\)\.serv…
+Showing nodes accounting for 2043.69ms, 88.91% of 2298.74ms total
+Dropped 143 nodes (cum <= 11.49ms)
+Showing top 30 nodes out of 60
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%  2270.69ms 98.78%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0%     0%  1578.81ms 68.68%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0%     0%  1578.81ms 68.68%  github.com/hashicorp/raft.(*Raft).runFSM.func2
+         0     0%     0%  1578.81ms 68.68%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).Process
+         0     0%     0%  1578.81ms 68.68%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).ProcessCommand
+         0     0%     0%  1578.81ms 68.68%  github.com/rqlite/rqlite/v10/store.(*FSM).ApplyBatch
+         0     0%     0%  1578.81ms 68.68%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply
+         0     0%     0%  1578.81ms 68.68%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply.func2
+         0     0%     0%  1578.81ms 68.68%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApplyBatch
+         0     0%     0%  1577.79ms 68.64%  database/sql.(*Conn).ExecContext
+         0     0%     0%  1577.79ms 68.64%  database/sql.(*DB).execDC
+         0     0%     0%  1577.79ms 68.64%  database/sql.(*DB).execDC.func2
+         0     0%     0%  1577.79ms 68.64%  database/sql.ctxDriverExec
+         0     0%     0%  1577.79ms 68.64%  database/sql.withLock
+         0     0%     0%  1577.79ms 68.64%  github.com/rqlite/go-sqlite3.(*SQLiteConn).ExecContext
+         0     0%     0%  1577.79ms 68.64%  github.com/rqlite/go-sqlite3.(*SQLiteConn).exec
+         0     0%     0%  1330.10ms 57.86%  github.com/rqlite/rqlite/v10/db.(*Conn).ExecuteBatch
+         0     0%     0%  1330.10ms 57.86%  github.com/rqlite/rqlite/v10/db.(*DB).ExecuteBatch
+         0     0%     0%  1330.10ms 57.86%  github.com/rqlite/rqlite/v10/db.(*SwappableDB).ExecuteBatch
+         0     0%     0%  1323.85ms 57.59%  github.com/rqlite/go-sqlite3.(*SQLiteConn).execNoArgs
+         0     0%     0%  1323.77ms 57.59%  github.com/rqlite/go-sqlite3.(*SQLiteConn).execNoArgs.func1
+ 1323.77ms 57.59% 57.59%  1323.77ms 57.59%  github.com/rqlite/go-sqlite3._Cfunc__sqlite3_exec_no_args
+         0     0% 57.59%  1323.64ms 57.58%  github.com/rqlite/rqlite/v10/db.(*Conn).ExecuteBatch.func3
+         0     0% 57.59%  1323.64ms 57.58%  github.com/rqlite/rqlite/v10/db.(*Conn).ExecuteBatch.func3.1
+  719.93ms 31.32% 88.91%   719.93ms 31.32%  syscall.syscalln
+         0     0% 88.91%   719.61ms 31.30%  syscall.SyscallN
+         0     0% 88.91%   679.35ms 29.55%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0% 88.91%   679.35ms 29.55%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0% 88.91%   679.35ms 29.55%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 88.91%   679.35ms 29.55%  github.com/hashicorp/raft.(*Raft).run

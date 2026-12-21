@@ -1,0 +1,29 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 16906.96ms, 99.88% of 16926.52ms total
+Dropped 43 nodes (cum <= 84.63ms)
+      flat  flat%   sum%        cum   cum%
+11999.43ms 70.89% 70.89% 11999.43ms 70.89%  runtime.selectgo
+ 4907.53ms 28.99% 99.88%  4907.53ms 28.99%  runtime.chanrecv1
+         0     0% 99.88%  4907.20ms 28.99%  runtime.(*wakeableSleep).sleep
+         0     0% 99.88%  3378.31ms 19.96%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0% 99.88%  3019.43ms 17.84%  net/http.(*conn).serve
+         0     0% 99.88%  3000.60ms 17.73%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0% 99.88%  3000.60ms 17.73%  net/http.serverHandler.ServeHTTP
+         0     0% 99.88%  2999.97ms 17.72%  github.com/rqlite/rqlite/v10/http.(*Service).handlePprof
+         0     0% 99.88%  2999.97ms 17.72%  net/http/pprof.Trace
+         0     0% 99.88%  2999.97ms 17.72%  net/http/pprof.sleep
+         0     0% 99.88%  2920.54ms 17.25%  github.com/rqlite/rqlite/v10/store.(*NodeTransport).consume.func1
+         0     0% 99.88%  2907.40ms 17.18%  runtime.traceStartReadCPU.func1
+         0     0% 99.88%  2325.56ms 13.74%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 99.88%  2325.56ms 13.74%  github.com/hashicorp/raft.(*Raft).runFollower
+         0     0% 99.88%  2000.15ms 11.82%  runtime.(*traceAdvancerState).start.func1
+         0     0% 99.88%  1848.86ms 10.92%  github.com/rqlite/rqlite/v10/tcp/pool.(*channelPool).watchScanner
+         0     0% 99.88%   838.71ms  4.96%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0% 99.88%   595.49ms  3.52%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand
+         0     0% 99.88%   595.49ms  3.52%  github.com/hashicorp/raft.(*NetworkTransport).handleConn
+         0     0% 99.88%   456.69ms  2.70%  github.com/hashicorp/raft.(*deferError).Error
+         0     0% 99.88%   255.97ms  1.51%  github.com/rqlite/rqlite/v10/store.(*Store).Snapshot
+         0     0% 99.88%   255.97ms  1.51%  github.com/rqlite/rqlite/v10/store.(*Store).runWALSnapshotting.func1
+         0     0% 99.88%   214.04ms  1.26%  github.com/hashicorp/raft.(*Raft).runSnapshots
+         0     0% 99.88%   214.04ms  1.26%  github.com/hashicorp/raft.(*Raft).takeSnapshot

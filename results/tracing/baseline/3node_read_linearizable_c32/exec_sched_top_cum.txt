@@ -1,0 +1,41 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 2323913.60us, 56.16% of 4138152.83us total
+Dropped 862 nodes (cum <= 20690.76us)
+Showing top 35 nodes out of 99
+      flat  flat%   sum%        cum   cum%
+         0     0%     0% 1302685.57us 31.48%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0%     0% 1289341.57us 31.16%  net/http.(*conn).serve
+   13.80us 0.00033% 0.00033% 1061776.46us 25.66%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0% 0.00033% 1061776.46us 25.66%  net/http.serverHandler.ServeHTTP
+  130.16us 0.0031% 0.0035% 1054446.57us 25.48%  github.com/rqlite/rqlite/v10/http.(*Service).handleQuery
+1020701.28us 24.67% 24.67% 1020701.28us 24.67%  runtime.chansend1
+    7.80us 0.00019% 24.67% 1010816.60us 24.43%  github.com/rqlite/rqlite/v10/proxy.(*Proxy).Query
+  155.22us 0.0038% 24.67% 1010693.02us 24.42%  github.com/rqlite/rqlite/v10/store.(*Store).Query
+    8.91us 0.00022% 24.67% 887026.74us 21.44%  github.com/rqlite/rqlite/v10/db.(*SwappableDB).QueryWithContext
+    0.68us 1.6e-05% 24.67% 887017.83us 21.44%  github.com/rqlite/rqlite/v10/db.(*DB).QueryWithContext
+         0     0% 24.67% 826072.70us 19.96%  github.com/rqlite/rqlite/v10/db.(*Conn).Query
+    9.79us 0.00024% 24.67% 826049.07us 19.96%  github.com/rqlite/rqlite/v10/db.(*Conn).queryStmt
+  440.89us 0.011% 24.68% 787778.31us 19.04%  database/sql.(*Rows).Next
+    2.87us 6.9e-05% 24.68% 783682.79us 18.94%  database/sql.(*Rows).close
+         0     0% 24.68% 783162.60us 18.93%  database/sql.(*Rows).Close
+  641.51us 0.016% 24.70% 775249.37us 18.73%  context.WithCancel.func1
+771968.31us 18.65% 43.35% 774697.66us 18.72%  context.(*cancelCtx).cancel
+         0     0% 43.35% 757418.07us 18.30%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 43.35% 757370.97us 18.30%  github.com/hashicorp/raft.(*Raft).runLeader
+         0     0% 43.35% 757341.19us 18.30%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 43.35% 542784.43us 13.12%  github.com/hashicorp/raft.(*deferError).respond
+         0     0% 43.35% 519160.49us 12.55%  github.com/hashicorp/raft.(*Raft).heartbeat
+         0     0% 43.35% 519160.49us 12.55%  github.com/hashicorp/raft.(*Raft).replicate.func1
+         0     0% 43.35% 486389.04us 11.75%  github.com/hashicorp/raft.(*followerReplication).notifyAll
+ 1496.66us 0.036% 43.39% 485724.64us 11.74%  github.com/hashicorp/raft.(*verifyFuture).vote
+    3.98us 9.6e-05% 43.39% 206905.35us  5.00%  github.com/hashicorp/raft.(*Raft).verifyLeader
+         0     0% 43.39% 206345.89us  4.99%  net/http.(*response).finishRequest
+205957.08us  4.98% 48.37% 206076.54us  4.98%  runtime.selectnbsend
+         0     0% 48.37% 206066.02us  4.98%  github.com/hashicorp/raft.asyncNotifyCh
+ 1497.72us 0.036% 48.40% 193955.71us  4.69%  net.(*conn).SetReadDeadline
+192444.20us  4.65% 53.05% 192858.96us  4.66%  internal/poll.setDeadlineImpl
+    7.56us 0.00018% 53.05% 192728.55us  4.66%  net/http.(*connReader).abortPendingRead
+         0     0% 53.05% 192457.99us  4.65%  internal/poll.(*FD).SetReadDeadline
+         0     0% 53.05% 192457.99us  4.65%  net.(*netFD).SetReadDeadline
+128425.17us  3.10% 56.16% 128425.17us  3.10%  runtime.systemstack_switch

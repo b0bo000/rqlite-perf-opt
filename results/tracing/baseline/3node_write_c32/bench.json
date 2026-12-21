@@ -1,0 +1,44 @@
+{
+  "name": "3node_write_c32",
+  "mode": "write_single",
+  "urls": [
+    "http://127.0.0.1:14003"
+  ],
+  "concurrency": 32,
+  "warmup_seconds": 2,
+  "duration_seconds": 12,
+  "timestamp": "2026-12-19T16:33:52Z",
+  "total_requests": 772,
+  "success_count": 772,
+  "error_count": 0,
+  "qps": 64.333,
+  "effective_stmts_per_sec": 64.333,
+  "latency": {
+    "count": 772,
+    "min_ms": 399.922,
+    "avg_ms": 497.255,
+    "p50_ms": 486.998,
+    "p90_ms": 592.659,
+    "p95_ms": 618.495,
+    "p99_ms": 647.161,
+    "p999_ms": 660.374,
+    "max_ms": 660.374
+  },
+  "per_second_qps": [
+    60,
+    63,
+    65,
+    66,
+    66,
+    51,
+    64,
+    66,
+    75,
+    75,
+    59,
+    62
+  ],
+  "served_by_counts": {
+    "127.0.0.1:14003": 772
+  }
+}

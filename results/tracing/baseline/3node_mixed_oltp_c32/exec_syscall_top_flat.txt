@@ -1,0 +1,31 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 60.42s, 99.39% of 60.79s total
+Dropped 682 nodes (cum <= 0.30s)
+Showing top 25 nodes out of 73
+      flat  flat%   sum%        cum   cum%
+    47.45s 78.05% 78.05%     47.45s 78.05%  github.com/rqlite/go-sqlite3._Cfunc_sqlite3_exec
+     5.93s  9.75% 87.80%      5.93s  9.75%  github.com/rqlite/go-sqlite3._Cfunc__sqlite3_step_row_internal
+     5.51s  9.06% 96.87%      5.51s  9.06%  syscall.syscalln
+     1.53s  2.52% 99.39%      1.53s  2.52%  github.com/rqlite/go-sqlite3._Cfunc_sqlite3_close_v2
+         0     0% 99.39%      1.53s  2.52%  database/sql.(*Conn).Close
+         0     0% 99.39%      5.94s  9.77%  database/sql.(*Conn).ExecContext
+         0     0% 99.39%      1.53s  2.52%  database/sql.(*Conn).close
+         0     0% 99.39%     47.66s 78.41%  database/sql.(*DB).Conn
+         0     0% 99.39%     47.66s 78.41%  database/sql.(*DB).Conn.func1
+         0     0% 99.39%     47.66s 78.41%  database/sql.(*DB).conn
+         0     0% 99.39%      5.94s  9.77%  database/sql.(*DB).execDC
+         0     0% 99.39%      5.94s  9.77%  database/sql.(*DB).execDC.func2
+         0     0% 99.39%      1.53s  2.52%  database/sql.(*DB).putConn
+         0     0% 99.39%     47.66s 78.41%  database/sql.(*DB).retry
+         0     0% 99.39%      1.53s  2.52%  database/sql.(*driverConn).Close
+         0     0% 99.39%      1.53s  2.52%  database/sql.(*driverConn).finalClose
+         0     0% 99.39%      1.53s  2.52%  database/sql.(*driverConn).finalClose.func2
+         0     0% 99.39%      1.53s  2.52%  database/sql.(*driverConn).releaseConn
+         0     0% 99.39%      5.94s  9.77%  database/sql.ctxDriverExec
+         0     0% 99.39%      7.57s 12.46%  database/sql.withLock
+         0     0% 99.39%      5.04s  8.29%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0% 99.39%      5.04s  8.29%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0% 99.39%      5.08s  8.36%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 99.39%      5.15s  8.47%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 99.39%      6.06s  9.96%  github.com/hashicorp/raft.(*Raft).runFSM

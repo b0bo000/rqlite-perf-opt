@@ -1,0 +1,37 @@
+﻿File: rqlited-baseline.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-baseline.exe2026-12-20 00:12:15.9221299 +0800 CST
+Type: alloc_space
+Time: 2026-12-20 00:34:21 CST
+Showing nodes accounting for 8770.44kB, 29.24% of 29989.61kB total
+Showing top 30 nodes out of 188
+      flat  flat%   sum%        cum   cum%
+         0     0%     0% 15531.03kB 51.79%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0%     0% 12360.90kB 41.22%  github.com/hashicorp/raft.(*Raft).appendEntries
+         0     0%     0% 11848.90kB 39.51%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0%     0% 11848.90kB 39.51%  github.com/hashicorp/raft.(*Raft).processRPC
+         0     0%     0% 11848.90kB 39.51%  github.com/hashicorp/raft.(*Raft).run
+         0     0%     0% 11848.90kB 39.51%  github.com/hashicorp/raft.(*Raft).runFollower
+         0     0%     0% 11848.90kB 39.51%  github.com/rqlite/raft-boltdb/v2.(*BoltStore).StoreLogs
+         0     0%     0%  8505.50kB 28.36%  net/http.(*conn).serve
+         0     0%     0%  6454.17kB 21.52%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0%     0%  6454.17kB 21.52%  net/http.serverHandler.ServeHTTP
+         0     0%     0%  5662.30kB 18.88%  go.etcd.io/bbolt.(*Bucket).Put
+         0     0%     0%  4650.25kB 15.51%  go.etcd.io/bbolt.(*Tx).Commit
+  512.07kB  1.71%  1.71%  4125.21kB 13.76%  go.etcd.io/bbolt.(*Bucket).node
+         0     0%  1.71%  4125.21kB 13.76%  go.etcd.io/bbolt.(*Cursor).node
+         0     0%  1.71%  4096.59kB 13.66%  github.com/rqlite/rqlite/v10/http.(*Service).execute
+         0     0%  1.71%  4096.59kB 13.66%  github.com/rqlite/rqlite/v10/http.(*Service).handleExecute
+         0     0%  1.71%  3613.14kB 12.05%  go.etcd.io/bbolt.(*node).childAt
+         0     0%  1.71%  3613.14kB 12.05%  go.etcd.io/bbolt.(*node).read
+ 3613.14kB 12.05% 13.76%  3613.14kB 12.05%  go.etcd.io/bbolt/internal/common.ReadInodeFromPage
+ 1536.07kB  5.12% 18.88%  3584.19kB 11.95%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand
+         0     0% 18.88%  3584.19kB 11.95%  github.com/hashicorp/raft.(*NetworkTransport).handleConn
+ 3109.15kB 10.37% 29.24%  3109.15kB 10.37%  go.etcd.io/bbolt.(*node).put
+         0     0% 29.24%  3108.25kB 10.36%  go.etcd.io/bbolt.(*Bucket).spill
+         0     0% 29.24%  3108.25kB 10.36%  go.etcd.io/bbolt.(*node).spill
+         0     0% 29.24%  2560.22kB  8.54%  github.com/rqlite/rqlite/v10/http.ParseRequest
+         0     0% 29.24%  2357.59kB  7.86%  github.com/rqlite/rqlite/v10/http.(*Service).handlePprof
+         0     0% 29.24%     2148kB  7.16%  sync.(*Pool).Get
+         0     0% 29.24%  2048.13kB  6.83%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0% 29.24%  2048.13kB  6.83%  github.com/hashicorp/raft.(*Raft).runFSM.func1
+         0     0% 29.24%  2048.13kB  6.83%  github.com/hashicorp/raft.(*Raft).runFSM.func2 (inline)

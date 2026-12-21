@@ -1,0 +1,41 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 147.66s, 84.84% of 174.05s total
+Dropped 576 nodes (cum <= 0.87s)
+Showing top 35 nodes out of 77
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%    170.84s 98.15%  net/http.(*conn).serve
+         0     0%     0%    169.23s 97.23%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0%     0%    169.23s 97.23%  net/http.serverHandler.ServeHTTP
+         0     0%     0%    169.19s 97.21%  github.com/rqlite/rqlite/v10/db.(*DB).QueryWithContext
+         0     0%     0%    169.19s 97.21%  github.com/rqlite/rqlite/v10/db.(*SwappableDB).QueryWithContext
+         0     0%     0%    169.19s 97.21%  github.com/rqlite/rqlite/v10/proxy.(*Proxy).Query
+         0     0%     0%    169.19s 97.21%  github.com/rqlite/rqlite/v10/store.(*Store).Query
+         0     0%     0%    169.18s 97.20%  github.com/rqlite/rqlite/v10/http.(*Service).handleQuery
+         0     0%     0%    148.72s 85.44%  database/sql.(*DB).conn
+         0     0%     0%    148.72s 85.44%  database/sql.(*DB).retry
+         0     0%     0%    148.72s 85.44%  github.com/rqlite/go-sqlite3.(*SQLiteDriver).Open
+         0     0%     0%    148.72s 85.44%  github.com/rqlite/rqlite/v10/db.(*connector).Connect
+         0     0%     0%    148.72s 85.44%  database/sql.(*DB).Conn
+         0     0%     0%    148.72s 85.44%  database/sql.(*DB).Conn.func1
+         0     0%     0%    148.72s 85.44%  github.com/rqlite/rqlite/v10/db.(*DB).AcquireReader
+         0     0%     0%    148.72s 85.44%  github.com/rqlite/rqlite/v10/db.(*pool).acquire
+         0     0%     0%    129.46s 74.38%  github.com/rqlite/go-sqlite3.(*SQLiteDriver).Open.func6
+         0     0%     0%    129.39s 74.34%  github.com/rqlite/go-sqlite3.(*SQLiteDriver).Open.func6.1
+   129.39s 74.34% 74.34%    129.39s 74.34%  github.com/rqlite/go-sqlite3._Cfunc_sqlite3_exec
+         0     0% 74.34%     19.95s 11.46%  database/sql.withLock
+         0     0% 74.34%     18.27s 10.49%  github.com/rqlite/go-sqlite3.(*SQLiteDriver).Open.func3
+    18.27s 10.49% 84.84%     18.27s 10.49%  github.com/rqlite/go-sqlite3._Cfunc__sqlite3_open_v2
+         0     0% 84.84%     14.95s  8.59%  sync.(*Once).Do
+         0     0% 84.84%     14.95s  8.59%  sync.(*Once).doSlow
+         0     0% 84.84%     14.95s  8.59%  database/sql.(*driverConn).finalClose
+         0     0% 84.84%     14.95s  8.59%  database/sql.(*driverConn).finalClose.func2
+         0     0% 84.84%     14.95s  8.59%  github.com/rqlite/go-sqlite3.(*SQLiteConn).Close
+         0     0% 84.84%     14.95s  8.59%  database/sql.(*Conn).Close
+         0     0% 84.84%     14.95s  8.59%  database/sql.(*Conn).close
+         0     0% 84.84%     14.95s  8.59%  database/sql.(*DB).putConn
+         0     0% 84.84%     14.95s  8.59%  database/sql.(*driverConn).Close
+         0     0% 84.84%     14.95s  8.59%  database/sql.(*driverConn).releaseConn
+         0     0% 84.84%     14.95s  8.59%  github.com/rqlite/rqlite/v10/db.(*Conn).Close
+         0     0% 84.84%     14.95s  8.59%  github.com/rqlite/rqlite/v10/db.(*Conn).Close.func1
+         0     0% 84.84%     14.92s  8.57%  github.com/rqlite/go-sqlite3.(*SQLiteConn).Close.func1

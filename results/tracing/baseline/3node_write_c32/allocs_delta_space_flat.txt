@@ -1,0 +1,32 @@
+﻿File: rqlited-baseline.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-baseline.exe2026-12-20 00:12:15.9221299 +0800 CST
+Type: alloc_space
+Time: 2026-12-20 00:33:38 CST
+Showing nodes accounting for 28920.08kB, 76.86% of 37624.66kB total
+Showing top 25 nodes out of 209
+      flat  flat%   sum%        cum   cum%
+ 4125.39kB 10.96% 10.96%  4125.39kB 10.96%  go.etcd.io/bbolt/internal/common.ReadInodeFromPage
+ 3072.10kB  8.17% 19.13%  3072.10kB  8.17%  github.com/rqlite/rqlite/v10/db.parametersToValues
+ 2570.01kB  6.83% 25.96%  2570.01kB  6.83%  go.etcd.io/bbolt.(*Tx).writeMeta
+ 1558.74kB  4.14% 30.10%  1558.74kB  4.14%  go.etcd.io/bbolt.(*node).put
+ 1536.30kB  4.08% 34.19%  1536.30kB  4.08%  database/sql.driverArgsConnLocked
+ 1536.09kB  4.08% 38.27%  1536.09kB  4.08%  reflect.unsafe_New
+ 1536.08kB  4.08% 42.35%  1536.08kB  4.08%  google.golang.org/protobuf/internal/impl.pointer.AppendPointerSlice
+ 1184.27kB  3.15% 45.50%  1184.27kB  3.15%  runtime/pprof.StartCPUProfile
+ 1024.50kB  2.72% 48.22%  1024.50kB  2.72%  github.com/hashicorp/raft.(*Raft).processLogs
+ 1024.50kB  2.72% 50.95%  1024.50kB  2.72%  github.com/hashicorp/raft.(*Raft).setNewLogs
+ 1024.14kB  2.72% 53.67%  1602.80kB  4.26%  go.etcd.io/bbolt.(*Tx).allocate
+ 1024.06kB  2.72% 56.39%  1024.06kB  2.72%  github.com/hashicorp/go-msgpack/codec.(*BasicHandle).fn
+ 1024.02kB  2.72% 59.11%  1024.02kB  2.72%  github.com/rqlite/go-sqlite3.(*SQLiteStmt).execSync
+  688.56kB  1.83% 60.94%   688.56kB  1.83%  compress/flate.(*fastGen).addBlock
+  655.29kB  1.74% 62.68%   655.29kB  1.74%  compress/flate.NewWriter
+  650.62kB  1.73% 64.41%   650.62kB  1.73%  bufio.NewWriterSize
+  578.66kB  1.54% 65.95%   578.66kB  1.54%  go.etcd.io/bbolt.(*DB).allocate
+  520.04kB  1.38% 67.33%   520.04kB  1.38%  net.adapterAddresses
+     514kB  1.37% 68.70%      514kB  1.37%  bufio.NewReaderSize
+  512.16kB  1.36% 70.06%   512.16kB  1.36%  encoding/json/jsontext.init.func4
+  512.12kB  1.36% 71.42%   512.12kB  1.36%  encoding/json/jsontext.(*decoderState).fetch
+  512.11kB  1.36% 72.78%   512.11kB  1.36%  net.newFD
+  512.10kB  1.36% 74.14%   512.10kB  1.36%  encoding/json/v2.makeStructFields
+  512.10kB  1.36% 75.50%   512.10kB  1.36%  go.etcd.io/bbolt.(*Bucket).Bucket
+  512.10kB  1.36% 76.86%   512.10kB  1.36%  syscall.Getenv

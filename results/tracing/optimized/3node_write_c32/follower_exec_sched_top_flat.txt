@@ -1,0 +1,31 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 1987.13us, 36.39% of 5461.22us total
+Dropped 21 nodes (cum <= 27.31us)
+Showing top 25 nodes out of 84
+      flat  flat%   sum%        cum   cum%
+  979.91us 17.94% 17.94%   979.91us 17.94%  runtime.selectgo
+  467.85us  8.57% 26.51%   467.85us  8.57%  runtime.chansend1
+  150.90us  2.76% 29.27%   150.90us  2.76%  runtime.gcMarkDone
+   65.95us  1.21% 30.48%    65.95us  1.21%  runtime.convTslice
+   60.23us  1.10% 31.58%   115.63us  2.12%  runtime.makeslice
+   46.57us  0.85% 32.44%    46.57us  0.85%  runtime.gcTrigger.test
+   41.21us  0.75% 33.19%    41.21us  0.75%  runtime.funcfile
+   29.09us  0.53% 33.72%    29.09us  0.53%  go.etcd.io/bbolt.(*Cursor).node
+   26.89us  0.49% 34.22%    26.89us  0.49%  github.com/rqlite/go-sqlite3.(*SQLiteConn).raiseCallbackPanic
+   18.33us  0.34% 34.55%    18.33us  0.34%  internal/poll.(*FD).Pwrite
+   17.68us  0.32% 34.87%    17.68us  0.32%  runtime.convT64
+   17.08us  0.31% 35.19%    17.08us  0.31%  github.com/rqlite/go-sqlite3.sqlTail
+   16.55us   0.3% 35.49%   129.69us  2.37%  go.etcd.io/bbolt.(*Tx).writeMeta
+   14.68us  0.27% 35.76%    14.68us  0.27%  runtime.pcdatavalue1
+    9.14us  0.17% 35.93%    17.98us  0.33%  syscall.UTF16FromString
+    8.76us  0.16% 36.09%    25.62us  0.47%  github.com/rqlite/go-sqlite3.(*SQLiteStmt).Close
+    8.69us  0.16% 36.25%    56.33us  1.03%  syscall.Getenv
+    7.64us  0.14% 36.39%    63.97us  1.17%  go.etcd.io/bbolt/internal/common.IsVerificationEnabled
+         0     0% 36.39%    78.05us  1.43%  database/sql.(*Conn).ExecContext
+         0     0% 36.39%    78.05us  1.43%  database/sql.(*DB).execDC
+         0     0% 36.39%    78.05us  1.43%  database/sql.(*DB).execDC.func2
+         0     0% 36.39%    78.05us  1.43%  database/sql.ctxDriverExec
+         0     0% 36.39%    78.05us  1.43%  database/sql.withLock
+         0     0% 36.39%   300.68us  5.51%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0% 36.39%   433.33us  7.93%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand

@@ -1,0 +1,32 @@
+﻿File: rqlited-baseline.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-baseline.exe2026-12-20 00:12:15.9221299 +0800 CST
+Type: alloc_space
+Time: 2026-12-20 00:34:21 CST
+Showing nodes accounting for 24869.34kB, 82.93% of 29989.61kB total
+Showing top 25 nodes out of 188
+      flat  flat%   sum%        cum   cum%
+ 3613.14kB 12.05% 12.05%  3613.14kB 12.05%  go.etcd.io/bbolt/internal/common.ReadInodeFromPage
+ 3109.15kB 10.37% 22.42%  3109.15kB 10.37%  go.etcd.io/bbolt.(*node).put
+    1634kB  5.45% 27.86%     1634kB  5.45%  os.init.func1
+ 1536.14kB  5.12% 32.99%  1536.14kB  5.12%  reflect.unsafe_New
+ 1536.12kB  5.12% 38.11%  1536.12kB  5.12%  github.com/rqlite/rqlite/v10/http.makeParameter
+ 1536.07kB  5.12% 43.23%  3584.19kB 11.95%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand
+ 1310.59kB  4.37% 47.60%  1310.59kB  4.37%  compress/flate.NewWriter
+ 1184.27kB  3.95% 51.55%  1184.27kB  3.95%  runtime/pprof.StartCPUProfile
+    1028kB  3.43% 54.98%     1028kB  3.43%  go.etcd.io/bbolt.(*Tx).writeMeta
+  688.56kB  2.30% 57.27%   688.56kB  2.30%  compress/flate.(*fastGen).addBlock
+  518.02kB  1.73% 59.00%   518.02kB  1.73%  runtime/pprof.(*protobuf).string
+     514kB  1.71% 60.71%      514kB  1.71%  bufio.NewReaderSize
+     514kB  1.71% 62.43%      514kB  1.71%  go.etcd.io/bbolt.Open.func2
+     513kB  1.71% 64.14%      513kB  1.71%  runtime.mallocgc
+     513kB  1.71% 65.85%      513kB  1.71%  bufio.NewWriterSize
+  512.20kB  1.71% 67.56%   512.20kB  1.71%  bytes.growSlice
+  512.17kB  1.71% 69.27%   512.17kB  1.71%  google.golang.org/protobuf/proto.MarshalOptions.marshal
+  512.17kB  1.71% 70.97%   512.17kB  1.71%  net/http.Header.Clone
+  512.17kB  1.71% 72.68%   512.17kB  1.71%  net/textproto.readMIMEHeader
+  512.16kB  1.71% 74.39%  1024.33kB  3.42%  net/http.readRequestLimit
+  512.11kB  1.71% 76.10%  1024.14kB  3.41%  go.etcd.io/bbolt.(*DB).beginRWTx
+  512.10kB  1.71% 77.80%   512.10kB  1.71%  syscall.Getenv
+  512.07kB  1.71% 79.51%  4125.21kB 13.76%  go.etcd.io/bbolt.(*Bucket).node
+  512.05kB  1.71% 81.22%   512.05kB  1.71%  encoding/json/v2.JoinOptions
+  512.05kB  1.71% 82.93%   512.05kB  1.71%  go.etcd.io/bbolt.(*node).splitTwo

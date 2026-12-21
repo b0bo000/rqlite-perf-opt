@@ -1,0 +1,38 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: alloc_objects
+Time: 2026-12-20 01:47:55 CST
+Showing nodes accounting for 312536, 15.31% of 2041890 total
+Dropped 234 nodes (cum <= 10209)
+Showing top 30 nodes out of 208
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%    1449051 70.97%  net/http.(*conn).serve
+         0     0%     0%    1228784 60.18%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0%     0%    1228784 60.18%  net/http.serverHandler.ServeHTTP
+     45058  2.21%  2.21%     757263 37.09%  github.com/rqlite/rqlite/v10/http.(*Service).execute
+         0     0%  2.21%     757263 37.09%  github.com/rqlite/rqlite/v10/http.(*Service).handleExecute
+     24577  1.20%  3.41%     473318 23.18%  github.com/rqlite/rqlite/v10/http.ParseRequest
+         0     0%  3.41%     432382 21.18%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+      6554  0.32%  3.73%     350755 17.18%  github.com/rqlite/rqlite/v10/http.(*Service).handleQuery
+         0     0%  3.73%     324219 15.88%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0%  3.73%     324211 15.88%  github.com/hashicorp/raft.(*Raft).runFSM.func2 (inline)
+         0     0%  3.73%     324211 15.88%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).Process
+         0     0%  3.73%     324211 15.88%  github.com/rqlite/rqlite/v10/store.(*FSM).ApplyBatch
+         0     0%  3.73%     324211 15.88%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply
+         0     0%  3.73%     324211 15.88%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply.func2
+         0     0%  3.73%     324211 15.88%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApplyBatch
+         0     0%  3.73%     323532 15.84%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).ProcessCommand
+    219005 10.73% 14.46%     219005 10.73%  reflect.unsafe_New
+      8740  0.43% 14.88%     215094 10.53%  net/http.(*conn).readRequest
+         0     0% 14.88%     211326 10.35%  github.com/rqlite/rqlite/v10/http.(*Service).writeResponse
+       410  0.02% 14.91%     194445  9.52%  github.com/rqlite/rqlite/v10/db.(*Conn).ExecuteBatch
+         0     0% 14.91%     194445  9.52%  github.com/rqlite/rqlite/v10/db.(*DB).ExecuteBatch
+         0     0% 14.91%     194445  9.52%  github.com/rqlite/rqlite/v10/db.(*SwappableDB).ExecuteBatch
+      8192   0.4% 15.31%     194035  9.50%  github.com/rqlite/rqlite/v10/db.(*Conn).executeStmt
+         0     0% 15.31%     186237  9.12%  reflect.New
+         0     0% 15.31%     180124  8.82%  github.com/rqlite/rqlite/v10/proxy.(*Proxy).Query
+         0     0% 15.31%     180124  8.82%  github.com/rqlite/rqlite/v10/store.(*Store).Query
+         0     0% 15.31%     179846  8.81%  encoding/json.Marshal (inline)
+         0     0% 15.31%     179846  8.81%  encoding/json/v2.Marshal
+         0     0% 15.31%     171490  8.40%  encoding/json/v2.makeMethodArshaler.func3
+         0     0% 15.31%     171490  8.40%  encoding/json/v2.makePointerArshaler.func2

@@ -1,0 +1,39 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: cpu
+Time: 2026-12-20 01:47:22 CST
+Duration: 8s, Total samples = 5.49s (68.63%)
+Showing nodes accounting for 4.83s, 87.98% of 5.49s total
+Dropped 232 nodes (cum <= 0.03s)
+Showing top 30 nodes out of 142
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      4.84s 88.16%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+     4.83s 87.98% 87.98%      4.84s 88.16%  runtime.cgocall
+         0     0% 87.98%      2.75s 50.09%  syscall.syscalln
+         0     0% 87.98%      2.72s 49.54%  syscall.SyscallN
+         0     0% 87.98%      2.49s 45.36%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0% 87.98%      2.49s 45.36%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0% 87.98%      2.49s 45.36%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 87.98%      2.49s 45.36%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 87.98%      2.49s 45.36%  github.com/hashicorp/raft.(*Raft).runLeader
+         0     0% 87.98%      2.49s 45.36%  github.com/rqlite/raft-boltdb/v2.(*BoltStore).StoreLogs
+         0     0% 87.98%      2.48s 45.17%  go.etcd.io/bbolt.(*Tx).Commit
+         0     0% 87.98%      2.44s 44.44%  internal/poll.(*FD).Fsync
+         0     0% 87.98%      2.44s 44.44%  os.(*File).Sync
+         0     0% 87.98%      2.44s 44.44%  syscall.FlushFileBuffers
+         0     0% 87.98%      2.44s 44.44%  syscall.Fsync (inline)
+         0     0% 87.98%      2.42s 44.08%  go.etcd.io/bbolt.fdatasync (inline)
+         0     0% 87.98%      2.21s 40.26%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0% 87.98%      2.12s 38.62%  github.com/hashicorp/raft.(*Raft).runFSM.func2 (inline)
+         0     0% 87.98%      2.12s 38.62%  github.com/rqlite/rqlite/v10/store.(*FSM).ApplyBatch
+         0     0% 87.98%      2.12s 38.62%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply
+         0     0% 87.98%      2.12s 38.62%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApplyBatch
+         0     0% 87.98%      2.11s 38.43%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).Process
+         0     0% 87.98%      2.11s 38.43%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).ProcessCommand
+         0     0% 87.98%      2.11s 38.43%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply.func2
+         0     0% 87.98%      2.07s 37.70%  database/sql.(*Conn).ExecContext
+         0     0% 87.98%      2.07s 37.70%  database/sql.(*DB).execDC
+         0     0% 87.98%      2.07s 37.70%  database/sql.(*DB).execDC.func2
+         0     0% 87.98%      2.07s 37.70%  database/sql.ctxDriverExec
+         0     0% 87.98%      2.07s 37.70%  database/sql.withLock
+         0     0% 87.98%      2.07s 37.70%  github.com/rqlite/go-sqlite3.(*SQLiteConn).ExecContext

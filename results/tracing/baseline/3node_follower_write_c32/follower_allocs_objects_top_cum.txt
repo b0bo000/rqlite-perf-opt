@@ -1,0 +1,38 @@
+﻿File: rqlited-baseline.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-baseline.exe2026-12-20 00:12:15.9221299 +0800 CST
+Type: alloc_objects
+Time: 2026-12-20 00:34:36 CST
+Showing nodes accounting for 1847730, 80.75% of 2288320 total
+Dropped 204 nodes (cum <= 11441)
+Showing top 30 nodes out of 98
+      flat  flat%   sum%        cum   cum%
+    707672 30.93% 30.93%    1878314 82.08%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand
+         0     0% 30.93%    1878314 82.08%  github.com/hashicorp/raft.(*NetworkTransport).handleConn
+    281269 12.29% 43.22%     630374 27.55%  github.com/hashicorp/raft.(*Raft).appendEntries
+    120154  5.25% 48.47%     594210 25.97%  github.com/hashicorp/raft.(*Raft).processHeartbeat
+         0     0% 48.47%     327689 14.32%  github.com/hashicorp/go-metrics.(*Metrics).MeasureSinceWithLabels
+    327689 14.32% 62.79%     327689 14.32%  github.com/hashicorp/go-metrics.(*Metrics).allowMetric
+         0     0% 62.79%     327689 14.32%  github.com/hashicorp/go-metrics.MeasureSinceWithLabels
+         0     0% 62.79%     283302 12.38%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0% 62.79%     248743 10.87%  github.com/hashicorp/go-msgpack/v2/codec.(*Decoder).Decode
+         0     0% 62.79%     248743 10.87%  github.com/hashicorp/go-msgpack/v2/codec.(*Decoder).decode
+         0     0% 62.79%     248743 10.87%  github.com/hashicorp/go-msgpack/v2/codec.(*Decoder).decodeValue
+         0     0% 62.79%     248743 10.87%  github.com/hashicorp/go-msgpack/v2/codec.(*Decoder).kSlice
+         0     0% 62.79%     248743 10.87%  github.com/hashicorp/go-msgpack/v2/codec.(*Decoder).kStruct
+         0     0% 62.79%     248743 10.87%  github.com/hashicorp/go-msgpack/v2/codec.(*Decoder).mustDecode
+         0     0% 62.79%     232358 10.15%  github.com/hashicorp/go-msgpack/v2/codec.(*msgpackDecDriver).DecodeBytes
+    232358 10.15% 72.94%     232358 10.15%  github.com/hashicorp/go-msgpack/v2/codec.decByteSlice
+     65537  2.86% 75.81%     163842  7.16%  github.com/hashicorp/raft.(*Raft).getRPCHeader
+         0     0% 75.81%     156318  6.83%  github.com/hashicorp/raft.(*Raft).processRPC
+         0     0% 75.81%     156318  6.83%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 75.81%     156318  6.83%  github.com/hashicorp/raft.(*Raft).runFollower
+         0     0% 75.81%     126959  5.55%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0% 75.81%     126959  5.55%  github.com/hashicorp/raft.(*Raft).runFSM.func1
+         0     0% 75.81%     126959  5.55%  github.com/hashicorp/raft.(*Raft).runFSM.func2 (inline)
+     14746  0.64% 76.45%     126959  5.55%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).Process
+         0     0% 76.45%     126959  5.55%  github.com/rqlite/rqlite/v10/store.(*FSM).Apply
+         0     0% 76.45%     126959  5.55%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply
+         0     0% 76.45%     126959  5.55%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply.func2
+         0     0% 76.45%     114265  4.99%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0% 76.45%     114265  4.99%  github.com/rqlite/raft-boltdb/v2.(*BoltStore).StoreLogs
+     98305  4.30% 80.75%      98305  4.30%  github.com/hashicorp/raft.(*NetworkTransport).EncodePeer

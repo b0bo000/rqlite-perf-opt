@@ -1,0 +1,41 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 12395605.29us, 76.45% of 16214987us total
+Dropped 760 nodes (cum <= 81074.93us)
+Showing top 35 nodes out of 70
+      flat  flat%   sum%        cum   cum%
+9935953.04us 61.28% 61.28% 9937530.02us 61.29%  runtime.chansend1
+         0     0% 61.28% 9561516.33us 58.97%  github.com/rqlite/rqlite/v10/store.(*readIndexCoalescer).runLoop
+         0     0% 61.28% 1841802.60us 11.36%  net/http.(*conn).serve
+  326.66us 0.002% 61.28% 1473350.50us  9.09%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0% 61.28% 1473350.50us  9.09%  net/http.serverHandler.ServeHTTP
+   23.65us 0.00015% 61.28% 1465110.78us  9.04%  github.com/rqlite/rqlite/v10/http.(*Service).handleQuery
+   11.61us 7.2e-05% 61.28% 1303277.38us  8.04%  github.com/rqlite/rqlite/v10/proxy.(*Proxy).Query
+    1.39us 8.5e-06% 61.28% 1303214.62us  8.04%  github.com/rqlite/rqlite/v10/store.(*Store).Query
+   79.36us 0.00049% 61.28% 1253919.98us  7.73%  github.com/rqlite/rqlite/v10/db.(*SwappableDB).QueryWithContext
+  206.72us 0.0013% 61.28% 1253840.62us  7.73%  github.com/rqlite/rqlite/v10/db.(*DB).QueryWithContext
+1056463.57us  6.52% 67.80% 1056463.57us  6.52%  runtime.systemstack_switch
+         0     0% 67.80% 948070.06us  5.85%  runtime.gcBgMarkWorker
+   71.82us 0.00044% 67.80% 814110.52us  5.02%  github.com/rqlite/rqlite/v10/db.(*Conn).Query
+  645.71us 0.004% 67.80% 813923.74us  5.02%  github.com/rqlite/rqlite/v10/db.(*Conn).queryStmt
+  123.27us 0.00076% 67.80% 667126.62us  4.11%  database/sql.(*Rows).Next
+  454.83us 0.0028% 67.80% 643615.47us  3.97%  database/sql.(*Rows).close
+    6.70us 4.1e-05% 67.80% 625313.72us  3.86%  database/sql.(*Rows).Close
+  826.19us 0.0051% 67.81% 613229.44us  3.78%  context.WithCancel.func1
+610364.89us  3.76% 71.57% 612526.50us  3.78%  context.(*cancelCtx).cancel
+         0     0% 71.57% 572007.11us  3.53%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+459600.97us  2.83% 74.41% 459792.28us  2.84%  sync.(*Mutex).Unlock
+23934.23us  0.15% 74.56% 374574.52us  2.31%  runtime.gcMarkDone
+         0     0% 74.56% 359905.69us  2.22%  github.com/hashicorp/raft.(*Raft).heartbeat
+         0     0% 74.56% 359905.69us  2.22%  github.com/hashicorp/raft.(*Raft).replicate.func1
+         0     0% 74.56% 342341.63us  2.11%  github.com/hashicorp/raft.(*followerReplication).notifyAll
+  741.52us 0.0046% 74.56% 341718.24us  2.11%  github.com/hashicorp/raft.(*verifyFuture).vote
+         0     0% 74.56% 324958.47us  2.00%  net/http.(*response).finishRequest
+  725.50us 0.0045% 74.56% 304572.65us  1.88%  net/http.(*connReader).abortPendingRead
+  709.05us 0.0044% 74.57% 304486.99us  1.88%  net.(*conn).SetReadDeadline
+303449.70us  1.87% 76.44% 303817.42us  1.87%  internal/poll.setDeadlineImpl
+         0     0% 76.44% 303777.94us  1.87%  internal/poll.(*FD).SetReadDeadline
+         0     0% 76.44% 303777.94us  1.87%  net.(*netFD).SetReadDeadline
+  728.69us 0.0045% 76.44% 255312.32us  1.57%  sync.(*Once).Do
+  150.39us 0.00093% 76.45% 254583.63us  1.57%  sync.(*Once).doSlow
+    5.84us 3.6e-05% 76.45% 254199.76us  1.57%  github.com/rqlite/rqlite/v10/db.(*Conn).Close

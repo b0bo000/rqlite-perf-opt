@@ -1,0 +1,31 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 2.43s, 99.00% of 2.46s total
+Dropped 138 nodes (cum <= 0.01s)
+Showing top 25 nodes out of 98
+      flat  flat%   sum%        cum   cum%
+     1.40s 56.95% 56.95%      1.40s 56.95%  github.com/rqlite/go-sqlite3._Cfunc__sqlite3_exec_no_args
+     0.64s 26.09% 83.04%      0.64s 26.09%  syscall.syscalln
+     0.32s 12.88% 95.92%      0.32s 12.88%  github.com/rqlite/go-sqlite3._Cfunc__sqlite3_step_row_internal
+     0.04s  1.80% 97.72%      0.04s  1.80%  github.com/rqlite/go-sqlite3._Cfunc__sqlite3_bind_step_columns
+     0.03s  1.28% 99.00%      0.03s  1.28%  github.com/rqlite/go-sqlite3._Cfunc__sqlite3_prepare_v2_internal
+         0     0% 99.00%      0.02s  0.71%  bufio.(*Reader).fill
+         0     0% 99.00%      0.10s  3.89%  bufio.(*Writer).Flush
+         0     0% 99.00%      1.72s 70.06%  database/sql.(*Conn).ExecContext
+         0     0% 99.00%      0.08s  3.13%  database/sql.(*Conn).QueryContext
+         0     0% 99.00%      1.72s 70.06%  database/sql.(*DB).execDC
+         0     0% 99.00%      1.72s 70.06%  database/sql.(*DB).execDC.func2
+         0     0% 99.00%      0.08s  3.13%  database/sql.(*DB).queryDC
+         0     0% 99.00%      0.08s  3.13%  database/sql.(*DB).queryDC.func1
+         0     0% 99.00%      0.01s  0.51%  database/sql.(*Rows).Next
+         0     0% 99.00%      1.72s 70.06%  database/sql.ctxDriverExec
+         0     0% 99.00%      0.08s  3.13%  database/sql.ctxDriverQuery
+         0     0% 99.00%      1.80s 73.29%  database/sql.withLock
+         0     0% 99.00%      0.50s 20.54%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0% 99.00%      0.03s  1.25%  github.com/hashicorp/raft.(*NetworkTransport).AppendEntries
+         0     0% 99.00%      0.03s  1.25%  github.com/hashicorp/raft.(*NetworkTransport).genericRPC
+         0     0% 99.00%      0.50s 20.54%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0% 99.00%      0.03s  1.25%  github.com/hashicorp/raft.(*Raft).heartbeat
+         0     0% 99.00%      0.50s 20.54%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 99.00%      0.03s  1.25%  github.com/hashicorp/raft.(*Raft).replicate.func1
+         0     0% 99.00%      0.50s 20.54%  github.com/hashicorp/raft.(*Raft).run

@@ -1,0 +1,31 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 204964.65us, 79.70% of 257169.86us total
+Dropped 270 nodes (cum <= 1285.85us)
+Showing top 25 nodes out of 62
+      flat  flat%   sum%        cum   cum%
+165876.19us 64.50% 64.50% 165876.19us 64.50%  runtime.chansend1
+14469.53us  5.63% 70.13% 14469.53us  5.63%  context.(*cancelCtx).cancel
+ 7658.32us  2.98% 73.11%  7658.32us  2.98%  runtime.selectnbsend
+ 4881.64us  1.90% 75.00%  4881.64us  1.90%  internal/poll.setDeadlineImpl
+ 3298.45us  1.28% 76.29%  3298.45us  1.28%  sync.(*Mutex).Unlock
+ 3174.13us  1.23% 77.52%  3174.13us  1.23%  sync.(*Cond).Broadcast
+ 3121.82us  1.21% 78.73%  3121.82us  1.21%  runtime.selectgo
+ 2475.94us  0.96% 79.70%  2475.94us  0.96%  runtime.systemstack_switch
+    7.59us 0.003% 79.70%  1319.63us  0.51%  runtime.gcMarkDone
+    1.05us 0.00041% 79.70%  1099.04us  0.43%  runtime.mallocgc
+         0     0% 79.70% 14469.53us  5.63%  context.WithCancel.func1
+         0     0% 79.70%  1447.94us  0.56%  database/sql.(*Conn).Close
+         0     0% 79.70%  1447.94us  0.56%  database/sql.(*Conn).close
+         0     0% 79.70%  1447.94us  0.56%  database/sql.(*DB).putConn
+         0     0% 79.70% 14729.94us  5.73%  database/sql.(*Rows).Close
+         0     0% 79.70% 14711.82us  5.72%  database/sql.(*Rows).Next
+         0     0% 79.70% 14731.67us  5.73%  database/sql.(*Rows).close
+         0     0% 79.70%  1447.94us  0.56%  database/sql.(*driverConn).releaseConn
+         0     0% 79.70%  1063.67us  0.41%  database/sql.withLock
+         0     0% 79.70%  2668.39us  1.04%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0% 79.70%  3471.46us  1.35%  github.com/hashicorp/raft.(*Raft).heartbeat
+         0     0% 79.70%  9376.06us  3.65%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 79.70%  1186.74us  0.46%  github.com/hashicorp/raft.(*Raft).pipelineReplicate
+         0     0% 79.70%  1186.74us  0.46%  github.com/hashicorp/raft.(*Raft).pipelineSend
+         0     0% 79.70%  1186.74us  0.46%  github.com/hashicorp/raft.(*Raft).replicate

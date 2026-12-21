@@ -1,0 +1,38 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: alloc_space
+Time: 2026-12-20 01:48:02 CST
+Showing nodes accounting for 709.11MB, 15.51% of 4572.41MB total
+Dropped 173 nodes (cum <= 22.86MB)
+Showing top 30 nodes out of 125
+      flat  flat%   sum%        cum   cum%
+       8MB  0.17%  0.17%  4423.60MB 96.75%  net/http.(*conn).serve
+         0     0%  0.17%  3687.94MB 80.66%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0%  0.17%  3687.94MB 80.66%  net/http.serverHandler.ServeHTTP
+   93.51MB  2.05%  2.22%  3317.94MB 72.56%  github.com/rqlite/rqlite/v10/http.(*Service).handleQuery
+         0     0%  2.22%  1827.66MB 39.97%  github.com/rqlite/rqlite/v10/proxy.(*Proxy).Query
+         0     0%  2.22%  1827.66MB 39.97%  github.com/rqlite/rqlite/v10/store.(*Store).Query
+         0     0%  2.22%  1583.13MB 34.62%  github.com/rqlite/rqlite/v10/db.(*DB).QueryWithContext
+         0     0%  2.22%  1583.13MB 34.62%  github.com/rqlite/rqlite/v10/db.(*SwappableDB).QueryWithContext
+       4MB 0.087%  2.31%  1505.63MB 32.93%  github.com/rqlite/rqlite/v10/db.(*Conn).Query
+  194.02MB  4.24%  6.55%  1501.63MB 32.84%  github.com/rqlite/rqlite/v10/db.(*Conn).queryStmt
+         0     0%  6.55%   763.16MB 16.69%  github.com/rqlite/rqlite/v10/http.(*Service).writeResponse
+  136.53MB  2.99%  9.54%   725.16MB 15.86%  net/http.(*conn).readRequest
+         0     0%  9.54%   542.60MB 11.87%  encoding/json.Marshal (inline)
+         0     0%  9.54%   542.60MB 11.87%  encoding/json/v2.Marshal
+  156.55MB  3.42% 12.96%   540.12MB 11.81%  net/http.readRequestLimit
+         0     0% 12.96%   527.06MB 11.53%  database/sql.(*Conn).QueryContext
+   71.51MB  1.56% 14.52%   522.56MB 11.43%  database/sql.(*DB).queryDC
+   20.50MB  0.45% 14.97%   470.10MB 10.28%  github.com/rqlite/rqlite/v10/http.ParseRequest
+         0     0% 14.97%   470.10MB 10.28%  github.com/rqlite/rqlite/v10/http.requestQueries
+         0     0% 14.97%   408.06MB  8.92%  encoding/json/v2.makeMethodArshaler.func3
+         0     0% 14.97%   408.06MB  8.92%  encoding/json/v2.makePointerArshaler.func2
+       2MB 0.044% 15.02%   408.06MB  8.92%  encoding/json/v2.makeStructArshaler.func2
+         0     0% 15.02%   408.06MB  8.92%  encoding/json/v2.marshalEncode
+    9.50MB  0.21% 15.22%   408.06MB  8.92%  github.com/rqlite/rqlite/v10/http.(*DBResults).MarshalJSON
+         0     0% 15.22%   398.56MB  8.72%  github.com/rqlite/rqlite/v10/command/encoding.(*Encoder).JSONMarshal (inline)
+      13MB  0.28% 15.51%   398.56MB  8.72%  github.com/rqlite/rqlite/v10/command/encoding.(*Encoder).marshal
+         0     0% 15.51%   370.55MB  8.10%  database/sql.(*DB).queryDC.func1
+         0     0% 15.51%   370.55MB  8.10%  database/sql.withLock
+         0     0% 15.51%   344.05MB  7.52%  database/sql.ctxDriverQuery
+         0     0% 15.51%   344.05MB  7.52%  github.com/rqlite/go-sqlite3.(*SQLiteConn).QueryContext

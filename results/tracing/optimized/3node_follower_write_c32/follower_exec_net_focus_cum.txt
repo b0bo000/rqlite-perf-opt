@@ -1,0 +1,38 @@
+﻿Main binary filename not available.
+Type: delay
+Active filters:
+   focus=rqlite|hashicorp/raft|bbolt|sqlite|database/sql|net/http\.\(\*conn\)\.serv…
+Showing nodes accounting for 118.65s, 100% of 118.65s total
+Dropped 7 nodes (cum <= 0.59s)
+Showing top 30 nodes out of 31
+      flat  flat%   sum%        cum   cum%
+   118.65s   100%   100%    118.65s   100%  internal/poll.(*FD).execIO
+         0     0%   100%    118.65s   100%  internal/poll.(*FD).Read
+         0     0%   100%    118.65s   100%  net.(*conn).Read
+         0     0%   100%    118.65s   100%  net.(*netFD).Read
+         0     0%   100%     64.61s 54.45%  net/http.(*conn).serve
+         0     0%   100%     46.54s 39.22%  net/http.(*connReader).backgroundRead
+         0     0%   100%     46.49s 39.18%  github.com/rqlite/rqlite/v10/cluster.(*Client).Execute
+         0     0%   100%     46.49s 39.18%  github.com/rqlite/rqlite/v10/cluster.(*Client).retry
+         0     0%   100%     46.49s 39.18%  github.com/rqlite/rqlite/v10/cluster.(*Client).roundTrip
+         0     0%   100%     46.49s 39.18%  github.com/rqlite/rqlite/v10/cluster.readResponse
+         0     0%   100%     46.49s 39.18%  github.com/rqlite/rqlite/v10/cluster.writeCommandReadResponse
+         0     0%   100%     46.49s 39.18%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0%   100%     46.49s 39.18%  github.com/rqlite/rqlite/v10/http.(*Service).execute
+         0     0%   100%     46.49s 39.18%  github.com/rqlite/rqlite/v10/http.(*Service).handleExecute
+         0     0%   100%     46.49s 39.18%  github.com/rqlite/rqlite/v10/proxy.(*Proxy).Execute
+         0     0%   100%     46.49s 39.18%  io.ReadAtLeast
+         0     0%   100%     46.49s 39.18%  io.ReadFull
+         0     0%   100%     46.49s 39.18%  net/http.serverHandler.ServeHTTP
+         0     0%   100%     23.25s 19.59%  bufio.(*Reader).fill
+         0     0%   100%     18.12s 15.27%  net/http.(*connReader).Read
+         0     0%   100%     17.35s 14.62%  bufio.(*Reader).Peek
+         0     0%   100%      5.13s  4.32%  bufio.(*Reader).ReadByte
+         0     0%   100%      5.13s  4.32%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand
+         0     0%   100%      5.13s  4.32%  github.com/hashicorp/raft.(*NetworkTransport).handleConn
+         0     0%   100%      2.38s  2.00%  github.com/rqlite/rqlite/v10/tcp/pool.(*idleConn).watch
+         0     0%   100%      0.76s  0.64%  bufio.(*Reader).ReadLine
+         0     0%   100%      0.76s  0.64%  bufio.(*Reader).ReadSlice
+         0     0%   100%      0.76s  0.64%  net/http.(*conn).readRequest
+         0     0%   100%      0.76s  0.64%  net/http.readRequestLimit
+         0     0%   100%      0.76s  0.64%  net/textproto.(*Reader).ReadLine

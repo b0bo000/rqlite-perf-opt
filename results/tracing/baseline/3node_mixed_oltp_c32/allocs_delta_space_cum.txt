@@ -1,0 +1,37 @@
+﻿File: rqlited-baseline.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-baseline.exe2026-12-20 00:12:15.9221299 +0800 CST
+Type: alloc_space
+Time: 2026-12-20 00:33:53 CST
+Showing nodes accounting for 17.65MB, 22.18% of 79.59MB total
+Showing top 30 nodes out of 336
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%    40.68MB 51.11%  net/http.(*conn).serve
+         0     0%     0%    35.68MB 44.82%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0%     0%    35.68MB 44.82%  net/http.serverHandler.ServeHTTP
+         0     0%     0%    32.17MB 40.42%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0%     0%    23.67MB 29.73%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0%     0%    23.67MB 29.73%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0%     0%    23.67MB 29.73%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0%     0%    23.67MB 29.73%  github.com/hashicorp/raft.(*Raft).run
+         0     0%     0%    23.67MB 29.73%  github.com/hashicorp/raft.(*Raft).runLeader
+         0     0%     0%    23.67MB 29.73%  github.com/rqlite/raft-boltdb/v2.(*BoltStore).StoreLogs
+         0     0%     0%    17.51MB 22.00%  github.com/rqlite/rqlite/v10/http.(*Service).handleQuery
+         0     0%     0%    10.10MB 12.70%  go.etcd.io/bbolt.(*Tx).Commit
+         0     0%     0%    10.06MB 12.64%  go.etcd.io/bbolt.(*Bucket).Put
+    1.50MB  1.88%  1.88%     9.56MB 12.01%  go.etcd.io/bbolt.(*Bucket).node
+         0     0%  1.88%     9.56MB 12.01%  go.etcd.io/bbolt.(*Cursor).node
+    0.50MB  0.63%  2.51%     9.01MB 11.32%  github.com/rqlite/rqlite/v10/http.ParseRequest
+         0     0%  2.51%     8.50MB 10.68%  github.com/rqlite/rqlite/v10/proxy.(*Proxy).Query
+         0     0%  2.51%     8.50MB 10.68%  github.com/rqlite/rqlite/v10/store.(*Store).Query
+         0     0%  2.51%     8.06MB 10.13%  go.etcd.io/bbolt.(*node).read
+    8.06MB 10.13% 12.64%     8.06MB 10.13%  go.etcd.io/bbolt/internal/common.ReadInodeFromPage
+         0     0% 12.64%     7.56MB  9.50%  go.etcd.io/bbolt.(*node).childAt
+         0     0% 12.64%     7.50MB  9.42%  github.com/rqlite/rqlite/v10/http.(*Service).execute
+         0     0% 12.64%     7.50MB  9.42%  github.com/rqlite/rqlite/v10/http.(*Service).handleExecute
+         0     0% 12.64%     7.50MB  9.42%  github.com/rqlite/rqlite/v10/db.(*DB).QueryWithContext
+         0     0% 12.64%     7.50MB  9.42%  github.com/rqlite/rqlite/v10/db.(*SwappableDB).QueryWithContext
+         0     0% 12.64%     7.09MB  8.91%  go.etcd.io/bbolt.(*Bucket).spill
+    6.59MB  8.28% 20.92%     6.59MB  8.28%  go.etcd.io/bbolt.(*node).put
+         0     0% 20.92%     6.59MB  8.28%  go.etcd.io/bbolt.(*node).spill
+       1MB  1.26% 22.18%        5MB  6.28%  net/http.(*conn).readRequest
+         0     0% 22.18%        5MB  6.28%  github.com/rqlite/rqlite/v10/http.(*Service).writeResponse

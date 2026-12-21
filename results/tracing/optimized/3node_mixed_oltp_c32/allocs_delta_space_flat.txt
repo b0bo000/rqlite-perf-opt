@@ -1,0 +1,32 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: alloc_space
+Time: 2026-12-20 01:47:40 CST
+Showing nodes accounting for 68.62MB, 70.13% of 97.84MB total
+Showing top 25 nodes out of 278
+      flat  flat%   sum%        cum   cum%
+   14.12MB 14.43% 14.43%    14.12MB 14.43%  github.com/klauspost/compress/flate.(*fastGen).addBlock
+   10.24MB 10.47% 24.90%    21.87MB 22.36%  github.com/klauspost/compress/flate.NewWriter (inline)
+    7.97MB  8.15% 33.05%     7.97MB  8.15%  github.com/klauspost/compress/flate.newFastEnc (inline)
+    2.66MB  2.72% 35.76%    11.63MB 11.89%  github.com/klauspost/compress/flate.(*compressor).init
+    2.50MB  2.56% 38.32%     2.50MB  2.56%  reflect.unsafe_New
+    2.50MB  2.56% 40.87%     2.50MB  2.56%  github.com/rqlite/rqlite/v10/http.NewResponse
+    2.02MB  2.06% 42.94%     2.02MB  2.06%  go.etcd.io/bbolt.(*DB).allocate
+    2.01MB  2.05% 44.99%     2.01MB  2.05%  bytes.growSlice
+       2MB  2.04% 47.03%        2MB  2.04%  net/textproto.MIMEHeader.Add
+       2MB  2.04% 49.08%        2MB  2.04%  encoding/json/v2.JoinOptions (inline)
+       2MB  2.04% 51.12%        2MB  2.04%  github.com/rqlite/rqlite/v10/http.newStatement
+       2MB  2.04% 53.16%        2MB  2.04%  database/sql.driverArgsConnLocked
+    1.51MB  1.55% 54.71%     1.51MB  1.55%  go.etcd.io/bbolt/internal/common.ReadInodeFromPage
+    1.51MB  1.54% 56.25%       38MB 38.84%  github.com/rqlite/rqlite/v10/command.(*RequestMarshaler).MarshalExecuteBatch
+    1.50MB  1.53% 57.79%     1.50MB  1.53%  net/textproto.readMIMEHeader
+    1.50MB  1.53% 59.32%     1.50MB  1.53%  encoding/json/jsontext.NewDecoder (inline)
+    1.50MB  1.53% 60.85%     1.50MB  1.53%  encoding/json/jsontext.(*decoderState).fetch
+    1.50MB  1.53% 62.39%     9.50MB  9.71%  github.com/rqlite/rqlite/v10/http.ParseRequest
+    1.34MB  1.37% 63.76%     1.34MB  1.37%  compress/flate.(*fastGen).addBlock
+    1.16MB  1.18% 64.94%     1.16MB  1.18%  runtime/pprof.StartCPUProfile
+    1.06MB  1.09% 66.03%     1.06MB  1.09%  compress/flate.(*compressor).init
+    1.01MB  1.03% 67.06%     2.71MB  2.77%  runtime/pprof.(*profileBuilder).emitLocation
+       1MB  1.03% 68.09%        1MB  1.03%  github.com/klauspost/compress/flate.newHuffmanEncoder (inline)
+       1MB  1.02% 69.11%        1MB  1.02%  google.golang.org/protobuf/internal/impl.consumeBytesNoZero
+       1MB  1.02% 70.13%        3MB  3.07%  net/http.readRequestLimit

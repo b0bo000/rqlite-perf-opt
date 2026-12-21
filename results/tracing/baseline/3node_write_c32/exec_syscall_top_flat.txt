@@ -1,0 +1,31 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 12.61s, 99.13% of 12.72s total
+Dropped 719 nodes (cum <= 0.06s)
+Showing top 25 nodes out of 52
+      flat  flat%   sum%        cum   cum%
+     6.37s 50.07% 50.07%      6.37s 50.07%  syscall.syscalln
+     6.24s 49.06% 99.13%      6.24s 49.06%  github.com/rqlite/go-sqlite3._Cfunc__sqlite3_step_row_internal
+         0     0% 99.13%      6.25s 49.12%  database/sql.(*Conn).ExecContext
+         0     0% 99.13%      6.27s 49.31%  database/sql.(*DB).execDC
+         0     0% 99.13%      6.27s 49.31%  database/sql.(*DB).execDC.func2
+         0     0% 99.13%      6.27s 49.31%  database/sql.ctxDriverExec
+         0     0% 99.13%      6.28s 49.36%  database/sql.withLock
+         0     0% 99.13%      5.96s 46.91%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0% 99.13%      5.96s 46.91%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0% 99.13%      5.98s 47.06%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 99.13%      6.01s 47.25%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 99.13%      6.37s 50.08%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0% 99.13%      6.29s 49.48%  github.com/hashicorp/raft.(*Raft).runFSM.func1
+         0     0% 99.13%      6.29s 49.48%  github.com/hashicorp/raft.(*Raft).runFSM.func2
+         0     0% 99.13%      0.08s   0.6%  github.com/hashicorp/raft.(*Raft).runFSM.func4
+         0     0% 99.13%         6s 47.18%  github.com/hashicorp/raft.(*Raft).runLeader
+         0     0% 99.13%      0.12s  0.95%  github.com/hashicorp/raft.(*Raft).runSnapshots
+         0     0% 99.13%      0.12s  0.95%  github.com/hashicorp/raft.(*Raft).takeSnapshot
+         0     0% 99.13%     12.52s 98.44%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0% 99.13%      6.27s 49.31%  github.com/rqlite/go-sqlite3.(*SQLiteConn).ExecContext
+         0     0% 99.13%      6.28s 49.36%  github.com/rqlite/go-sqlite3.(*SQLiteConn).exec
+         0     0% 99.13%      6.24s 49.11%  github.com/rqlite/go-sqlite3.(*SQLiteStmt).exec
+         0     0% 99.13%      6.24s 49.11%  github.com/rqlite/go-sqlite3.(*SQLiteStmt).execSync
+         0     0% 99.13%      6.24s 49.06%  github.com/rqlite/go-sqlite3.(*SQLiteStmt).execSync.func2
+         0     0% 99.13%      0.11s  0.87%  github.com/rqlite/raft-boltdb/v2.(*BoltStore).Set

@@ -1,0 +1,1929 @@
+﻿{
+    "tag":  "baseline",
+    "binary":  "C:\\Users\\10443\\.gemini\\antigravity\\scratch\\rqlite-perf-opt\\bin\\rqlited-baseline.exe",
+    "version":  "rqlited v10.10.2-baseline windows amd64 go1.27.5 sqlite3.55.0 (commit v10.10.2, compiler gc)",
+    "timestamp_utc":  "2026-12-19T16:20:28.2625225Z",
+    "suite_elapsed_seconds":  190.22,
+    "benchmark_config":  {
+                             "warmup":  "2s",
+                             "duration":  "8s",
+                             "seed_rows":  5000,
+                             "rqlited_defaults_note":  "rqlite v10.10.2 authentic defaults: on-disk BoltDB Raft log (fsync enabled), on-disk SQLite WAL (SYNCHRONOUS=off), raft-snap=8192, raft-snap-wal-size=4194304, raft-snap-int=5s, raft-commit-timeout=50ms, raft-heartbeat-timeout=1s, db-max-ro-conns=256",
+                             "single_node_flags":  "-node-id node1 -http-addr 127.0.0.1:14001 -raft-addr 127.0.0.1:14002 \u003cdataDir\u003e",
+                             "three_node_flags":  "-node-id node{1,2,3} -http-addr 127.0.0.1:{14001,14003,14005} -raft-addr 127.0.0.1:{14002,14004,14006} -bootstrap-expect 3 -join 127.0.0.1:14002,127.0.0.1:14004,127.0.0.1:14006 \u003cdataDir\u003e"
+                         },
+    "environment":  {
+                        "os_caption":  "Microsoft Windows 11 专业版",
+                        "physical_cores":  16,
+                        "os_version":  "10.0.26300",
+                        "cpu_name":  "13th Gen Intel(R) Core(TM) i7-13700KF",
+                        "logical_processors":  24,
+                        "total_ram_gb":  15.83
+                    },
+    "cluster_topology":  {
+                             "leader_url":  "http://127.0.0.1:14003",
+                             "all_urls":  [
+                                              "http://127.0.0.1:14001",
+                                              "http://127.0.0.1:14003",
+                                              "http://127.0.0.1:14005"
+                                          ],
+                             "follower_urls":  [
+                                                   "http://127.0.0.1:14001",
+                                                   "http://127.0.0.1:14005"
+                                               ]
+                         },
+    "scenarios":  [
+                      {
+                          "name":  "1node_write_c1",
+                          "mode":  "write_single",
+                          "urls":  [
+                                       "http://127.0.0.1:14001"
+                                   ],
+                          "concurrency":  1,
+                          "warmup_seconds":  2,
+                          "duration_seconds":  8,
+                          "timestamp":  "2026-12-19T16:17:31Z",
+                          "total_requests":  4004,
+                          "success_count":  4004,
+                          "error_count":  0,
+                          "qps":  500.5,
+                          "effective_stmts_per_sec":  500.5,
+                          "latency":  {
+                                          "count":  4004,
+                                          "min_ms":  0.503,
+                                          "avg_ms":  1.986,
+                                          "p50_ms":  1.996,
+                                          "p90_ms":  2.863,
+                                          "p95_ms":  3.04,
+                                          "p99_ms":  3.477,
+                                          "p999_ms":  5.579,
+                                          "max_ms":  67.448
+                                      },
+                          "per_second_qps":  [
+                                                 510,
+                                                 502,
+                                                 512,
+                                                 510,
+                                                 515,
+                                                 515,
+                                                 498,
+                                                 442
+                                             ],
+                          "served_by_counts":  {
+                                                   "127.0.0.1:14001":  4004
+                                               }
+                      },
+                      {
+                          "name":  "1node_write_c16",
+                          "mode":  "write_single",
+                          "urls":  [
+                                       "http://127.0.0.1:14001"
+                                   ],
+                          "concurrency":  16,
+                          "warmup_seconds":  2,
+                          "duration_seconds":  8,
+                          "timestamp":  "2026-12-19T16:17:41Z",
+                          "total_requests":  3172,
+                          "success_count":  3172,
+                          "error_count":  0,
+                          "qps":  396.5,
+                          "effective_stmts_per_sec":  396.5,
+                          "latency":  {
+                                          "count":  3172,
+                                          "min_ms":  35.767,
+                                          "avg_ms":  40.349,
+                                          "p50_ms":  39.458,
+                                          "p90_ms":  42.435,
+                                          "p95_ms":  43.673,
+                                          "p99_ms":  65.605,
+                                          "p999_ms":  103.084,
+                                          "max_ms":  103.139
+                                      },
+                          "per_second_qps":  [
+                                                 396,
+                                                 392,
+                                                 405,
+                                                 395,
+                                                 383,
+                                                 408,
+                                                 394,
+                                                 399
+                                             ],
+                          "served_by_counts":  {
+                                                   "127.0.0.1:14001":  3172
+                                               }
+                      },
+                      {
+                          "name":  "1node_write_c32",
+                          "mode":  "write_single",
+                          "urls":  [
+                                       "http://127.0.0.1:14001"
+                                   ],
+                          "concurrency":  32,
+                          "warmup_seconds":  2,
+                          "duration_seconds":  8,
+                          "timestamp":  "2026-12-19T16:17:51Z",
+                          "total_requests":  3125,
+                          "success_count":  3125,
+                          "error_count":  0,
+                          "qps":  390.625,
+                          "effective_stmts_per_sec":  390.625,
+                          "latency":  {
+                                          "count":  3125,
+                                          "min_ms":  74.137,
+                                          "avg_ms":  81.935,
+                                          "p50_ms":  79.541,
+                                          "p90_ms":  84.931,
+                                          "p95_ms":  88.225,
+                                          "p99_ms":  136.069,
+                                          "p999_ms":  138.405,
+                                          "max_ms":  139.055
+                                      },
+                          "per_second_qps":  [
+                                                 379,
+                                                 386,
+                                                 396,
+                                                 401,
+                                                 397,
+                                                 401,
+                                                 383,
+                                                 382
+                                             ],
+                          "served_by_counts":  {
+                                                   "127.0.0.1:14001":  3125
+                                               },
+                          "verification":  {
+                                               "consistent":  true,
+                                               "wait_ms":  40,
+                                               "nodes":  [
+                                                             {
+                                                                 "url":  "http://127.0.0.1:14001",
+                                                                 "raft_state":  "Leader",
+                                                                 "node_id":  "node1",
+                                                                 "last_applied":  "",
+                                                                 "commit_index":  "12950",
+                                                                 "accounts_count":  5000,
+                                                                 "accounts_sum":  74975000,
+                                                                 "ledger_count":  12936,
+                                                                 "ledger_delta_sum":  16435,
+                                                                 "ledger_min_id":  1,
+                                                                 "ledger_max_id":  12936
+                                                             }
+                                                         ],
+                                               "summary":  "CONSISTENT across 1 node(s): accounts=5000 (sum=74975000), ledger_events=12936 (delta_sum=16435, max_id=12936)"
+                                           }
+                      },
+                      {
+                          "name":  "1node_read_linearizable_c32",
+                          "mode":  "read_linearizable",
+                          "urls":  [
+                                       "http://127.0.0.1:14001"
+                                   ],
+                          "concurrency":  32,
+                          "warmup_seconds":  2,
+                          "duration_seconds":  8,
+                          "timestamp":  "2026-12-19T16:18:01Z",
+                          "total_requests":  97725,
+                          "success_count":  97725,
+                          "error_count":  0,
+                          "qps":  12215.625,
+                          "effective_stmts_per_sec":  12215.625,
+                          "latency":  {
+                                          "count":  97725,
+                                          "min_ms":  0,
+                                          "avg_ms":  2.616,
+                                          "p50_ms":  0.529,
+                                          "p90_ms":  9.636,
+                                          "p95_ms":  10.643,
+                                          "p99_ms":  12.783,
+                                          "p999_ms":  15.523,
+                                          "max_ms":  20.249
+                                      },
+                          "per_second_qps":  [
+                                                 11730,
+                                                 12524,
+                                                 12345,
+                                                 11974,
+                                                 12124,
+                                                 12119,
+                                                 12461,
+                                                 12448
+                                             ],
+                          "served_by_counts":  {
+                                                   "127.0.0.1:14001":  97725
+                                               }
+                      },
+                      {
+                          "name":  "3node_write_c1",
+                          "mode":  "write_single",
+                          "urls":  [
+                                       "http://127.0.0.1:14003"
+                                   ],
+                          "concurrency":  1,
+                          "warmup_seconds":  2,
+                          "duration_seconds":  8,
+                          "timestamp":  "2026-12-19T16:18:14Z",
+                          "total_requests":  1608,
+                          "success_count":  1608,
+                          "error_count":  0,
+                          "qps":  201,
+                          "effective_stmts_per_sec":  201,
+                          "latency":  {
+                                          "count":  1608,
+                                          "min_ms":  3.599,
+                                          "avg_ms":  4.965,
+                                          "p50_ms":  4.679,
+                                          "p90_ms":  5.27,
+                                          "p95_ms":  5.697,
+                                          "p99_ms":  6.741,
+                                          "p999_ms":  22.653,
+                                          "max_ms":  142.856
+                                      },
+                          "per_second_qps":  [
+                                                 211,
+                                                 207,
+                                                 208,
+                                                 208,
+                                                 210,
+                                                 172,
+                                                 208,
+                                                 184
+                                             ],
+                          "served_by_counts":  {
+                                                   "127.0.0.1:14003":  1608
+                                               }
+                      },
+                      {
+                          "name":  "3node_write_c8",
+                          "mode":  "write_single",
+                          "urls":  [
+                                       "http://127.0.0.1:14003"
+                                   ],
+                          "concurrency":  8,
+                          "warmup_seconds":  2,
+                          "duration_seconds":  8,
+                          "timestamp":  "2026-12-19T16:18:24Z",
+                          "total_requests":  2810,
+                          "success_count":  2810,
+                          "error_count":  0,
+                          "qps":  351.25,
+                          "effective_stmts_per_sec":  351.25,
+                          "latency":  {
+                                          "count":  2810,
+                                          "min_ms":  6.776,
+                                          "avg_ms":  22.755,
+                                          "p50_ms":  19.764,
+                                          "p90_ms":  31.2,
+                                          "p95_ms":  33.289,
+                                          "p99_ms":  38.338,
+                                          "p999_ms":  412.665,
+                                          "max_ms":  414.738
+                                      },
+                          "per_second_qps":  [
+                                                 445,
+                                                 464,
+                                                 496,
+                                                 428,
+                                                 282,
+                                                 268,
+                                                 190,
+                                                 237
+                                             ],
+                          "served_by_counts":  {
+                                                   "127.0.0.1:14003":  2810
+                                               }
+                      },
+                      {
+                          "name":  "3node_write_c16",
+                          "mode":  "write_single",
+                          "urls":  [
+                                       "http://127.0.0.1:14003"
+                                   ],
+                          "concurrency":  16,
+                          "warmup_seconds":  2,
+                          "duration_seconds":  8,
+                          "timestamp":  "2026-12-19T16:18:34Z",
+                          "total_requests":  2108,
+                          "success_count":  2108,
+                          "error_count":  0,
+                          "qps":  263.5,
+                          "effective_stmts_per_sec":  263.5,
+                          "latency":  {
+                                          "count":  2108,
+                                          "min_ms":  45.407,
+                                          "avg_ms":  59.831,
+                                          "p50_ms":  56.354,
+                                          "p90_ms":  63.348,
+                                          "p95_ms":  66.744,
+                                          "p99_ms":  129.851,
+                                          "p999_ms":  394.942,
+                                          "max_ms":  399.912
+                                      },
+                          "per_second_qps":  [
+                                                 274,
+                                                 185,
+                                                 294,
+                                                 250,
+                                                 300,
+                                                 264,
+                                                 279,
+                                                 262
+                                             ],
+                          "served_by_counts":  {
+                                                   "127.0.0.1:14003":  2108
+                                               }
+                      },
+                      {
+                          "name":  "3node_write_c32",
+                          "mode":  "write_single",
+                          "urls":  [
+                                       "http://127.0.0.1:14003"
+                                   ],
+                          "concurrency":  32,
+                          "warmup_seconds":  2,
+                          "duration_seconds":  8,
+                          "timestamp":  "2026-12-19T16:18:44Z",
+                          "total_requests":  2226,
+                          "success_count":  2226,
+                          "error_count":  0,
+                          "qps":  278.25,
+                          "effective_stmts_per_sec":  278.25,
+                          "latency":  {
+                                          "count":  2226,
+                                          "min_ms":  95.401,
+                                          "avg_ms":  114.903,
+                                          "p50_ms":  109.534,
+                                          "p90_ms":  125.801,
+                                          "p95_ms":  130.24,
+                                          "p99_ms":  286.391,
+                                          "p999_ms":  291.036,
+                                          "max_ms":  292.056
+                                      },
+                          "per_second_qps":  [
+                                                 306,
+                                                 294,
+                                                 259,
+                                                 243,
+                                                 273,
+                                                 281,
+                                                 290,
+                                                 280
+                                             ],
+                          "served_by_counts":  {
+                                                   "127.0.0.1:14003":  2226
+                                               }
+                      },
+                      {
+                          "name":  "3node_write_c64",
+                          "mode":  "write_single",
+                          "urls":  [
+                                       "http://127.0.0.1:14003"
+                                   ],
+                          "concurrency":  64,
+                          "warmup_seconds":  2,
+                          "duration_seconds":  8,
+                          "timestamp":  "2026-12-19T16:18:54Z",
+                          "total_requests":  2211,
+                          "success_count":  2211,
+                          "error_count":  0,
+                          "qps":  276.375,
+                          "effective_stmts_per_sec":  276.375,
+                          "latency":  {
+                                          "count":  2211,
+                                          "min_ms":  199.567,
+                                          "avg_ms":  231.374,
+                                          "p50_ms":  221.603,
+                                          "p90_ms":  245.744,
+                                          "p95_ms":  322.849,
+                                          "p99_ms":  426.777,
+                                          "p999_ms":  431.449,
+                                          "max_ms":  431.983
+                                      },
+                          "per_second_qps":  [
+                                                 296,
+                                                 252,
+                                                 281,
+                                                 291,
+                                                 225,
+                                                 298,
+                                                 296,
+                                                 272
+                                             ],
+                          "served_by_counts":  {
+                                                   "127.0.0.1:14003":  2211
+                                               },
+                          "verification":  {
+                                               "consistent":  true,
+                                               "wait_ms":  1284,
+                                               "nodes":  [
+                                                             {
+                                                                 "url":  "http://127.0.0.1:14001",
+                                                                 "raft_state":  "Follower",
+                                                                 "node_id":  "node1",
+                                                                 "last_applied":  "",
+                                                                 "commit_index":  "14028",
+                                                                 "accounts_count":  5000,
+                                                                 "accounts_sum":  74975000,
+                                                                 "ledger_count":  14014,
+                                                                 "ledger_delta_sum":  -37215,
+                                                                 "ledger_min_id":  1,
+                                                                 "ledger_max_id":  14014
+                                                             },
+                                                             {
+                                                                 "url":  "http://127.0.0.1:14003",
+                                                                 "raft_state":  "Leader",
+                                                                 "node_id":  "node2",
+                                                                 "last_applied":  "",
+                                                                 "commit_index":  "14028",
+                                                                 "accounts_count":  5000,
+                                                                 "accounts_sum":  74975000,
+                                                                 "ledger_count":  14014,
+                                                                 "ledger_delta_sum":  -37215,
+                                                                 "ledger_min_id":  1,
+                                                                 "ledger_max_id":  14014
+                                                             },
+                                                             {
+                                                                 "url":  "http://127.0.0.1:14005",
+                                                                 "raft_state":  "Follower",
+                                                                 "node_id":  "node3",
+                                                                 "last_applied":  "",
+                                                                 "commit_index":  "14028",
+                                                                 "accounts_count":  5000,
+                                                                 "accounts_sum":  74975000,
+                                                                 "ledger_count":  14014,
+                                                                 "ledger_delta_sum":  -37215,
+                                                                 "ledger_min_id":  1,
+                                                                 "ledger_max_id":  14014
+                                                             }
+                                                         ],
+                                               "summary":  "CONSISTENT across 3 node(s): accounts=5000 (sum=74975000), ledger_events=14014 (delta_sum=-37215, max_id=14014)"
+                                           }
+                      },
+                      {
+                          "name":  "3node_write_batch10_c16",
+                          "mode":  "write_batch10",
+                          "urls":  [
+                                       "http://127.0.0.1:14003"
+                                   ],
+                          "concurrency":  16,
+                          "warmup_seconds":  2,
+                          "duration_seconds":  8,
+                          "timestamp":  "2026-12-19T16:19:06Z",
+                          "total_requests":  872,
+                          "success_count":  872,
+                          "error_count":  0,
+                          "qps":  109,
+                          "effective_stmts_per_sec":  1090,
+                          "latency":  {
+                                          "count":  872,
+                                          "min_ms":  128.254,
+                                          "avg_ms":  146.796,
+                                          "p50_ms":  142.924,
+                                          "p90_ms":  151.938,
+                                          "p95_ms":  156.02,
+                                          "p99_ms":  342.641,
+                                          "p999_ms":  346.449,
+                                          "max_ms":  346.449
+                                      },
+                          "per_second_qps":  [
+                                                 115,
+                                                 112,
+                                                 116,
+                                                 114,
+                                                 87,
+                                                 107,
+                                                 110,
+                                                 111
+                                             ],
+                          "served_by_counts":  {
+                                                   "127.0.0.1:14003":  872
+                                               },
+                          "verification":  {
+                                               "consistent":  true,
+                                               "wait_ms":  410,
+                                               "nodes":  [
+                                                             {
+                                                                 "url":  "http://127.0.0.1:14001",
+                                                                 "raft_state":  "Follower",
+                                                                 "node_id":  "node1",
+                                                                 "last_applied":  "",
+                                                                 "commit_index":  "15105",
+                                                                 "accounts_count":  5000,
+                                                                 "accounts_sum":  74975000,
+                                                                 "ledger_count":  24784,
+                                                                 "ledger_delta_sum":  -81965,
+                                                                 "ledger_min_id":  1,
+                                                                 "ledger_max_id":  24784
+                                                             },
+                                                             {
+                                                                 "url":  "http://127.0.0.1:14003",
+                                                                 "raft_state":  "Leader",
+                                                                 "node_id":  "node2",
+                                                                 "last_applied":  "",
+                                                                 "commit_index":  "15105",
+                                                                 "accounts_count":  5000,
+                                                                 "accounts_sum":  74975000,
+                                                                 "ledger_count":  24784,
+                                                                 "ledger_delta_sum":  -81965,
+                                                                 "ledger_min_id":  1,
+                                                                 "ledger_max_id":  24784
+                                                             },
+                                                             {
+                                                                 "url":  "http://127.0.0.1:14005",
+                                                                 "raft_state":  "Follower",
+                                                                 "node_id":  "node3",
+                                                                 "last_applied":  "",
+                                                                 "commit_index":  "15105",
+                                                                 "accounts_count":  5000,
+                                                                 "accounts_sum":  74975000,
+                                                                 "ledger_count":  24784,
+                                                                 "ledger_delta_sum":  -81965,
+                                                                 "ledger_min_id":  1,
+                                                                 "ledger_max_id":  24784
+                                                             }
+                                                         ],
+                                               "summary":  "CONSISTENT across 3 node(s): accounts=5000 (sum=74975000), ledger_events=24784 (delta_sum=-81965, max_id=24784)"
+                                           }
+                      },
+                      {
+                          "name":  "3node_follower_write_c32",
+                          "mode":  "write_single",
+                          "urls":  [
+                                       "http://127.0.0.1:14001",
+                                       "http://127.0.0.1:14005"
+                                   ],
+                          "concurrency":  32,
+                          "warmup_seconds":  2,
+                          "duration_seconds":  8,
+                          "timestamp":  "2026-12-19T16:19:16Z",
+                          "total_requests":  1243,
+                          "success_count":  1243,
+                          "error_count":  0,
+                          "qps":  155.375,
+                          "effective_stmts_per_sec":  155.375,
+                          "latency":  {
+                                          "count":  1243,
+                                          "min_ms":  111.238,
+                                          "avg_ms":  206.768,
+                                          "p50_ms":  186.975,
+                                          "p90_ms":  300.387,
+                                          "p95_ms":  368.324,
+                                          "p99_ms":  393.445,
+                                          "p999_ms":  437.053,
+                                          "max_ms":  437.711
+                                      },
+                          "per_second_qps":  [
+                                                 151,
+                                                 176,
+                                                 182,
+                                                 157,
+                                                 133,
+                                                 126,
+                                                 173,
+                                                 145
+                                             ],
+                          "served_by_counts":  {
+                                                   "127.0.0.1:14004":  1243
+                                               },
+                          "verification":  {
+                                               "consistent":  true,
+                                               "wait_ms":  407,
+                                               "nodes":  [
+                                                             {
+                                                                 "url":  "http://127.0.0.1:14001",
+                                                                 "raft_state":  "Follower",
+                                                                 "node_id":  "node1",
+                                                                 "last_applied":  "",
+                                                                 "commit_index":  "16744",
+                                                                 "accounts_count":  5000,
+                                                                 "accounts_sum":  74975000,
+                                                                 "ledger_count":  26423,
+                                                                 "ledger_delta_sum":  -89005,
+                                                                 "ledger_min_id":  1,
+                                                                 "ledger_max_id":  26423
+                                                             },
+                                                             {
+                                                                 "url":  "http://127.0.0.1:14003",
+                                                                 "raft_state":  "Leader",
+                                                                 "node_id":  "node2",
+                                                                 "last_applied":  "",
+                                                                 "commit_index":  "16744",
+                                                                 "accounts_count":  5000,
+                                                                 "accounts_sum":  74975000,
+                                                                 "ledger_count":  26423,
+                                                                 "ledger_delta_sum":  -89005,
+                                                                 "ledger_min_id":  1,
+                                                                 "ledger_max_id":  26423
+                                                             },
+                                                             {
+                                                                 "url":  "http://127.0.0.1:14005",
+                                                                 "raft_state":  "Follower",
+                                                                 "node_id":  "node3",
+                                                                 "last_applied":  "",
+                                                                 "commit_index":  "16744",
+                                                                 "accounts_count":  5000,
+                                                                 "accounts_sum":  74975000,
+                                                                 "ledger_count":  26423,
+                                                                 "ledger_delta_sum":  -89005,
+                                                                 "ledger_min_id":  1,
+                                                                 "ledger_max_id":  26423
+                                                             }
+                                                         ],
+                                               "summary":  "CONSISTENT across 3 node(s): accounts=5000 (sum=74975000), ledger_events=26423 (delta_sum=-89005, max_id=26423)"
+                                           }
+                      },
+                      {
+                          "name":  "3node_read_weak_c32",
+                          "mode":  "read_weak",
+                          "urls":  [
+                                       "http://127.0.0.1:14003"
+                                   ],
+                          "concurrency":  32,
+                          "warmup_seconds":  2,
+                          "duration_seconds":  8,
+                          "timestamp":  "2026-12-19T16:19:27Z",
+                          "total_requests":  111094,
+                          "success_count":  111094,
+                          "error_count":  0,
+                          "qps":  13886.75,
+                          "effective_stmts_per_sec":  13886.75,
+                          "latency":  {
+                                          "count":  111094,
+                                          "min_ms":  0,
+                                          "avg_ms":  2.3,
+                                          "p50_ms":  0.522,
+                                          "p90_ms":  9.472,
+                                          "p95_ms":  10.268,
+                                          "p99_ms":  12.236,
+                                          "p999_ms":  14.567,
+                                          "max_ms":  18.953
+                                      },
+                          "per_second_qps":  [
+                                                 13494,
+                                                 14568,
+                                                 13512,
+                                                 14359,
+                                                 13680,
+                                                 13688,
+                                                 13802,
+                                                 13991
+                                             ],
+                          "served_by_counts":  {
+                                                   "127.0.0.1:14003":  111094
+                                               }
+                      },
+                      {
+                          "name":  "3node_read_linearizable_c1",
+                          "mode":  "read_linearizable",
+                          "urls":  [
+                                       "http://127.0.0.1:14003"
+                                   ],
+                          "concurrency":  1,
+                          "warmup_seconds":  2,
+                          "duration_seconds":  8,
+                          "timestamp":  "2026-12-19T16:19:37Z",
+                          "total_requests":  29110,
+                          "success_count":  29110,
+                          "error_count":  0,
+                          "qps":  3638.75,
+                          "effective_stmts_per_sec":  3638.75,
+                          "latency":  {
+                                          "count":  29110,
+                                          "min_ms":  0,
+                                          "avg_ms":  0.271,
+                                          "p50_ms":  0.512,
+                                          "p90_ms":  0.528,
+                                          "p95_ms":  0.532,
+                                          "p99_ms":  0.628,
+                                          "p999_ms":  1.012,
+                                          "max_ms":  1.571
+                                      },
+                          "per_second_qps":  [
+                                                 3745,
+                                                 3619,
+                                                 3622,
+                                                 3603,
+                                                 3628,
+                                                 3628,
+                                                 3623,
+                                                 3642
+                                             ],
+                          "served_by_counts":  {
+                                                   "127.0.0.1:14003":  29110
+                                               }
+                      },
+                      {
+                          "name":  "3node_read_linearizable_c8",
+                          "mode":  "read_linearizable",
+                          "urls":  [
+                                       "http://127.0.0.1:14003"
+                                   ],
+                          "concurrency":  8,
+                          "warmup_seconds":  2,
+                          "duration_seconds":  8,
+                          "timestamp":  "2026-12-19T16:19:47Z",
+                          "total_requests":  90244,
+                          "success_count":  90244,
+                          "error_count":  0,
+                          "qps":  11280.5,
+                          "effective_stmts_per_sec":  11280.5,
+                          "latency":  {
+                                          "count":  90244,
+                                          "min_ms":  0,
+                                          "avg_ms":  0.705,
+                                          "p50_ms":  0.529,
+                                          "p90_ms":  1.709,
+                                          "p95_ms":  2.147,
+                                          "p99_ms":  2.787,
+                                          "p999_ms":  3.672,
+                                          "max_ms":  5.725
+                                      },
+                          "per_second_qps":  [
+                                                 11889,
+                                                 11933,
+                                                 11013,
+                                                 10770,
+                                                 10912,
+                                                 10579,
+                                                 11591,
+                                                 11557
+                                             ],
+                          "served_by_counts":  {
+                                                   "127.0.0.1:14003":  90244
+                                               }
+                      },
+                      {
+                          "name":  "3node_read_linearizable_c32",
+                          "mode":  "read_linearizable",
+                          "urls":  [
+                                       "http://127.0.0.1:14003"
+                                   ],
+                          "concurrency":  32,
+                          "warmup_seconds":  2,
+                          "duration_seconds":  8,
+                          "timestamp":  "2026-12-19T16:19:57Z",
+                          "total_requests":  84441,
+                          "success_count":  84441,
+                          "error_count":  0,
+                          "qps":  10555.125,
+                          "effective_stmts_per_sec":  10555.125,
+                          "latency":  {
+                                          "count":  84441,
+                                          "min_ms":  0,
+                                          "avg_ms":  3.027,
+                                          "p50_ms":  0.535,
+                                          "p90_ms":  10.144,
+                                          "p95_ms":  11.205,
+                                          "p99_ms":  13.36,
+                                          "p999_ms":  15.975,
+                                          "max_ms":  21.366
+                                      },
+                          "per_second_qps":  [
+                                                 10495,
+                                                 10742,
+                                                 10378,
+                                                 10495,
+                                                 10192,
+                                                 10875,
+                                                 10634,
+                                                 10630
+                                             ],
+                          "served_by_counts":  {
+                                                   "127.0.0.1:14003":  84441
+                                               }
+                      },
+                      {
+                          "name":  "3node_read_linearizable_c64",
+                          "mode":  "read_linearizable",
+                          "urls":  [
+                                       "http://127.0.0.1:14003"
+                                   ],
+                          "concurrency":  64,
+                          "warmup_seconds":  2,
+                          "duration_seconds":  8,
+                          "timestamp":  "2026-12-19T16:20:07Z",
+                          "total_requests":  85203,
+                          "success_count":  85203,
+                          "error_count":  0,
+                          "qps":  10650.375,
+                          "effective_stmts_per_sec":  10650.375,
+                          "latency":  {
+                                          "count":  85203,
+                                          "min_ms":  0,
+                                          "avg_ms":  6.006,
+                                          "p50_ms":  0.534,
+                                          "p90_ms":  21.693,
+                                          "p95_ms":  22.973,
+                                          "p99_ms":  25.15,
+                                          "p999_ms":  28.045,
+                                          "max_ms":  36.541
+                                      },
+                          "per_second_qps":  [
+                                                 10430,
+                                                 10256,
+                                                 10674,
+                                                 11048,
+                                                 10535,
+                                                 10473,
+                                                 11217,
+                                                 10570
+                                             ],
+                          "served_by_counts":  {
+                                                   "127.0.0.1:14003":  85203
+                                               }
+                      },
+                      {
+                          "name":  "3node_read_strong_c32",
+                          "mode":  "read_strong",
+                          "urls":  [
+                                       "http://127.0.0.1:14003"
+                                   ],
+                          "concurrency":  32,
+                          "warmup_seconds":  2,
+                          "duration_seconds":  8,
+                          "timestamp":  "2026-12-19T16:20:17Z",
+                          "total_requests":  4126,
+                          "success_count":  4126,
+                          "error_count":  0,
+                          "qps":  515.75,
+                          "effective_stmts_per_sec":  515.75,
+                          "latency":  {
+                                          "count":  4126,
+                                          "min_ms":  8.933,
+                                          "avg_ms":  61.649,
+                                          "p50_ms":  66.428,
+                                          "p90_ms":  97.732,
+                                          "p95_ms":  107.183,
+                                          "p99_ms":  132.519,
+                                          "p999_ms":  173.374,
+                                          "max_ms":  185.907
+                                      },
+                          "per_second_qps":  [
+                                                 1143,
+                                                 527,
+                                                 391,
+                                                 450,
+                                                 425,
+                                                 413,
+                                                 401,
+                                                 376
+                                             ],
+                          "served_by_counts":  {
+                                                   "127.0.0.1:14003":  4126
+                                               }
+                      },
+                      {
+                          "name":  "3node_mixed_oltp_c32",
+                          "mode":  "mixed_oltp",
+                          "urls":  [
+                                       "http://127.0.0.1:14003"
+                                   ],
+                          "concurrency":  32,
+                          "warmup_seconds":  2,
+                          "duration_seconds":  8,
+                          "timestamp":  "2026-12-19T16:20:27Z",
+                          "total_requests":  1479,
+                          "success_count":  1479,
+                          "error_count":  0,
+                          "qps":  184.875,
+                          "effective_stmts_per_sec":  184.875,
+                          "latency":  {
+                                          "count":  1479,
+                                          "min_ms":  0,
+                                          "avg_ms":  173.44,
+                                          "p50_ms":  175.27,
+                                          "p90_ms":  333.526,
+                                          "p95_ms":  389.086,
+                                          "p99_ms":  495.471,
+                                          "p999_ms":  572.848,
+                                          "max_ms":  601.291
+                                      },
+                          "sub_ops":  {
+                                          "read_linearizable":  {
+                                                                    "count":  732,
+                                                                    "min_ms":  2.089,
+                                                                    "avg_ms":  209.165,
+                                                                    "p50_ms":  186.229,
+                                                                    "p90_ms":  362.08,
+                                                                    "p95_ms":  421.502,
+                                                                    "p99_ms":  512.521,
+                                                                    "p999_ms":  601.291,
+                                                                    "max_ms":  601.291
+                                                                },
+                                          "read_weak":  {
+                                                            "count":  293,
+                                                            "min_ms":  0,
+                                                            "avg_ms":  6.69,
+                                                            "p50_ms":  0.512,
+                                                            "p90_ms":  0.612,
+                                                            "p95_ms":  3.11,
+                                                            "p99_ms":  242.092,
+                                                            "p999_ms":  398.131,
+                                                            "max_ms":  398.131
+                                                        },
+                                          "write_sync":  {
+                                                             "count":  454,
+                                                             "min_ms":  73.734,
+                                                             "avg_ms":  223.455,
+                                                             "p50_ms":  213.546,
+                                                             "p90_ms":  306.645,
+                                                             "p95_ms":  386.084,
+                                                             "p99_ms":  478.642,
+                                                             "p999_ms":  510.321,
+                                                             "max_ms":  510.321
+                                                         }
+                                      },
+                          "per_second_qps":  [
+                                                 139,
+                                                 196,
+                                                 199,
+                                                 184,
+                                                 225,
+                                                 165,
+                                                 206,
+                                                 165
+                                             ],
+                          "served_by_counts":  {
+                                                   "127.0.0.1:14003":  1479
+                                               },
+                          "verification":  {
+                                               "consistent":  true,
+                                               "wait_ms":  431,
+                                               "nodes":  [
+                                                             {
+                                                                 "url":  "http://127.0.0.1:14001",
+                                                                 "raft_state":  "Follower",
+                                                                 "node_id":  "node1",
+                                                                 "last_applied":  "",
+                                                                 "commit_index":  "23762",
+                                                                 "accounts_count":  5000,
+                                                                 "accounts_sum":  74975000,
+                                                                 "ledger_count":  27006,
+                                                                 "ledger_delta_sum":  -100455,
+                                                                 "ledger_min_id":  1,
+                                                                 "ledger_max_id":  27006
+                                                             },
+                                                             {
+                                                                 "url":  "http://127.0.0.1:14003",
+                                                                 "raft_state":  "Leader",
+                                                                 "node_id":  "node2",
+                                                                 "last_applied":  "",
+                                                                 "commit_index":  "23762",
+                                                                 "accounts_count":  5000,
+                                                                 "accounts_sum":  74975000,
+                                                                 "ledger_count":  27006,
+                                                                 "ledger_delta_sum":  -100455,
+                                                                 "ledger_min_id":  1,
+                                                                 "ledger_max_id":  27006
+                                                             },
+                                                             {
+                                                                 "url":  "http://127.0.0.1:14005",
+                                                                 "raft_state":  "Follower",
+                                                                 "node_id":  "node3",
+                                                                 "last_applied":  "",
+                                                                 "commit_index":  "23762",
+                                                                 "accounts_count":  5000,
+                                                                 "accounts_sum":  74975000,
+                                                                 "ledger_count":  27006,
+                                                                 "ledger_delta_sum":  -100455,
+                                                                 "ledger_min_id":  1,
+                                                                 "ledger_max_id":  27006
+                                                             }
+                                                         ],
+                                               "summary":  "CONSISTENT across 3 node(s): accounts=5000 (sum=74975000), ledger_events=27006 (delta_sum=-100455, max_id=27006)"
+                                           }
+                      }
+                  ],
+    "final_cluster_verification":  {
+                                       "consistent":  true,
+                                       "wait_ms":  125,
+                                       "nodes":  [
+                                                     {
+                                                         "url":  "http://127.0.0.1:14001",
+                                                         "raft_state":  "Follower",
+                                                         "node_id":  "node1",
+                                                         "last_applied":  "",
+                                                         "commit_index":  "23762",
+                                                         "accounts_count":  5000,
+                                                         "accounts_sum":  74975000,
+                                                         "ledger_count":  27006,
+                                                         "ledger_delta_sum":  -100455,
+                                                         "ledger_min_id":  1,
+                                                         "ledger_max_id":  27006
+                                                     },
+                                                     {
+                                                         "url":  "http://127.0.0.1:14003",
+                                                         "raft_state":  "Leader",
+                                                         "node_id":  "node2",
+                                                         "last_applied":  "",
+                                                         "commit_index":  "23762",
+                                                         "accounts_count":  5000,
+                                                         "accounts_sum":  74975000,
+                                                         "ledger_count":  27006,
+                                                         "ledger_delta_sum":  -100455,
+                                                         "ledger_min_id":  1,
+                                                         "ledger_max_id":  27006
+                                                     },
+                                                     {
+                                                         "url":  "http://127.0.0.1:14005",
+                                                         "raft_state":  "Follower",
+                                                         "node_id":  "node3",
+                                                         "last_applied":  "",
+                                                         "commit_index":  "23762",
+                                                         "accounts_count":  5000,
+                                                         "accounts_sum":  74975000,
+                                                         "ledger_count":  27006,
+                                                         "ledger_delta_sum":  -100455,
+                                                         "ledger_min_id":  1,
+                                                         "ledger_max_id":  27006
+                                                     }
+                                                 ],
+                                       "summary":  "CONSISTENT across 3 node(s): accounts=5000 (sum=74975000), ledger_events=27006 (delta_sum=-100455, max_id=27006)"
+                                   },
+    "status_snapshot":  {
+                            "three_node":  {
+                                               "http://127.0.0.1:14005":  {
+                                                                              "node_id":  "node3",
+                                                                              "http":  {
+                                                                                           "auth":  "disabled",
+                                                                                           "bind_addr":  "127.0.0.1:14005",
+                                                                                           "cluster":  {
+                                                                                                           "conn_pool_stats":  {
+                                                                                                                                   "127.0.0.1:14002":  {
+                                                                                                                                                           "idle":  1,
+                                                                                                                                                           "max_open_connections":  64,
+                                                                                                                                                           "open_connections":  1,
+                                                                                                                                                           "stale_discarded":  1
+                                                                                                                                                       },
+                                                                                                                                   "127.0.0.1:14004":  {
+                                                                                                                                                           "idle":  24,
+                                                                                                                                                           "max_open_connections":  64,
+                                                                                                                                                           "open_connections":  24,
+                                                                                                                                                           "stale_discarded":  25
+                                                                                                                                                       },
+                                                                                                                                   "127.0.0.1:14006":  {
+                                                                                                                                                           "idle":  1,
+                                                                                                                                                           "max_open_connections":  64,
+                                                                                                                                                           "open_connections":  1,
+                                                                                                                                                           "stale_discarded":  1
+                                                                                                                                                       }
+                                                                                                                               },
+                                                                                                           "local_node_addr":  "127.0.0.1:14006",
+                                                                                                           "timeout":  "30s"
+                                                                                                       },
+                                                                                           "queue":  {
+                                                                                                         "_default":  {
+                                                                                                                          "batch_size":  128,
+                                                                                                                          "max_size":  1024,
+                                                                                                                          "sequence_number":  0,
+                                                                                                                          "timeout":  "50ms"
+                                                                                                                      }
+                                                                                                     },
+                                                                                           "tls":  {
+                                                                                                       "enabled":  "false"
+                                                                                                   }
+                                                                                       },
+                                                                              "raft":  {
+                                                                                           "applied_index":  23762,
+                                                                                           "bolt":  {
+                                                                                                        "TxStats":  {
+                                                                                                                        "PageCount":  51561,
+                                                                                                                        "PageAlloc":  211193856,
+                                                                                                                        "CursorCount":  41077,
+                                                                                                                        "NodeCount":  37051,
+                                                                                                                        "NodeDeref":  27,
+                                                                                                                        "Rebalance":  6801,
+                                                                                                                        "RebalanceTime":  3619300,
+                                                                                                                        "Split":  5308,
+                                                                                                                        "Spill":  38933,
+                                                                                                                        "SpillTime":  118554000,
+                                                                                                                        "Write":  56095,
+                                                                                                                        "WriteTime":  53894835200
+                                                                                                                    },
+                                                                                                        "FreePageN":  1769,
+                                                                                                        "PendingPageN":  8,
+                                                                                                        "FreeAlloc":  7278592,
+                                                                                                        "FreelistInuse":  14232,
+                                                                                                        "TxN":  68,
+                                                                                                        "OpenTxN":  0
+                                                                                                    },
+                                                                                           "commit_index":  23762,
+                                                                                           "config":  {
+                                                                                                          "LocalID":  "node3",
+                                                                                                          "HeartbeatTimeout":  1000000000,
+                                                                                                          "ElectionTimeout":  1000000000,
+                                                                                                          "LeaderLeaseTimeout":  500000000,
+                                                                                                          "CommitTimeout":  50000000,
+                                                                                                          "SnapshotInterval":  5000000000,
+                                                                                                          "SnapshotThreshold":  8192,
+                                                                                                          "MaxAppendEntries":  64,
+                                                                                                          "ShutdownOnRemove":  false,
+                                                                                                          "LogLevel":  "WARN",
+                                                                                                          "NoSnapshotRestoreOnStart":  false
+                                                                                                      },
+                                                                                           "fsm_pending":  0,
+                                                                                           "last_contact":  "41.9975ms",
+                                                                                           "last_log_index":  23762,
+                                                                                           "last_log_term":  2,
+                                                                                           "last_snapshot_index":  23713,
+                                                                                           "last_snapshot_term":  2,
+                                                                                           "latest_configuration":  "[{Suffrage:Voter ID:node3 Address:127.0.0.1:14006} {Suffrage:Voter ID:node1 Address:127.0.0.1:14002} {Suffrage:Voter ID:node2 Address:127.0.0.1:14004}]",
+                                                                                           "latest_configuration_index":  0,
+                                                                                           "log_size":  33554432,
+                                                                                           "log_size_friendly":  "34 MB",
+                                                                                           "num_peers":  2,
+                                                                                           "protocol_version":  3,
+                                                                                           "protocol_version_max":  3,
+                                                                                           "protocol_version_min":  0,
+                                                                                           "snapshot_version_max":  1,
+                                                                                           "snapshot_version_min":  0,
+                                                                                           "state":  "Follower",
+                                                                                           "term":  2,
+                                                                                           "transport":  {
+                                                                                                             "command_commit_index":  23762,
+                                                                                                             "compress_snap":  false,
+                                                                                                             "last_append_entries_rx_time":  "2026-12-20T00:20:28.1726823+08:00",
+                                                                                                             "leader_commit_index":  23762
+                                                                                                         },
+                                                                                           "voter":  true
+                                                                                       },
+                                                                              "sqlite3":  {
+                                                                                              "compile_options":  [
+                                                                                                                      "ATOMIC_INTRINSICS=1",
+                                                                                                                      "COMPILER=gcc-16.2.0",
+                                                                                                                      "DEFAULT_AUTOVACUUM",
+                                                                                                                      "DEFAULT_CACHE_SIZE=-2000",
+                                                                                                                      "DEFAULT_FILE_FORMAT=4",
+                                                                                                                      "DEFAULT_JOURNAL_SIZE_LIMIT=-1",
+                                                                                                                      "DEFAULT_MMAP_SIZE=0",
+                                                                                                                      "DEFAULT_PAGE_SIZE=4096",
+                                                                                                                      "DEFAULT_PCACHE_INITSZ=20",
+                                                                                                                      "DEFAULT_RECURSIVE_TRIGGERS",
+                                                                                                                      "DEFAULT_SECTOR_SIZE=4096",
+                                                                                                                      "DEFAULT_SYNCHRONOUS=0",
+                                                                                                                      "DEFAULT_WAL_AUTOCHECKPOINT=0",
+                                                                                                                      "DEFAULT_WAL_SYNCHRONOUS=0",
+                                                                                                                      "DEFAULT_WORKER_THREADS=0",
+                                                                                                                      "DIRECT_OVERFLOW_READ",
+                                                                                                                      "ENABLE_COLUMN_METADATA",
+                                                                                                                      "ENABLE_DBSTAT_VTAB",
+                                                                                                                      "ENABLE_FTS3",
+                                                                                                                      "ENABLE_FTS3_PARENTHESIS",
+                                                                                                                      "ENABLE_FTS5",
+                                                                                                                      "ENABLE_GEOPOLY",
+                                                                                                                      "ENABLE_PREUPDATE_HOOK",
+                                                                                                                      "ENABLE_RTREE",
+                                                                                                                      "ENABLE_SESSION",
+                                                                                                                      "ENABLE_UPDATE_DELETE_LIMIT",
+                                                                                                                      "MALLOC_SOFT_LIMIT=1024",
+                                                                                                                      "MAX_ATTACHED=10",
+                                                                                                                      "MAX_COLUMN=2000",
+                                                                                                                      "MAX_COMPOUND_SELECT=500",
+                                                                                                                      "MAX_DEFAULT_PAGE_SIZE=8192",
+                                                                                                                      "MAX_EXPR_DEPTH=1000",
+                                                                                                                      "MAX_FUNCTION_ARG=1000",
+                                                                                                                      "MAX_LENGTH=1000000000",
+                                                                                                                      "MAX_LIKE_PATTERN_LENGTH=50000",
+                                                                                                                      "MAX_MMAP_SIZE=0x1000000000",
+                                                                                                                      "MAX_PAGE_COUNT=0xfffffffe",
+                                                                                                                      "MAX_PAGE_SIZE=65536",
+                                                                                                                      "MAX_SCHEMA=10000000",
+                                                                                                                      "MAX_SQL_LENGTH=1000000000",
+                                                                                                                      "MAX_TRIGGER_DEPTH=1000",
+                                                                                                                      "MAX_VARIABLE_NUMBER=32766",
+                                                                                                                      "MAX_VDBE_OP=250000000",
+                                                                                                                      "MAX_WORKER_THREADS=8",
+                                                                                                                      "MUTEX_W32",
+                                                                                                                      "OMIT_DEPRECATED",
+                                                                                                                      "OMIT_SHARED_CACHE",
+                                                                                                                      "SYSTEM_MALLOC",
+                                                                                                                      "TEMP_STORE=1",
+                                                                                                                      "THREADSAFE=1"
+                                                                                                                  ],
+                                                                                              "conn_pool_stats":  {
+                                                                                                                      "ro":  {
+                                                                                                                                 "max_open_connections":  256,
+                                                                                                                                 "open_connections":  1,
+                                                                                                                                 "in_use":  0,
+                                                                                                                                 "idle":  1,
+                                                                                                                                 "wait_count":  0,
+                                                                                                                                 "wait_duration":  0,
+                                                                                                                                 "max_idle_closed":  0,
+                                                                                                                                 "max_idle_time_closed":  2,
+                                                                                                                                 "max_lifetime_closed":  0
+                                                                                                                             },
+                                                                                                                      "rw":  {
+                                                                                                                                 "max_open_connections":  1,
+                                                                                                                                 "open_connections":  1,
+                                                                                                                                 "in_use":  0,
+                                                                                                                                 "idle":  1,
+                                                                                                                                 "wait_count":  20,
+                                                                                                                                 "wait_duration":  17927600,
+                                                                                                                                 "max_idle_closed":  0,
+                                                                                                                                 "max_idle_time_closed":  0,
+                                                                                                                                 "max_lifetime_closed":  0
+                                                                                                                             }
+                                                                                                                  },
+                                                                                              "db_size":  5984256,
+                                                                                              "db_size_friendly":  "6.0 MB",
+                                                                                              "extensions":  [
+
+                                                                                                             ],
+                                                                                              "last_modified":  "2026-12-20T00:20:27.7243974+08:00",
+                                                                                              "mem_stats":  {
+                                                                                                                "cache_size":  -2000,
+                                                                                                                "freelist_count":  0,
+                                                                                                                "hard_heap_limit":  0,
+                                                                                                                "max_page_count":  4294967294,
+                                                                                                                "page_count":  1461,
+                                                                                                                "page_size":  4096,
+                                                                                                                "soft_heap_limit":  0
+                                                                                                            },
+                                                                                              "path":  "C:\\Users\\10443\\.gemini\\antigravity\\scratch\\rqlite-perf-opt\\bench\\data_run\\cluster\\node3\\db.sqlite",
+                                                                                              "pragmas":  {
+                                                                                                              "ro":  {
+                                                                                                                         "busy_timeout":  "5000",
+                                                                                                                         "foreign_keys":  "0",
+                                                                                                                         "journal_mode":  "wal",
+                                                                                                                         "synchronous":  "0",
+                                                                                                                         "wal_autocheckpoint":  "0"
+                                                                                                                     },
+                                                                                                              "rw":  {
+                                                                                                                         "busy_timeout":  "5000",
+                                                                                                                         "foreign_keys":  "0",
+                                                                                                                         "journal_mode":  "wal",
+                                                                                                                         "synchronous":  "0",
+                                                                                                                         "wal_autocheckpoint":  "0"
+                                                                                                                     }
+                                                                                                          },
+                                                                                              "ro_dsn":  "file:C:\\Users\\10443\\.gemini\\antigravity\\scratch\\rqlite-perf-opt\\bench\\data_run\\cluster\\node3\\db.sqlite?_fk=false\u0026_journal=WAL\u0026_query_only=true\u0026_sync=0\u0026mode=ro",
+                                                                                              "rw_dsn":  "file:C:\\Users\\10443\\.gemini\\antigravity\\scratch\\rqlite-perf-opt\\bench\\data_run\\cluster\\node3\\db.sqlite?_fk=false\u0026_journal=WAL\u0026_sync=0\u0026vfs=rqlite-clock-1",
+                                                                                              "size":  5976064,
+                                                                                              "transaction":  {
+                                                                                                                  "ro":  false,
+                                                                                                                  "rw":  false
+                                                                                                              },
+                                                                                              "version":  "3.55.0",
+                                                                                              "wal_size":  848752
+                                                                                          }
+                                                                          },
+                                               "http://127.0.0.1:14003":  {
+                                                                              "node_id":  "node2",
+                                                                              "http":  {
+                                                                                           "auth":  "disabled",
+                                                                                           "bind_addr":  "127.0.0.1:14003",
+                                                                                           "cluster":  {
+                                                                                                           "conn_pool_stats":  {
+                                                                                                                                   "127.0.0.1:14002":  {
+                                                                                                                                                           "idle":  1,
+                                                                                                                                                           "max_open_connections":  64,
+                                                                                                                                                           "open_connections":  1,
+                                                                                                                                                           "stale_discarded":  1
+                                                                                                                                                       },
+                                                                                                                                   "127.0.0.1:14004":  {
+                                                                                                                                                           "idle":  1,
+                                                                                                                                                           "max_open_connections":  64,
+                                                                                                                                                           "open_connections":  1,
+                                                                                                                                                           "stale_discarded":  1
+                                                                                                                                                       },
+                                                                                                                                   "127.0.0.1:14006":  {
+                                                                                                                                                           "idle":  1,
+                                                                                                                                                           "max_open_connections":  64,
+                                                                                                                                                           "open_connections":  1,
+                                                                                                                                                           "stale_discarded":  1
+                                                                                                                                                       }
+                                                                                                                               },
+                                                                                                           "local_node_addr":  "127.0.0.1:14004",
+                                                                                                           "timeout":  "30s"
+                                                                                                       },
+                                                                                           "queue":  {
+                                                                                                         "_default":  {
+                                                                                                                          "batch_size":  128,
+                                                                                                                          "max_size":  1024,
+                                                                                                                          "sequence_number":  0,
+                                                                                                                          "timeout":  "50ms"
+                                                                                                                      }
+                                                                                                     },
+                                                                                           "tls":  {
+                                                                                                       "enabled":  "false"
+                                                                                                   }
+                                                                                       },
+                                                                              "raft":  {
+                                                                                           "applied_index":  23762,
+                                                                                           "bolt":  {
+                                                                                                        "TxStats":  {
+                                                                                                                        "PageCount":  79271,
+                                                                                                                        "PageAlloc":  324694016,
+                                                                                                                        "CursorCount":  51413,
+                                                                                                                        "NodeCount":  57634,
+                                                                                                                        "NodeDeref":  27,
+                                                                                                                        "Rebalance":  6610,
+                                                                                                                        "RebalanceTime":  2625600,
+                                                                                                                        "Split":  5308,
+                                                                                                                        "Spill":  59610,
+                                                                                                                        "SpillTime":  177537900,
+                                                                                                                        "Write":  87112,
+                                                                                                                        "WriteTime":  73396748000
+                                                                                                                    },
+                                                                                                        "FreePageN":  1594,
+                                                                                                        "PendingPageN":  8,
+                                                                                                        "FreeAlloc":  6561792,
+                                                                                                        "FreelistInuse":  12832,
+                                                                                                        "TxN":  67,
+                                                                                                        "OpenTxN":  0
+                                                                                                    },
+                                                                                           "commit_index":  23762,
+                                                                                           "config":  {
+                                                                                                          "LocalID":  "node2",
+                                                                                                          "HeartbeatTimeout":  1000000000,
+                                                                                                          "ElectionTimeout":  1000000000,
+                                                                                                          "LeaderLeaseTimeout":  500000000,
+                                                                                                          "CommitTimeout":  50000000,
+                                                                                                          "SnapshotInterval":  5000000000,
+                                                                                                          "SnapshotThreshold":  8192,
+                                                                                                          "MaxAppendEntries":  64,
+                                                                                                          "ShutdownOnRemove":  false,
+                                                                                                          "LogLevel":  "WARN",
+                                                                                                          "NoSnapshotRestoreOnStart":  false
+                                                                                                      },
+                                                                                           "fsm_pending":  0,
+                                                                                           "last_contact":  0,
+                                                                                           "last_log_index":  23762,
+                                                                                           "last_log_term":  2,
+                                                                                           "last_snapshot_index":  23352,
+                                                                                           "last_snapshot_term":  2,
+                                                                                           "latest_configuration":  "[{Suffrage:Voter ID:node3 Address:127.0.0.1:14006} {Suffrage:Voter ID:node1 Address:127.0.0.1:14002} {Suffrage:Voter ID:node2 Address:127.0.0.1:14004}]",
+                                                                                           "latest_configuration_index":  0,
+                                                                                           "log_size":  33554432,
+                                                                                           "log_size_friendly":  "34 MB",
+                                                                                           "num_peers":  2,
+                                                                                           "protocol_version":  3,
+                                                                                           "protocol_version_max":  3,
+                                                                                           "protocol_version_min":  0,
+                                                                                           "snapshot_version_max":  1,
+                                                                                           "snapshot_version_min":  0,
+                                                                                           "state":  "Leader",
+                                                                                           "term":  2,
+                                                                                           "transport":  {
+                                                                                                             "command_commit_index":  0,
+                                                                                                             "compress_snap":  false,
+                                                                                                             "last_append_entries_rx_time":  "0001-01-01T00:00:00Z",
+                                                                                                             "leader_commit_index":  0
+                                                                                                         },
+                                                                                           "voter":  true
+                                                                                       },
+                                                                              "sqlite3":  {
+                                                                                              "compile_options":  [
+                                                                                                                      "ATOMIC_INTRINSICS=1",
+                                                                                                                      "COMPILER=gcc-16.2.0",
+                                                                                                                      "DEFAULT_AUTOVACUUM",
+                                                                                                                      "DEFAULT_CACHE_SIZE=-2000",
+                                                                                                                      "DEFAULT_FILE_FORMAT=4",
+                                                                                                                      "DEFAULT_JOURNAL_SIZE_LIMIT=-1",
+                                                                                                                      "DEFAULT_MMAP_SIZE=0",
+                                                                                                                      "DEFAULT_PAGE_SIZE=4096",
+                                                                                                                      "DEFAULT_PCACHE_INITSZ=20",
+                                                                                                                      "DEFAULT_RECURSIVE_TRIGGERS",
+                                                                                                                      "DEFAULT_SECTOR_SIZE=4096",
+                                                                                                                      "DEFAULT_SYNCHRONOUS=0",
+                                                                                                                      "DEFAULT_WAL_AUTOCHECKPOINT=0",
+                                                                                                                      "DEFAULT_WAL_SYNCHRONOUS=0",
+                                                                                                                      "DEFAULT_WORKER_THREADS=0",
+                                                                                                                      "DIRECT_OVERFLOW_READ",
+                                                                                                                      "ENABLE_COLUMN_METADATA",
+                                                                                                                      "ENABLE_DBSTAT_VTAB",
+                                                                                                                      "ENABLE_FTS3",
+                                                                                                                      "ENABLE_FTS3_PARENTHESIS",
+                                                                                                                      "ENABLE_FTS5",
+                                                                                                                      "ENABLE_GEOPOLY",
+                                                                                                                      "ENABLE_PREUPDATE_HOOK",
+                                                                                                                      "ENABLE_RTREE",
+                                                                                                                      "ENABLE_SESSION",
+                                                                                                                      "ENABLE_UPDATE_DELETE_LIMIT",
+                                                                                                                      "MALLOC_SOFT_LIMIT=1024",
+                                                                                                                      "MAX_ATTACHED=10",
+                                                                                                                      "MAX_COLUMN=2000",
+                                                                                                                      "MAX_COMPOUND_SELECT=500",
+                                                                                                                      "MAX_DEFAULT_PAGE_SIZE=8192",
+                                                                                                                      "MAX_EXPR_DEPTH=1000",
+                                                                                                                      "MAX_FUNCTION_ARG=1000",
+                                                                                                                      "MAX_LENGTH=1000000000",
+                                                                                                                      "MAX_LIKE_PATTERN_LENGTH=50000",
+                                                                                                                      "MAX_MMAP_SIZE=0x1000000000",
+                                                                                                                      "MAX_PAGE_COUNT=0xfffffffe",
+                                                                                                                      "MAX_PAGE_SIZE=65536",
+                                                                                                                      "MAX_SCHEMA=10000000",
+                                                                                                                      "MAX_SQL_LENGTH=1000000000",
+                                                                                                                      "MAX_TRIGGER_DEPTH=1000",
+                                                                                                                      "MAX_VARIABLE_NUMBER=32766",
+                                                                                                                      "MAX_VDBE_OP=250000000",
+                                                                                                                      "MAX_WORKER_THREADS=8",
+                                                                                                                      "MUTEX_W32",
+                                                                                                                      "OMIT_DEPRECATED",
+                                                                                                                      "OMIT_SHARED_CACHE",
+                                                                                                                      "SYSTEM_MALLOC",
+                                                                                                                      "TEMP_STORE=1",
+                                                                                                                      "THREADSAFE=1"
+                                                                                                                  ],
+                                                                                              "conn_pool_stats":  {
+                                                                                                                      "ro":  {
+                                                                                                                                 "max_open_connections":  256,
+                                                                                                                                 "open_connections":  2,
+                                                                                                                                 "in_use":  0,
+                                                                                                                                 "idle":  2,
+                                                                                                                                 "wait_count":  0,
+                                                                                                                                 "wait_duration":  0,
+                                                                                                                                 "max_idle_closed":  111307,
+                                                                                                                                 "max_idle_time_closed":  1,
+                                                                                                                                 "max_lifetime_closed":  0
+                                                                                                                             },
+                                                                                                                      "rw":  {
+                                                                                                                                 "max_open_connections":  1,
+                                                                                                                                 "open_connections":  1,
+                                                                                                                                 "in_use":  0,
+                                                                                                                                 "idle":  1,
+                                                                                                                                 "wait_count":  0,
+                                                                                                                                 "wait_duration":  0,
+                                                                                                                                 "max_idle_closed":  0,
+                                                                                                                                 "max_idle_time_closed":  0,
+                                                                                                                                 "max_lifetime_closed":  0
+                                                                                                                             }
+                                                                                                                  },
+                                                                                              "db_size":  5984256,
+                                                                                              "db_size_friendly":  "6.0 MB",
+                                                                                              "extensions":  [
+
+                                                                                                             ],
+                                                                                              "last_modified":  "2026-12-20T00:20:27.5392384+08:00",
+                                                                                              "mem_stats":  {
+                                                                                                                "cache_size":  -2000,
+                                                                                                                "freelist_count":  0,
+                                                                                                                "hard_heap_limit":  0,
+                                                                                                                "max_page_count":  4294967294,
+                                                                                                                "page_count":  1461,
+                                                                                                                "page_size":  4096,
+                                                                                                                "soft_heap_limit":  0
+                                                                                                            },
+                                                                                              "path":  "C:\\Users\\10443\\.gemini\\antigravity\\scratch\\rqlite-perf-opt\\bench\\data_run\\cluster\\node2\\db.sqlite",
+                                                                                              "pragmas":  {
+                                                                                                              "ro":  {
+                                                                                                                         "busy_timeout":  "5000",
+                                                                                                                         "foreign_keys":  "0",
+                                                                                                                         "journal_mode":  "wal",
+                                                                                                                         "synchronous":  "0",
+                                                                                                                         "wal_autocheckpoint":  "0"
+                                                                                                                     },
+                                                                                                              "rw":  {
+                                                                                                                         "busy_timeout":  "5000",
+                                                                                                                         "foreign_keys":  "0",
+                                                                                                                         "journal_mode":  "wal",
+                                                                                                                         "synchronous":  "0",
+                                                                                                                         "wal_autocheckpoint":  "0"
+                                                                                                                     }
+                                                                                                          },
+                                                                                              "ro_dsn":  "file:C:\\Users\\10443\\.gemini\\antigravity\\scratch\\rqlite-perf-opt\\bench\\data_run\\cluster\\node2\\db.sqlite?_fk=false\u0026_journal=WAL\u0026_query_only=true\u0026_sync=0\u0026mode=ro",
+                                                                                              "rw_dsn":  "file:C:\\Users\\10443\\.gemini\\antigravity\\scratch\\rqlite-perf-opt\\bench\\data_run\\cluster\\node2\\db.sqlite?_fk=false\u0026_journal=WAL\u0026_sync=0\u0026vfs=rqlite-clock-1",
+                                                                                              "size":  5902336,
+                                                                                              "transaction":  {
+                                                                                                                  "ro":  false,
+                                                                                                                  "rw":  false
+                                                                                                              },
+                                                                                              "version":  "3.55.0",
+                                                                                              "wal_size":  7230632
+                                                                                          }
+                                                                          },
+                                               "http://127.0.0.1:14001":  {
+                                                                              "node_id":  "node1",
+                                                                              "http":  {
+                                                                                           "auth":  "disabled",
+                                                                                           "bind_addr":  "127.0.0.1:14001",
+                                                                                           "cluster":  {
+                                                                                                           "conn_pool_stats":  {
+                                                                                                                                   "127.0.0.1:14002":  {
+                                                                                                                                                           "idle":  1,
+                                                                                                                                                           "max_open_connections":  64,
+                                                                                                                                                           "open_connections":  1,
+                                                                                                                                                           "stale_discarded":  1
+                                                                                                                                                       },
+                                                                                                                                   "127.0.0.1:14004":  {
+                                                                                                                                                           "idle":  24,
+                                                                                                                                                           "max_open_connections":  64,
+                                                                                                                                                           "open_connections":  24,
+                                                                                                                                                           "stale_discarded":  25
+                                                                                                                                                       },
+                                                                                                                                   "127.0.0.1:14006":  {
+                                                                                                                                                           "idle":  1,
+                                                                                                                                                           "max_open_connections":  64,
+                                                                                                                                                           "open_connections":  1,
+                                                                                                                                                           "stale_discarded":  1
+                                                                                                                                                       }
+                                                                                                                               },
+                                                                                                           "local_node_addr":  "127.0.0.1:14002",
+                                                                                                           "timeout":  "30s"
+                                                                                                       },
+                                                                                           "queue":  {
+                                                                                                         "_default":  {
+                                                                                                                          "batch_size":  128,
+                                                                                                                          "max_size":  1024,
+                                                                                                                          "sequence_number":  0,
+                                                                                                                          "timeout":  "50ms"
+                                                                                                                      }
+                                                                                                     },
+                                                                                           "tls":  {
+                                                                                                       "enabled":  "false"
+                                                                                                   }
+                                                                                       },
+                                                                              "raft":  {
+                                                                                           "applied_index":  23762,
+                                                                                           "bolt":  {
+                                                                                                        "TxStats":  {
+                                                                                                                        "PageCount":  76785,
+                                                                                                                        "PageAlloc":  314511360,
+                                                                                                                        "CursorCount":  50613,
+                                                                                                                        "NodeCount":  54435,
+                                                                                                                        "NodeDeref":  27,
+                                                                                                                        "Rebalance":  3279,
+                                                                                                                        "RebalanceTime":  1546900,
+                                                                                                                        "Split":  5308,
+                                                                                                                        "Spill":  58086,
+                                                                                                                        "SpillTime":  172224500,
+                                                                                                                        "Write":  84826,
+                                                                                                                        "WriteTime":  73664065100
+                                                                                                                    },
+                                                                                                        "FreePageN":  0,
+                                                                                                        "PendingPageN":  5,
+                                                                                                        "FreeAlloc":  20480,
+                                                                                                        "FreelistInuse":  56,
+                                                                                                        "TxN":  48,
+                                                                                                        "OpenTxN":  0
+                                                                                                    },
+                                                                                           "commit_index":  23762,
+                                                                                           "config":  {
+                                                                                                          "LocalID":  "node1",
+                                                                                                          "HeartbeatTimeout":  1000000000,
+                                                                                                          "ElectionTimeout":  1000000000,
+                                                                                                          "LeaderLeaseTimeout":  500000000,
+                                                                                                          "CommitTimeout":  50000000,
+                                                                                                          "SnapshotInterval":  5000000000,
+                                                                                                          "SnapshotThreshold":  8192,
+                                                                                                          "MaxAppendEntries":  64,
+                                                                                                          "ShutdownOnRemove":  false,
+                                                                                                          "LogLevel":  "WARN",
+                                                                                                          "NoSnapshotRestoreOnStart":  false
+                                                                                                      },
+                                                                                           "fsm_pending":  0,
+                                                                                           "last_contact":  "36.8878ms",
+                                                                                           "last_log_index":  23762,
+                                                                                           "last_log_term":  2,
+                                                                                           "last_snapshot_index":  16744,
+                                                                                           "last_snapshot_term":  2,
+                                                                                           "latest_configuration":  "[{Suffrage:Voter ID:node1 Address:127.0.0.1:14002} {Suffrage:Voter ID:node2 Address:127.0.0.1:14004} {Suffrage:Voter ID:node3 Address:127.0.0.1:14006}]",
+                                                                                           "latest_configuration_index":  0,
+                                                                                           "log_size":  33554432,
+                                                                                           "log_size_friendly":  "34 MB",
+                                                                                           "num_peers":  2,
+                                                                                           "protocol_version":  3,
+                                                                                           "protocol_version_max":  3,
+                                                                                           "protocol_version_min":  0,
+                                                                                           "snapshot_version_max":  1,
+                                                                                           "snapshot_version_min":  0,
+                                                                                           "state":  "Follower",
+                                                                                           "term":  2,
+                                                                                           "transport":  {
+                                                                                                             "command_commit_index":  23762,
+                                                                                                             "compress_snap":  false,
+                                                                                                             "last_append_entries_rx_time":  "2026-12-20T00:20:28.1133519+08:00",
+                                                                                                             "leader_commit_index":  23762
+                                                                                                         },
+                                                                                           "voter":  true
+                                                                                       },
+                                                                              "sqlite3":  {
+                                                                                              "compile_options":  [
+                                                                                                                      "ATOMIC_INTRINSICS=1",
+                                                                                                                      "COMPILER=gcc-16.2.0",
+                                                                                                                      "DEFAULT_AUTOVACUUM",
+                                                                                                                      "DEFAULT_CACHE_SIZE=-2000",
+                                                                                                                      "DEFAULT_FILE_FORMAT=4",
+                                                                                                                      "DEFAULT_JOURNAL_SIZE_LIMIT=-1",
+                                                                                                                      "DEFAULT_MMAP_SIZE=0",
+                                                                                                                      "DEFAULT_PAGE_SIZE=4096",
+                                                                                                                      "DEFAULT_PCACHE_INITSZ=20",
+                                                                                                                      "DEFAULT_RECURSIVE_TRIGGERS",
+                                                                                                                      "DEFAULT_SECTOR_SIZE=4096",
+                                                                                                                      "DEFAULT_SYNCHRONOUS=0",
+                                                                                                                      "DEFAULT_WAL_AUTOCHECKPOINT=0",
+                                                                                                                      "DEFAULT_WAL_SYNCHRONOUS=0",
+                                                                                                                      "DEFAULT_WORKER_THREADS=0",
+                                                                                                                      "DIRECT_OVERFLOW_READ",
+                                                                                                                      "ENABLE_COLUMN_METADATA",
+                                                                                                                      "ENABLE_DBSTAT_VTAB",
+                                                                                                                      "ENABLE_FTS3",
+                                                                                                                      "ENABLE_FTS3_PARENTHESIS",
+                                                                                                                      "ENABLE_FTS5",
+                                                                                                                      "ENABLE_GEOPOLY",
+                                                                                                                      "ENABLE_PREUPDATE_HOOK",
+                                                                                                                      "ENABLE_RTREE",
+                                                                                                                      "ENABLE_SESSION",
+                                                                                                                      "ENABLE_UPDATE_DELETE_LIMIT",
+                                                                                                                      "MALLOC_SOFT_LIMIT=1024",
+                                                                                                                      "MAX_ATTACHED=10",
+                                                                                                                      "MAX_COLUMN=2000",
+                                                                                                                      "MAX_COMPOUND_SELECT=500",
+                                                                                                                      "MAX_DEFAULT_PAGE_SIZE=8192",
+                                                                                                                      "MAX_EXPR_DEPTH=1000",
+                                                                                                                      "MAX_FUNCTION_ARG=1000",
+                                                                                                                      "MAX_LENGTH=1000000000",
+                                                                                                                      "MAX_LIKE_PATTERN_LENGTH=50000",
+                                                                                                                      "MAX_MMAP_SIZE=0x1000000000",
+                                                                                                                      "MAX_PAGE_COUNT=0xfffffffe",
+                                                                                                                      "MAX_PAGE_SIZE=65536",
+                                                                                                                      "MAX_SCHEMA=10000000",
+                                                                                                                      "MAX_SQL_LENGTH=1000000000",
+                                                                                                                      "MAX_TRIGGER_DEPTH=1000",
+                                                                                                                      "MAX_VARIABLE_NUMBER=32766",
+                                                                                                                      "MAX_VDBE_OP=250000000",
+                                                                                                                      "MAX_WORKER_THREADS=8",
+                                                                                                                      "MUTEX_W32",
+                                                                                                                      "OMIT_DEPRECATED",
+                                                                                                                      "OMIT_SHARED_CACHE",
+                                                                                                                      "SYSTEM_MALLOC",
+                                                                                                                      "TEMP_STORE=1",
+                                                                                                                      "THREADSAFE=1"
+                                                                                                                  ],
+                                                                                              "conn_pool_stats":  {
+                                                                                                                      "ro":  {
+                                                                                                                                 "max_open_connections":  256,
+                                                                                                                                 "open_connections":  1,
+                                                                                                                                 "in_use":  0,
+                                                                                                                                 "idle":  1,
+                                                                                                                                 "wait_count":  0,
+                                                                                                                                 "wait_duration":  0,
+                                                                                                                                 "max_idle_closed":  0,
+                                                                                                                                 "max_idle_time_closed":  2,
+                                                                                                                                 "max_lifetime_closed":  0
+                                                                                                                             },
+                                                                                                                      "rw":  {
+                                                                                                                                 "max_open_connections":  1,
+                                                                                                                                 "open_connections":  1,
+                                                                                                                                 "in_use":  0,
+                                                                                                                                 "idle":  1,
+                                                                                                                                 "wait_count":  4,
+                                                                                                                                 "wait_duration":  4737400,
+                                                                                                                                 "max_idle_closed":  0,
+                                                                                                                                 "max_idle_time_closed":  0,
+                                                                                                                                 "max_lifetime_closed":  0
+                                                                                                                             }
+                                                                                                                  },
+                                                                                              "db_size":  5984256,
+                                                                                              "db_size_friendly":  "6.0 MB",
+                                                                                              "extensions":  [
+
+                                                                                                             ],
+                                                                                              "last_modified":  "2026-12-20T00:20:27.5444522+08:00",
+                                                                                              "mem_stats":  {
+                                                                                                                "cache_size":  -2000,
+                                                                                                                "freelist_count":  0,
+                                                                                                                "hard_heap_limit":  0,
+                                                                                                                "max_page_count":  4294967294,
+                                                                                                                "page_count":  1461,
+                                                                                                                "page_size":  4096,
+                                                                                                                "soft_heap_limit":  0
+                                                                                                            },
+                                                                                              "path":  "C:\\Users\\10443\\.gemini\\antigravity\\scratch\\rqlite-perf-opt\\bench\\data_run\\cluster\\node1\\db.sqlite",
+                                                                                              "pragmas":  {
+                                                                                                              "ro":  {
+                                                                                                                         "busy_timeout":  "5000",
+                                                                                                                         "foreign_keys":  "0",
+                                                                                                                         "journal_mode":  "wal",
+                                                                                                                         "synchronous":  "0",
+                                                                                                                         "wal_autocheckpoint":  "0"
+                                                                                                                     },
+                                                                                                              "rw":  {
+                                                                                                                         "busy_timeout":  "5000",
+                                                                                                                         "foreign_keys":  "0",
+                                                                                                                         "journal_mode":  "wal",
+                                                                                                                         "synchronous":  "0",
+                                                                                                                         "wal_autocheckpoint":  "0"
+                                                                                                                     }
+                                                                                                          },
+                                                                                              "ro_dsn":  "file:C:\\Users\\10443\\.gemini\\antigravity\\scratch\\rqlite-perf-opt\\bench\\data_run\\cluster\\node1\\db.sqlite?_fk=false\u0026_journal=WAL\u0026_query_only=true\u0026_sync=0\u0026mode=ro",
+                                                                                              "rw_dsn":  "file:C:\\Users\\10443\\.gemini\\antigravity\\scratch\\rqlite-perf-opt\\bench\\data_run\\cluster\\node1\\db.sqlite?_fk=false\u0026_journal=WAL\u0026_sync=0\u0026vfs=rqlite-clock-1",
+                                                                                              "size":  5865472,
+                                                                                              "transaction":  {
+                                                                                                                  "ro":  false,
+                                                                                                                  "rw":  false
+                                                                                                              },
+                                                                                              "version":  "3.55.0",
+                                                                                              "wal_size":  10378312
+                                                                                          }
+                                                                          }
+                                           },
+                            "single_node":  {
+                                                "http://127.0.0.1:14001":  {
+                                                                               "node_id":  "node1",
+                                                                               "http":  {
+                                                                                            "auth":  "disabled",
+                                                                                            "bind_addr":  "127.0.0.1:14001",
+                                                                                            "cluster":  {
+                                                                                                            "local_node_addr":  "127.0.0.1:14002",
+                                                                                                            "timeout":  "30s"
+                                                                                                        },
+                                                                                            "queue":  {
+                                                                                                          "_default":  {
+                                                                                                                           "batch_size":  128,
+                                                                                                                           "max_size":  1024,
+                                                                                                                           "sequence_number":  0,
+                                                                                                                           "timeout":  "50ms"
+                                                                                                                       }
+                                                                                                      },
+                                                                                            "tls":  {
+                                                                                                        "enabled":  "false"
+                                                                                                    }
+                                                                                        },
+                                                                               "raft":  {
+                                                                                            "applied_index":  12950,
+                                                                                            "bolt":  {
+                                                                                                         "TxStats":  {
+                                                                                                                         "PageCount":  68970,
+                                                                                                                         "PageAlloc":  282501120,
+                                                                                                                         "CursorCount":  38846,
+                                                                                                                         "NodeCount":  51667,
+                                                                                                                         "NodeDeref":  23,
+                                                                                                                         "Rebalance":  1370,
+                                                                                                                         "RebalanceTime":  1028900,
+                                                                                                                         "Split":  3276,
+                                                                                                                         "Spill":  54246,
+                                                                                                                         "SpillTime":  135735600,
+                                                                                                                         "Write":  80082,
+                                                                                                                         "WriteTime":  23629115500
+                                                                                                                     },
+                                                                                                         "FreePageN":  759,
+                                                                                                         "PendingPageN":  120,
+                                                                                                         "FreeAlloc":  3600384,
+                                                                                                         "FreelistInuse":  7048,
+                                                                                                         "TxN":  24,
+                                                                                                         "OpenTxN":  0
+                                                                                                     },
+                                                                                            "commit_index":  12950,
+                                                                                            "config":  {
+                                                                                                           "LocalID":  "node1",
+                                                                                                           "HeartbeatTimeout":  1000000000,
+                                                                                                           "ElectionTimeout":  1000000000,
+                                                                                                           "LeaderLeaseTimeout":  500000000,
+                                                                                                           "CommitTimeout":  50000000,
+                                                                                                           "SnapshotInterval":  5000000000,
+                                                                                                           "SnapshotThreshold":  8192,
+                                                                                                           "MaxAppendEntries":  64,
+                                                                                                           "ShutdownOnRemove":  false,
+                                                                                                           "LogLevel":  "WARN",
+                                                                                                           "NoSnapshotRestoreOnStart":  false
+                                                                                                       },
+                                                                                            "fsm_pending":  0,
+                                                                                            "last_contact":  0,
+                                                                                            "last_log_index":  12950,
+                                                                                            "last_log_term":  2,
+                                                                                            "last_snapshot_index":  12950,
+                                                                                            "last_snapshot_term":  2,
+                                                                                            "latest_configuration":  "[{Suffrage:Voter ID:node1 Address:127.0.0.1:14002}]",
+                                                                                            "latest_configuration_index":  0,
+                                                                                            "log_size":  16777216,
+                                                                                            "log_size_friendly":  "17 MB",
+                                                                                            "num_peers":  0,
+                                                                                            "protocol_version":  3,
+                                                                                            "protocol_version_max":  3,
+                                                                                            "protocol_version_min":  0,
+                                                                                            "snapshot_version_max":  1,
+                                                                                            "snapshot_version_min":  0,
+                                                                                            "state":  "Leader",
+                                                                                            "term":  2,
+                                                                                            "transport":  {
+                                                                                                              "command_commit_index":  0,
+                                                                                                              "compress_snap":  false,
+                                                                                                              "last_append_entries_rx_time":  "0001-01-01T00:00:00Z",
+                                                                                                              "leader_commit_index":  0
+                                                                                                          },
+                                                                                            "voter":  true
+                                                                                        },
+                                                                               "sqlite3":  {
+                                                                                               "compile_options":  [
+                                                                                                                       "ATOMIC_INTRINSICS=1",
+                                                                                                                       "COMPILER=gcc-16.2.0",
+                                                                                                                       "DEFAULT_AUTOVACUUM",
+                                                                                                                       "DEFAULT_CACHE_SIZE=-2000",
+                                                                                                                       "DEFAULT_FILE_FORMAT=4",
+                                                                                                                       "DEFAULT_JOURNAL_SIZE_LIMIT=-1",
+                                                                                                                       "DEFAULT_MMAP_SIZE=0",
+                                                                                                                       "DEFAULT_PAGE_SIZE=4096",
+                                                                                                                       "DEFAULT_PCACHE_INITSZ=20",
+                                                                                                                       "DEFAULT_RECURSIVE_TRIGGERS",
+                                                                                                                       "DEFAULT_SECTOR_SIZE=4096",
+                                                                                                                       "DEFAULT_SYNCHRONOUS=0",
+                                                                                                                       "DEFAULT_WAL_AUTOCHECKPOINT=0",
+                                                                                                                       "DEFAULT_WAL_SYNCHRONOUS=0",
+                                                                                                                       "DEFAULT_WORKER_THREADS=0",
+                                                                                                                       "DIRECT_OVERFLOW_READ",
+                                                                                                                       "ENABLE_COLUMN_METADATA",
+                                                                                                                       "ENABLE_DBSTAT_VTAB",
+                                                                                                                       "ENABLE_FTS3",
+                                                                                                                       "ENABLE_FTS3_PARENTHESIS",
+                                                                                                                       "ENABLE_FTS5",
+                                                                                                                       "ENABLE_GEOPOLY",
+                                                                                                                       "ENABLE_PREUPDATE_HOOK",
+                                                                                                                       "ENABLE_RTREE",
+                                                                                                                       "ENABLE_SESSION",
+                                                                                                                       "ENABLE_UPDATE_DELETE_LIMIT",
+                                                                                                                       "MALLOC_SOFT_LIMIT=1024",
+                                                                                                                       "MAX_ATTACHED=10",
+                                                                                                                       "MAX_COLUMN=2000",
+                                                                                                                       "MAX_COMPOUND_SELECT=500",
+                                                                                                                       "MAX_DEFAULT_PAGE_SIZE=8192",
+                                                                                                                       "MAX_EXPR_DEPTH=1000",
+                                                                                                                       "MAX_FUNCTION_ARG=1000",
+                                                                                                                       "MAX_LENGTH=1000000000",
+                                                                                                                       "MAX_LIKE_PATTERN_LENGTH=50000",
+                                                                                                                       "MAX_MMAP_SIZE=0x1000000000",
+                                                                                                                       "MAX_PAGE_COUNT=0xfffffffe",
+                                                                                                                       "MAX_PAGE_SIZE=65536",
+                                                                                                                       "MAX_SCHEMA=10000000",
+                                                                                                                       "MAX_SQL_LENGTH=1000000000",
+                                                                                                                       "MAX_TRIGGER_DEPTH=1000",
+                                                                                                                       "MAX_VARIABLE_NUMBER=32766",
+                                                                                                                       "MAX_VDBE_OP=250000000",
+                                                                                                                       "MAX_WORKER_THREADS=8",
+                                                                                                                       "MUTEX_W32",
+                                                                                                                       "OMIT_DEPRECATED",
+                                                                                                                       "OMIT_SHARED_CACHE",
+                                                                                                                       "SYSTEM_MALLOC",
+                                                                                                                       "TEMP_STORE=1",
+                                                                                                                       "THREADSAFE=1"
+                                                                                                                   ],
+                                                                                               "conn_pool_stats":  {
+                                                                                                                       "ro":  {
+                                                                                                                                  "max_open_connections":  256,
+                                                                                                                                  "open_connections":  2,
+                                                                                                                                  "in_use":  0,
+                                                                                                                                  "idle":  2,
+                                                                                                                                  "wait_count":  0,
+                                                                                                                                  "wait_duration":  0,
+                                                                                                                                  "max_idle_closed":  27869,
+                                                                                                                                  "max_idle_time_closed":  0,
+                                                                                                                                  "max_lifetime_closed":  0
+                                                                                                                              },
+                                                                                                                       "rw":  {
+                                                                                                                                  "max_open_connections":  1,
+                                                                                                                                  "open_connections":  1,
+                                                                                                                                  "in_use":  0,
+                                                                                                                                  "idle":  1,
+                                                                                                                                  "wait_count":  0,
+                                                                                                                                  "wait_duration":  0,
+                                                                                                                                  "max_idle_closed":  0,
+                                                                                                                                  "max_idle_time_closed":  0,
+                                                                                                                                  "max_lifetime_closed":  0
+                                                                                                                              }
+                                                                                                                   },
+                                                                                               "db_size":  3297280,
+                                                                                               "db_size_friendly":  "3.3 MB",
+                                                                                               "extensions":  [
+
+                                                                                                              ],
+                                                                                               "last_modified":  "2026-12-20T00:17:56.3715975+08:00",
+                                                                                               "mem_stats":  {
+                                                                                                                 "cache_size":  -2000,
+                                                                                                                 "freelist_count":  0,
+                                                                                                                 "hard_heap_limit":  0,
+                                                                                                                 "max_page_count":  4294967294,
+                                                                                                                 "page_count":  805,
+                                                                                                                 "page_size":  4096,
+                                                                                                                 "soft_heap_limit":  0
+                                                                                                             },
+                                                                                               "path":  "C:\\Users\\10443\\.gemini\\antigravity\\scratch\\rqlite-perf-opt\\bench\\data_run\\single\\node1\\db.sqlite",
+                                                                                               "pragmas":  {
+                                                                                                               "ro":  {
+                                                                                                                          "busy_timeout":  "5000",
+                                                                                                                          "foreign_keys":  "0",
+                                                                                                                          "journal_mode":  "wal",
+                                                                                                                          "synchronous":  "0",
+                                                                                                                          "wal_autocheckpoint":  "0"
+                                                                                                                      },
+                                                                                                               "rw":  {
+                                                                                                                          "busy_timeout":  "5000",
+                                                                                                                          "foreign_keys":  "0",
+                                                                                                                          "journal_mode":  "wal",
+                                                                                                                          "synchronous":  "0",
+                                                                                                                          "wal_autocheckpoint":  "0"
+                                                                                                                      }
+                                                                                                           },
+                                                                                               "ro_dsn":  "file:C:\\Users\\10443\\.gemini\\antigravity\\scratch\\rqlite-perf-opt\\bench\\data_run\\single\\node1\\db.sqlite?_fk=false\u0026_journal=WAL\u0026_query_only=true\u0026_sync=0\u0026mode=ro",
+                                                                                               "rw_dsn":  "file:C:\\Users\\10443\\.gemini\\antigravity\\scratch\\rqlite-perf-opt\\bench\\data_run\\single\\node1\\db.sqlite?_fk=false\u0026_journal=WAL\u0026_sync=0\u0026vfs=rqlite-clock-1",
+                                                                                               "size":  3297280,
+                                                                                               "transaction":  {
+                                                                                                                   "ro":  false,
+                                                                                                                   "rw":  false
+                                                                                                               },
+                                                                                               "version":  "3.55.0",
+                                                                                               "wal_size":  0
+                                                                                           }
+                                                                           }
+                                            }
+                        }
+}

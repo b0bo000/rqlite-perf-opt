@@ -1,0 +1,31 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 23.17ms, 65.53% of 35.35ms total
+Dropped 343 nodes (cum <= 0.18ms)
+Showing top 25 nodes out of 121
+      flat  flat%   sum%        cum   cum%
+    5.95ms 16.82% 16.82%     5.95ms 16.82%  internal/poll.setDeadlineImpl
+    3.51ms  9.93% 26.74%     3.51ms  9.93%  sync.(*Cond).Broadcast
+    3.17ms  8.97% 35.72%     3.17ms  8.97%  runtime.systemstack_switch
+    2.45ms  6.94% 42.66%     2.46ms  6.97%  github.com/rqlite/rqlite/v10/tcp/pool.(*idleConn).watch
+    2.26ms  6.40% 49.06%     2.26ms  6.40%  runtime.chansend1
+    1.58ms  4.46% 53.52%     1.60ms  4.53%  runtime.selectgo
+    0.71ms  2.01% 55.53%     1.55ms  4.39%  github.com/rqlite/go-sqlite3.(*SQLiteStmt).Close
+    0.71ms  2.00% 57.53%     0.71ms  2.00%  github.com/rqlite/go-sqlite3.(*SQLiteConn).dbConnOpen
+    0.45ms  1.29% 58.82%     0.45ms  1.29%  runtime.gcTrigger.test
+    0.34ms  0.96% 59.78%     0.34ms  0.96%  google.golang.org/protobuf/encoding/protowire.AppendVarint
+    0.33ms  0.93% 60.71%     0.33ms  0.93%  context.(*cancelCtx).cancel
+    0.32ms  0.92% 61.63%     2.04ms  5.78%  runtime.gcMarkDone
+    0.22ms  0.61% 62.24%     0.22ms  0.61%  runtime.convTslice
+    0.21ms  0.59% 62.83%     0.21ms  0.59%  sync.(*Pool).Put
+    0.21ms  0.58% 63.41%     0.23ms  0.64%  sync.(*RWMutex).Unlock
+    0.19ms  0.55% 63.96%     0.19ms  0.55%  runtime.selectnbsend
+    0.16ms  0.45% 64.40%     0.26ms  0.72%  go.etcd.io/bbolt.(*Tx).close
+    0.15ms  0.43% 64.84%     0.15ms  0.43%  go.etcd.io/bbolt.(*DB).beginTx
+    0.05ms  0.14% 64.98%     0.20ms  0.58%  google.golang.org/protobuf/internal/impl.consumeMessageSliceInfo
+    0.05ms  0.14% 65.11%     0.19ms  0.54%  github.com/rqlite/raft-boltdb/v2.(*BoltStore).StoreLogs.func1
+    0.04ms  0.11% 65.22%     0.24ms  0.69%  google.golang.org/protobuf/internal/impl.(*MessageInfo).unmarshalPointerEager
+    0.04ms   0.1% 65.33%     0.23ms  0.66%  runtime.makeslice
+    0.03ms 0.074% 65.40%     2.52ms  7.13%  github.com/hashicorp/raft.(*Raft).runFSM.func1
+    0.03ms 0.072% 65.47%     0.22ms  0.63%  runtime.mallocgcSmallScanSlowPath
+    0.02ms 0.053% 65.53%     0.38ms  1.08%  go.etcd.io/bbolt.(*Tx).writeMeta

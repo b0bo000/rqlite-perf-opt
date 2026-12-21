@@ -1,0 +1,34 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: cpu
+Time: 2026-12-20 01:47:43 CST
+Duration: 8s, Total samples = 7.27s (90.87%)
+Showing nodes accounting for 6.76s, 92.98% of 7.27s total
+Dropped 273 nodes (cum <= 0.04s)
+Showing top 25 nodes out of 111
+      flat  flat%   sum%        cum   cum%
+     6.62s 91.06% 91.06%      6.63s 91.20%  runtime.cgocall
+     0.06s  0.83% 91.88%      0.06s  0.83%  runtime.semasleep
+     0.05s  0.69% 92.57%      0.05s  0.69%  runtime.semawakeup
+     0.01s  0.14% 92.71%      0.31s  4.26%  internal/poll.(*FD).execIO
+     0.01s  0.14% 92.85%      0.08s  1.10%  runtime.mallocgc
+     0.01s  0.14% 92.98%      0.19s  2.61%  runtime.schedule
+         0     0% 92.98%      0.15s  2.06%  bufio.(*Writer).Flush
+         0     0% 92.98%      5.05s 69.46%  database/sql.(*Conn).ExecContext
+         0     0% 92.98%      0.11s  1.51%  database/sql.(*Conn).QueryContext
+         0     0% 92.98%      5.05s 69.46%  database/sql.(*DB).execDC
+         0     0% 92.98%      5.05s 69.46%  database/sql.(*DB).execDC.func2
+         0     0% 92.98%      0.11s  1.51%  database/sql.(*DB).queryDC
+         0     0% 92.98%      0.10s  1.38%  database/sql.(*DB).queryDC.func1
+         0     0% 92.98%      5.05s 69.46%  database/sql.ctxDriverExec
+         0     0% 92.98%      0.10s  1.38%  database/sql.ctxDriverQuery
+         0     0% 92.98%      5.15s 70.84%  database/sql.withLock
+         0     0% 92.98%      0.04s  0.55%  encoding/json.(*Decoder).Decode
+         0     0% 92.98%      1.17s 16.09%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0% 92.98%      1.18s 16.23%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0% 92.98%      1.18s 16.23%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 92.98%      1.18s 16.23%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 92.98%      5.24s 72.08%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0% 92.98%      5.09s 70.01%  github.com/hashicorp/raft.(*Raft).runFSM.func2 (inline)
+         0     0% 92.98%      0.15s  2.06%  github.com/hashicorp/raft.(*Raft).runFSM.func4 (inline)
+         0     0% 92.98%      1.18s 16.23%  github.com/hashicorp/raft.(*Raft).runLeader

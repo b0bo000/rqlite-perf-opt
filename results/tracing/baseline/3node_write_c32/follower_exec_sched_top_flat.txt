@@ -1,0 +1,31 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 10.35ms, 83.33% of 12.42ms total
+Dropped 237 nodes (cum <= 0.06ms)
+Showing top 25 nodes out of 101
+      flat  flat%   sum%        cum   cum%
+    3.23ms 25.99% 25.99%     3.23ms 26.00%  runtime.selectgo
+    2.17ms 17.48% 43.47%     2.17ms 17.48%  runtime.chansend1
+    0.80ms  6.42% 49.89%     0.80ms  6.42%  runtime.gcTrigger.test
+    0.78ms  6.31% 56.20%     0.78ms  6.31%  runtime.systemstack_switch
+    0.51ms  4.15% 60.35%     0.51ms  4.15%  sync.(*RWMutex).Lock
+    0.44ms  3.54% 63.89%     0.44ms  3.54%  go.etcd.io/bbolt/internal/common.(*Meta).Write
+    0.34ms  2.72% 66.61%     0.34ms  2.72%  sync.(*Pool).Put
+    0.23ms  1.84% 68.44%     0.25ms  2.04%  runtime.convTslice
+    0.20ms  1.62% 70.06%     0.20ms  1.62%  github.com/rqlite/go-sqlite3.(*SQLiteConn).dbConnOpen
+    0.18ms  1.44% 71.50%     0.18ms  1.44%  sync.(*RWMutex).Unlock
+    0.17ms  1.36% 72.86%     0.54ms  4.34%  github.com/rqlite/raft-boltdb/v2.(*BoltStore).StoreLogs.func1
+    0.16ms  1.32% 74.17%     1.82ms 14.65%  go.etcd.io/bbolt.(*Tx).writeMeta
+    0.16ms  1.31% 75.48%     0.28ms  2.24%  github.com/armon/go-metrics.AddSample
+    0.12ms  0.97% 76.45%     0.12ms  0.97%  github.com/armon/go-metrics.(*Metrics).allowMetric
+    0.10ms  0.84% 77.29%     0.14ms  1.13%  github.com/hashicorp/go-metrics.MeasureSince
+    0.10ms   0.8% 78.09%     0.10ms   0.8%  runtime.selectnbsend
+    0.08ms  0.68% 78.77%     1.48ms 11.89%  runtime.mallocgc
+    0.08ms  0.68% 79.45%     0.12ms  0.99%  internal/poll.(*FD).Pwrite.func1
+    0.08ms  0.67% 80.12%     0.08ms  0.67%  runtime.mapIterNext
+    0.08ms  0.63% 80.75%     0.18ms  1.43%  github.com/rqlite/raft-boltdb/v2.(*BoltStore).Set
+    0.07ms  0.54% 81.29%     0.07ms  0.54%  internal/runtime/maps.rand
+    0.07ms  0.54% 81.83%     0.07ms  0.54%  runtime.mallocgcSmallScanNoHeaderSC5
+    0.07ms  0.53% 82.36%     1.11ms  8.93%  runtime.makeslice
+    0.06ms  0.49% 82.85%     0.35ms  2.86%  go.etcd.io/bbolt.(*Tx).close
+    0.06ms  0.48% 83.33%     0.06ms  0.48%  internal/poll.runtime_Semrelease

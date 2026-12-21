@@ -1,0 +1,37 @@
+﻿File: rqlited-baseline.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-baseline.exe2026-12-20 00:12:15.9221299 +0800 CST
+Type: alloc_space
+Time: 2026-12-20 00:34:21 CST
+Showing nodes accounting for 4.54MB, 17.32% of 26.22MB total
+Showing top 30 nodes out of 154
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%    16.11MB 61.42%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0%     0%    10.07MB 38.42%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0%     0%    10.07MB 38.42%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0%     0%    10.07MB 38.42%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0%     0%    10.07MB 38.42%  github.com/hashicorp/raft.(*Raft).run
+         0     0%     0%    10.07MB 38.42%  github.com/hashicorp/raft.(*Raft).runLeader
+         0     0%     0%    10.07MB 38.42%  github.com/rqlite/raft-boltdb/v2.(*BoltStore).StoreLogs
+         0     0%     0%     6.58MB 25.11%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0%     0%     6.58MB 25.11%  net/http.(*conn).serve
+         0     0%     0%     6.58MB 25.11%  net/http.serverHandler.ServeHTTP
+         0     0%     0%     5.58MB 21.29%  github.com/rqlite/rqlite/v10/http.(*Service).handlePprof
+         0     0%     0%     5.04MB 19.22%  go.etcd.io/bbolt.(*Bucket).Put
+         0     0%     0%     4.54MB 17.32%  go.etcd.io/bbolt.(*Bucket).node
+         0     0%     0%     4.54MB 17.32%  go.etcd.io/bbolt.(*Cursor).node
+         0     0%     0%     4.54MB 17.32%  go.etcd.io/bbolt.(*node).childAt
+         0     0%     0%     4.54MB 17.32%  go.etcd.io/bbolt.(*node).read
+    4.54MB 17.32% 17.32%     4.54MB 17.32%  go.etcd.io/bbolt/internal/common.ReadInodeFromPage
+         0     0% 17.32%     4.43MB 16.88%  net/http/pprof.Index
+         0     0% 17.32%     4.43MB 16.88%  net/http/pprof.handler.ServeHTTP
+         0     0% 17.32%     4.43MB 16.88%  runtime/pprof.(*Profile).WriteTo
+         0     0% 17.32%     3.53MB 13.47%  go.etcd.io/bbolt.(*Tx).Commit
+         0     0% 17.32%     3.53MB 13.47%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0% 17.32%     3.25MB 12.41%  runtime/pprof.writeAlloc
+         0     0% 17.32%     3.25MB 12.41%  runtime/pprof.writeHeapInternal
+         0     0% 17.32%     3.25MB 12.41%  runtime/pprof.writeHeapProto
+         0     0% 17.32%        3MB 11.44%  github.com/rqlite/rqlite/v10/cluster.(*Service).handleConn
+         0     0% 17.32%        3MB 11.44%  github.com/rqlite/rqlite/v10/cluster.(*Service).serve.func1
+         0     0% 17.32%        3MB 11.44%  google.golang.org/protobuf/internal/impl.(*MessageInfo).unmarshal
+         0     0% 17.32%        3MB 11.44%  google.golang.org/protobuf/internal/impl.(*MessageInfo).unmarshalPointer
+         0     0% 17.32%        3MB 11.44%  google.golang.org/protobuf/internal/impl.(*MessageInfo).unmarshalPointerEager

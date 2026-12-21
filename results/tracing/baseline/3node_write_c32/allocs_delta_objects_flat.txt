@@ -1,0 +1,33 @@
+﻿File: rqlited-baseline.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-baseline.exe2026-12-20 00:12:15.9221299 +0800 CST
+Type: alloc_objects
+Time: 2026-12-20 00:33:38 CST
+Showing nodes accounting for 599591, 96.52% of 621183 total
+Dropped 83 nodes (cum <= 3105)
+Showing top 25 nodes out of 126
+      flat  flat%   sum%        cum   cum%
+    121245 19.52% 19.52%     121245 19.52%  github.com/rqlite/rqlite/v10/db.parametersToValues
+     65537 10.55% 30.07%      65537 10.55%  github.com/rqlite/go-sqlite3.(*SQLiteStmt).execSync
+     65536 10.55% 40.62%      65536 10.55%  sync.(*Pool).pinSlow
+     45877  7.39% 48.00%      45877  7.39%  reflect.unsafe_New
+     32769  5.28% 53.28%      32769  5.28%  google.golang.org/protobuf/internal/impl.pointer.AppendPointerSlice
+     32768  5.28% 58.55%      32768  5.28%  encoding/json.init.0.func2
+     32768  5.28% 63.83%      32768  5.28%  github.com/hashicorp/raft.(*Raft).getRPCHeader
+     32768  5.28% 69.10%      32768  5.28%  github.com/rqlite/rqlite/v10/db.ParseHex
+     32768  5.28% 74.38%      32768  5.28%  net/textproto.MIMEHeader.Set
+     32768  5.28% 79.66%      32768  5.28%  time.Time.MarshalBinary
+     16385  2.64% 82.29%      16385  2.64%  github.com/hashicorp/go-msgpack/codec.(*BasicHandle).fn
+     16384  2.64% 84.93%      92463 14.88%  database/sql.(*DB).execDC
+     10923  1.76% 86.69%      50387  8.11%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+      7563  1.22% 87.91%       7563  1.22%  database/sql.driverArgsConnLocked
+      7282  1.17% 89.08%       7286  1.17%  go.etcd.io/bbolt.(*Tx).allocate
+      6554  1.06% 90.13%       6554  1.06%  context.withCancel
+      6554  1.06% 91.19%      11235  1.81%  github.com/rqlite/rqlite/v10/store.(*Store).execute
+      5461  0.88% 92.07%       5461  0.88%  github.com/hashicorp/go-msgpack/codec.(*Encoder).Reset
+      5461  0.88% 92.95%     219169 35.28%  github.com/rqlite/rqlite/v10/db.(*Conn).executeStmt
+      4681  0.75% 93.70%       4681  0.75%  google.golang.org/protobuf/internal/impl.consumeStringValidateUTF8
+      4681  0.75% 94.45%       4681  0.75%  runtime.mallocgc
+      4681  0.75% 95.21%       4681  0.75%  time.NewTimer
+      4536  0.73% 95.94%       4536  0.73%  go.etcd.io/bbolt/internal/common.ReadInodeFromPage
+      3641  0.59% 96.52%      71226 11.47%  github.com/hashicorp/raft.(*Raft).pipelineSend
+         0     0% 96.52%      65536 10.55%  bufio.(*Reader).ReadByte

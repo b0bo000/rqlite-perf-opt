@@ -1,0 +1,32 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: alloc_space
+Time: 2026-12-20 01:48:24 CST
+Showing nodes accounting for 37807.77kB, 71.06% of 53208.44kB total
+Showing top 25 nodes out of 251
+      flat  flat%   sum%        cum   cum%
+ 5120.47kB  9.62%  9.62%  6659.36kB 12.52%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand
+ 2640.83kB  4.96% 14.59%  2640.83kB  4.96%  github.com/klauspost/compress/flate.(*dictDecoder).init (inline)
+ 2581.59kB  4.85% 19.44%  2581.59kB  4.85%  bytes.growSlice
+ 2571.89kB  4.83% 24.27%  4108.13kB  7.72%  encoding/json/v2.makeStringArshaler.func2
+ 2048.03kB  3.85% 28.12%  2048.03kB  3.85%  github.com/rqlite/rqlite/v10/cluster.readResponse
+ 1551.96kB  2.92% 31.04%  1551.96kB  2.92%  go.etcd.io/bbolt.(*node).put
+ 1548.03kB  2.91% 33.95%  2574.10kB  4.84%  go.etcd.io/bbolt.(*DB).allocate
+ 1536.23kB  2.89% 36.83%  1536.23kB  2.89%  slices.Grow[go.shape.[]uint8,go.shape.uint8] (inline)
+ 1536.09kB  2.89% 39.72%  1536.09kB  2.89%  reflect.unsafe_New
+ 1536.07kB  2.89% 42.61%  1536.07kB  2.89%  net/textproto.NewReader
+ 1377.12kB  2.59% 45.20%  1377.12kB  2.59%  compress/flate.(*fastGen).addBlock
+ 1184.27kB  2.23% 47.42%  1184.27kB  2.23%  runtime/pprof.StartCPUProfile
+ 1089.33kB  2.05% 49.47%  1089.33kB  2.05%  os.init.func1
+    1028kB  1.93% 51.40%     1028kB  1.93%  go.etcd.io/bbolt.(*Tx).writeMeta
+ 1026.63kB  1.93% 53.33%  3667.46kB  6.89%  github.com/klauspost/compress/flate.NewReaderOpts
+ 1024.20kB  1.92% 55.26%  1024.20kB  1.92%  syscall.Getenv
+ 1024.18kB  1.92% 57.18%  1024.18kB  1.92%  net/textproto.readMIMEHeader
+ 1024.16kB  1.92% 59.11%  1024.16kB  1.92%  encoding/json/jsontext.(*decoderState).fetch
+ 1024.12kB  1.92% 61.03%  1541.46kB  2.90%  go.etcd.io/bbolt.(*Bucket).node
+ 1024.11kB  1.92% 62.95%  1024.11kB  1.92%  encoding/json/v2.JoinOptions
+ 1024.05kB  1.92% 64.88%  1024.05kB  1.92%  github.com/rqlite/rqlite/v10/db.parametersToValues
+ 1024.05kB  1.92% 66.80%  2048.08kB  3.85%  github.com/rqlite/rqlite/v10/http.makeParameter
+ 1024.03kB  1.92% 68.73%  1024.03kB  1.92%  fmt.errorf
+  655.29kB  1.23% 69.96%  1238.30kB  2.33%  compress/flate.NewWriter
+  583.01kB  1.10% 71.06%   583.01kB  1.10%  compress/flate.newFastEnc (inline)

@@ -1,0 +1,33 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: alloc_objects
+Time: 2026-12-20 01:47:40 CST
+Showing nodes accounting for 641284, 83.05% of 772191 total
+Dropped 125 nodes (cum <= 3860)
+Showing top 25 nodes out of 153
+      flat  flat%   sum%        cum   cum%
+     80284 10.40% 10.40%      80284 10.40%  reflect.unsafe_New
+     38230  4.95% 15.35%      38230  4.95%  github.com/rqlite/rqlite/v10/http.NewResponse
+     37238  4.82% 20.17%      37238  4.82%  net/textproto.MIMEHeader.Add
+     35290  4.57% 24.74%      35290  4.57%  database/sql.driverArgsConnLocked
+     32769  4.24% 28.98%      32769  4.24%  github.com/rqlite/rqlite/v10/db.parametersToValues
+     32768  4.24% 33.23%      32768  4.24%  database/sql.(*Conn).grabConn.func1
+     32768  4.24% 37.47%      32768  4.24%  encoding/json.init.0.func2
+     32768  4.24% 41.71%      32768  4.24%  github.com/rqlite/go-sqlite3._Cfunc_GoString (inline)
+     32768  4.24% 45.96%      32768  4.24%  github.com/rqlite/rqlite/v10/command/encoding.NewValuesFromQueryValues
+     32768  4.24% 50.20%      32768  4.24%  net/textproto.MIMEHeader.Set
+     32768  4.24% 54.44%      32768  4.24%  net/url.parseQuery
+     21847  2.83% 57.27%      21847  2.83%  github.com/rqlite/rqlite/v10/http.newStatement
+     21845  2.83% 60.10%      21845  2.83%  go.etcd.io/bbolt.(*Tx).write
+     21845  2.83% 62.93%      21845  2.83%  io.LimitReader
+     20481  2.65% 65.58%     172625 22.36%  github.com/rqlite/rqlite/v10/http.ParseRequest
+     18725  2.42% 68.01%      18725  2.42%  encoding/json/v2.JoinOptions (inline)
+     17477  2.26% 70.27%      17477  2.26%  net/http.Header.Clone
+     13444  1.74% 72.01%      13444  1.74%  context.(*cancelCtx).propagateCancel
+     13108  1.70% 73.71%      13108  1.70%  context.withCancel
+     13108  1.70% 75.41%      13108  1.70%  github.com/rqlite/go-sqlite3.(*SQLiteRows).Columns
+     13108  1.70% 77.11%     166081 21.51%  github.com/rqlite/rqlite/v10/db.(*Conn).queryStmt
+     13108  1.70% 78.80%      13108  1.70%  net.(*conn).Read
+     10923  1.41% 80.22%      15839  2.05%  encoding/json.NewDecoder
+     10923  1.41% 81.63%      36437  4.72%  github.com/rqlite/rqlite/v10/command/encoding.noEscapeEncode
+     10923  1.41% 83.05%      10923  1.41%  github.com/rqlite/rqlite/v10/db.normalizeRowParameters

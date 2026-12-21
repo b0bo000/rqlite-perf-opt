@@ -1,0 +1,38 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: alloc_objects
+Time: 2026-12-20 01:47:18 CST
+Showing nodes accounting for 155379, 15.73% of 987822 total
+Dropped 159 nodes (cum <= 4939)
+Showing top 30 nodes out of 135
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%     703859 71.25%  net/http.(*conn).serve
+         0     0%     0%     544191 55.09%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0%     0%     544191 55.09%  net/http.serverHandler.ServeHTTP
+     36865  3.73%  3.73%     505405 51.16%  github.com/rqlite/rqlite/v10/http.(*Service).execute
+         0     0%  3.73%     505405 51.16%  github.com/rqlite/rqlite/v10/http.(*Service).handleExecute
+      4096  0.41%  4.15%     251129 25.42%  github.com/rqlite/rqlite/v10/http.ParseRequest
+         0     0%  4.15%     181943 18.42%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+      4370  0.44%  4.59%     154659 15.66%  net/http.(*conn).readRequest
+         0     0%  4.59%     136702 13.84%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0%  4.59%     136702 13.84%  github.com/hashicorp/raft.(*Raft).runFSM.func2 (inline)
+         0     0%  4.59%     136702 13.84%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).Process
+         0     0%  4.59%     136702 13.84%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).ProcessCommand
+         0     0%  4.59%     136702 13.84%  github.com/rqlite/rqlite/v10/store.(*FSM).ApplyBatch
+         0     0%  4.59%     136702 13.84%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply
+         0     0%  4.59%     136702 13.84%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply.func2
+         0     0%  4.59%     136702 13.84%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApplyBatch
+      1638  0.17%  4.75%     117521 11.90%  net/http.readRequestLimit
+         0     0%  4.75%     113643 11.50%  github.com/rqlite/rqlite/v10/http.(*Service).writeResponse
+         0     0%  4.75%     101856 10.31%  reflect.New
+    101856 10.31% 15.07%     101856 10.31%  reflect.unsafe_New
+         0     0% 15.07%      99640 10.09%  encoding/json.Marshal (inline)
+         0     0% 15.07%      99640 10.09%  encoding/json/v2.Marshal
+      6554  0.66% 15.73%      91698  9.28%  net.(*conn).Read
+         0     0% 15.73%      91284  9.24%  encoding/json/v2.makeMethodArshaler.func3
+         0     0% 15.73%      91284  9.24%  encoding/json/v2.makePointerArshaler.func2
+         0     0% 15.73%      91284  9.24%  encoding/json/v2.makeStructArshaler.func2
+         0     0% 15.73%      91284  9.24%  encoding/json/v2.marshalEncode
+         0     0% 15.73%      91284  9.24%  github.com/rqlite/rqlite/v10/command/encoding.(*Encoder).JSONMarshal (inline)
+         0     0% 15.73%      91284  9.24%  github.com/rqlite/rqlite/v10/command/encoding.(*Encoder).marshal
+         0     0% 15.73%      91284  9.24%  github.com/rqlite/rqlite/v10/http.(*DBResults).MarshalJSON

@@ -1,0 +1,99 @@
+--- rqlite-orig/db/sources.go
++++ rqlite/db/sources.go
+@@ -212,6 +212,10 @@
+ 	pool
+ }
+ 
++// defaultMaxIdleReaders is the number of idle read-only connections retained
++// when no explicit MaxReaders limit is set.
++const defaultMaxIdleReaders = 64
++
+ // openReaderPool opens the read-only side of the database at path. No
+ // connection is made until one is acquired.
+ func openReaderPool(cfg *ConnConfig, path string, wal bool, logger *log.Logger) *readerPool {
+@@ -219,6 +223,7 @@
+ 	sqlDB := sql.OpenDB(cfg.connector(dsn))
+ 	sqlDB.SetConnMaxIdleTime(30 * time.Second)
+ 	sqlDB.SetConnMaxLifetime(0)
++	sqlDB.SetMaxIdleConns(defaultMaxIdleReaders)
+ 	return &readerPool{pool{sqlDB: sqlDB, dsn: dsn, logger: logger, seededRandom: cfg.SeededRandom}}
+ }
+ 
+@@ -226,4 +231,9 @@
+ // https://pkg.go.dev/database/sql#DB.SetMaxOpenConns for full details.
+ func (p *readerPool) setMaxConns(n int) {
+ 	p.sqlDB.SetMaxOpenConns(n)
++	if n > 0 {
++		p.sqlDB.SetMaxIdleConns(n)
++	} else {
++		p.sqlDB.SetMaxIdleConns(defaultMaxIdleReaders)
++	}
+ }
+--- rqlite-orig/db/state.go
++++ rqlite/db/state.go
+@@ -305,9 +305,12 @@
+ 		opts.Add("_query_only", "true")
+ 	}
+ 	opts.Add("_fk", strconv.FormatBool(fkEnabled))
+-	opts.Add("_journal", "WAL")
+ 	if !walEnabled {
+-		opts.Set("_journal", "DELETE")
++		opts.Add("_journal", "DELETE")
++	} else if !readOnly {
++		// Read-only connections open existing WAL databases in WAL mode
++		// automatically from the header without running PRAGMA journal_mode=WAL.
++		opts.Add("_journal", "WAL")
+ 	}
+ 	opts.Add("_sync", "0")
+ 	return fmt.Sprintf("file:%s?%s", path, opts.Encode())
+--- rqlite-orig/db/state_test.go
++++ rqlite/db/state_test.go
+@@ -337,7 +337,7 @@
+ 			path:       "foo.db",
+ 			readOnly:   true,
+ 			walEnabled: true,
+-			want:       "file:foo.db?_fk=false&_journal=WAL&_query_only=true&_sync=0&mode=ro",
++			want:       "file:foo.db?_fk=false&_query_only=true&_sync=0&mode=ro",
+ 		},
+ 		{
+ 			path:      "foo.db",
+--- rqlite-orig/http/service.go
++++ rqlite/http/service.go
+@@ -1858,6 +1858,8 @@
+ 		pprof.Profile(w, r)
+ 	case "/debug/pprof/symbol":
+ 		pprof.Symbol(w, r)
++	case "/debug/pprof/trace":
++		pprof.Trace(w, r)
+ 	default:
+ 		pprof.Index(w, r)
+ 	}
+--- rqlite-orig/store/log/log.go
++++ rqlite/store/log/log.go
+@@ -23,6 +23,7 @@
+ 	bs, err := raftboltdb.New(raftboltdb.Options{
+ 		BoltOptions: &bbolt.Options{
+ 			NoFreelistSync: noFreelistSync,
++			FreelistType:   bbolt.FreelistMapType,
+ 		},
+ 		Path: path,
+ 	})
+--- rqlite-orig/store/store.go
++++ rqlite/store/store.go
+@@ -147,7 +147,7 @@
+ 	backupCASRetryDelay    = 100 * time.Millisecond
+ 	connectionPoolCount    = 5
+ 	connectionTimeout      = 10 * time.Second
+-	raftLogCacheSize       = 512
++	raftLogCacheSize       = 4096
+ 	trailingScale          = 1.25
+ 	observerChanLen        = 50
+ 
+@@ -495,6 +495,7 @@
+ 		logger:            logger,
+ 		notifyingNodes:    make(map[string]*Server),
+ 		ApplyTimeout:      applyTimeout,
++		NoFreeListSync:    true,
+ 		snapshotSync:      rsync.NewSyncChannels(),
+ 		snapshotCAS:       rsync.NewCheckAndSet(),
+ 		fsmTarget:         rsync.NewReadyTarget[uint64](),

@@ -1,0 +1,31 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 49815.19us, 90.00% of 55352.74us total
+Dropped 382 nodes (cum <= 276.76us)
+Showing top 25 nodes out of 74
+      flat  flat%   sum%        cum   cum%
+22139.09us 40.00% 40.00% 22140.21us 40.00%  runtime.selectgo
+ 8666.29us 15.66% 55.65%  8666.29us 15.66%  runtime.chansend1
+ 6097.98us 11.02% 66.67%  6097.98us 11.02%  runtime.selectnbrecv
+ 5479.92us  9.90% 76.57%  5479.92us  9.90%  runtime.selectnbsend
+ 2579.24us  4.66% 81.23%  2579.24us  4.66%  sync.(*Cond).Broadcast
+ 2339.21us  4.23% 85.46%  2339.21us  4.23%  internal/poll.setDeadlineImpl
+ 1171.71us  2.12% 87.57%  1171.71us  2.12%  runtime.systemstack_switch
+  437.25us  0.79% 88.36%   437.25us  0.79%  runtime.gcTrigger.test
+  354.93us  0.64% 89.00%   354.93us  0.64%  context.(*cancelCtx).cancel
+  327.45us  0.59% 89.59%   327.45us  0.59%  github.com/rqlite/go-sqlite3.(*SQLiteConn).dbConnOpen
+  110.50us   0.2% 89.79%   459.59us  0.83%  github.com/rqlite/go-sqlite3.(*SQLiteStmt).Close
+   34.89us 0.063% 89.86%   455.67us  0.82%  go.etcd.io/bbolt.(*Tx).writeMeta
+   27.34us 0.049% 89.91%   418.92us  0.76%  runtime.makeslice
+   17.68us 0.032% 89.94%   896.89us  1.62%  runtime.mallocgc
+   11.50us 0.021% 89.96%   837.07us  1.51%  github.com/rqlite/rqlite/v10/db.(*Conn).executeStmt
+    8.54us 0.015% 89.97%   626.74us  1.13%  runtime.gcMarkDone
+    4.57us 0.0083% 89.98%   382.11us  0.69%  github.com/hashicorp/raft.(*Raft).replicate
+    4.12us 0.0074% 89.99%  1541.95us  2.79%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).Process
+       3us 0.0054% 90.00%   689.67us  1.25%  database/sql.(*DB).execDC
+         0     0% 90.00%   354.93us  0.64%  context.WithCancel.func1
+         0     0% 90.00%   612.46us  1.11%  database/sql.(*Conn).ExecContext
+         0     0% 90.00%   655.21us  1.18%  database/sql.(*DB).execDC.func2
+         0     0% 90.00%   306.88us  0.55%  database/sql.(*Tx).Commit
+         0     0% 90.00%   628.69us  1.14%  database/sql.ctxDriverExec
+         0     0% 90.00%   655.21us  1.18%  database/sql.withLock

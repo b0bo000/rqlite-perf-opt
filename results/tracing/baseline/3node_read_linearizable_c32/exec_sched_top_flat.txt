@@ -1,0 +1,31 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 2678.87ms, 64.74% of 4138.15ms total
+Dropped 862 nodes (cum <= 20.69ms)
+Showing top 25 nodes out of 99
+      flat  flat%   sum%        cum   cum%
+ 1020.70ms 24.67% 24.67%  1020.70ms 24.67%  runtime.chansend1
+  771.97ms 18.65% 43.32%   774.70ms 18.72%  context.(*cancelCtx).cancel
+  205.96ms  4.98% 48.30%   206.08ms  4.98%  runtime.selectnbsend
+  192.44ms  4.65% 52.95%   192.86ms  4.66%  internal/poll.setDeadlineImpl
+  128.43ms  3.10% 56.05%   128.43ms  3.10%  runtime.systemstack_switch
+  115.21ms  2.78% 58.84%   118.56ms  2.87%  runtime.selectgo
+  114.52ms  2.77% 61.60%   114.68ms  2.77%  sync.(*Cond).Broadcast
+   42.12ms  1.02% 62.62%    42.12ms  1.02%  sync.(*Mutex).Unlock
+   28.71ms  0.69% 63.31%   114.39ms  2.76%  runtime.gcMarkDone
+   22.93ms  0.55% 63.87%    24.31ms  0.59%  github.com/rqlite/rqlite/v10/internal/rsync.(*ReadyTarget[...]).Signal
+   15.01ms  0.36% 64.23%    33.14ms   0.8%  internal/poll.(*FD).execIO
+    4.61ms  0.11% 64.34%    41.07ms  0.99%  runtime.gcStart
+    2.84ms 0.069% 64.41%    30.03ms  0.73%  database/sql.withLock
+    2.71ms 0.065% 64.48%   119.05ms  2.88%  github.com/rqlite/rqlite/v10/store.(*Store).VerifyLeader
+    2.44ms 0.059% 64.54%    18.22ms  0.44%  runtime.newobject
+    1.83ms 0.044% 64.58%    48.38ms  1.17%  runtime.mallocgc
+    1.50ms 0.036% 64.62%   193.96ms  4.69%  net.(*conn).SetReadDeadline
+    1.50ms 0.036% 64.65%   485.72ms 11.74%  github.com/hashicorp/raft.(*verifyFuture).vote
+    0.86ms 0.021% 64.67%    16.79ms  0.41%  encoding/json/v2.marshalEncode
+    0.64ms 0.016% 64.69%   775.25ms 18.73%  context.WithCancel.func1
+    0.52ms 0.013% 64.70%    16.27ms  0.39%  net.(*conn).Write
+    0.44ms 0.011% 64.71%   787.78ms 19.04%  database/sql.(*Rows).Next
+    0.40ms 0.0096% 64.72%    18.51ms  0.45%  github.com/rqlite/go-sqlite3.(*SQLiteDriver).Open
+    0.31ms 0.0075% 64.73%    17.81ms  0.43%  database/sql.(*DB).putConn
+    0.29ms 0.007% 64.74%    17.81ms  0.43%  internal/poll.(*FD).Read

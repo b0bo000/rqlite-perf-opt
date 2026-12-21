@@ -1,0 +1,38 @@
+﻿Main binary filename not available.
+Type: delay
+Active filters:
+   focus=rqlite|hashicorp/raft|bbolt|sqlite|database/sql|net/http\.\(\*conn\)\.serv…
+Showing nodes accounting for 2964.50us, 12.55% of 23619.66us total
+Dropped 66 nodes (cum <= 118.10us)
+Showing top 30 nodes out of 115
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%  1223.95us  5.18%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0%     0%  1024.94us  4.34%  net/http.(*conn).serve
+         0     0%     0%   978.58us  4.14%  github.com/hashicorp/raft.(*Raft).run
+         0     0%     0%   978.58us  4.14%  github.com/hashicorp/raft.(*Raft).runFollower
+         0     0%     0%   973.64us  4.12%  github.com/hashicorp/raft.(*Raft).appendEntries
+         0     0%     0%   973.64us  4.12%  github.com/hashicorp/raft.(*Raft).processRPC
+  931.69us  3.94%  3.94%   931.69us  3.94%  runtime.selectgo
+         0     0%  3.94%   576.42us  2.44%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0%  3.94%   576.42us  2.44%  github.com/rqlite/rqlite/v10/http.(*Service).execute
+         0     0%  3.94%   576.42us  2.44%  github.com/rqlite/rqlite/v10/http.(*Service).handleExecute
+         0     0%  3.94%   576.42us  2.44%  net/http.serverHandler.ServeHTTP
+  523.83us  2.22%  6.16%   523.83us  2.22%  runtime.chansend1
+         0     0%  6.16%   518.02us  2.19%  internal/poll.(*FD).SetReadDeadline
+  518.02us  2.19%  8.36%   518.02us  2.19%  internal/poll.setDeadlineImpl
+         0     0%  8.36%   518.02us  2.19%  net.(*conn).SetReadDeadline
+         0     0%  8.36%   518.02us  2.19%  net.(*netFD).SetReadDeadline
+         0     0%  8.36%   514.87us  2.18%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand
+         0     0%  8.36%   514.87us  2.18%  github.com/hashicorp/raft.(*NetworkTransport).handleConn
+  506.92us  2.15% 10.50%   506.92us  2.15%  sync.(*Mutex).Unlock
+  475.85us  2.01% 12.52%   475.85us  2.01%  runtime.systemstack_switch
+         0     0% 12.52%   448.51us  1.90%  net/http.(*connReader).abortPendingRead
+         0     0% 12.52%   448.51us  1.90%  net/http.(*response).finishRequest
+         0     0% 12.52%   434.75us  1.84%  github.com/hashicorp/raft.(*RPC).Respond
+         0     0% 12.52%   434.75us  1.84%  github.com/hashicorp/raft.(*Raft).appendEntries.func1
+         0     0% 12.52%   420.10us  1.78%  runtime.gcBgMarkWorker
+    8.18us 0.035% 12.55%   393.42us  1.67%  runtime.gcMarkDone
+         0     0% 12.55%   385.24us  1.63%  runtime.gcMarkTermination
+         0     0% 12.55%   335.55us  1.42%  github.com/hashicorp/raft.(*Raft).processLogs
+         0     0% 12.55%   335.55us  1.42%  github.com/hashicorp/raft.(*Raft).processLogs.func1
+         0     0% 12.55%   333.64us  1.41%  net/http.(*connReader).backgroundRead

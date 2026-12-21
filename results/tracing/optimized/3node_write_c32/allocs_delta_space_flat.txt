@@ -1,0 +1,33 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: alloc_space
+Time: 2026-12-20 01:47:18 CST
+Showing nodes accounting for 155.51MB, 81.42% of 191MB total
+Dropped 86 nodes (cum <= 0.96MB)
+Showing top 25 nodes out of 208
+      flat  flat%   sum%        cum   cum%
+   41.02MB 21.47% 21.47%    41.02MB 21.47%  github.com/klauspost/compress/flate.(*fastGen).addBlock
+   32.64MB 17.09% 38.56%    58.42MB 30.59%  github.com/klauspost/compress/flate.NewWriter (inline)
+   14.23MB  7.45% 46.01%    14.23MB  7.45%  github.com/klauspost/compress/flate.newFastEnc (inline)
+    9.04MB  4.73% 50.75%    25.79MB 13.50%  github.com/klauspost/compress/flate.(*compressor).init
+    6.19MB  3.24% 53.99%     6.19MB  3.24%  github.com/klauspost/compress/flate.(*dictDecoder).init
+    5.05MB  2.65% 56.63%     5.05MB  2.65%  bytes.growSlice
+    4.01MB  2.10% 58.73%     4.01MB  2.10%  sync.(*Pool).pinSlow
+       4MB  2.09% 60.83%        4MB  2.09%  net/textproto.readMIMEHeader
+       4MB  2.09% 62.92%        4MB  2.09%  reflect.unsafe_New
+    3.03MB  1.59% 64.51%   105.48MB 55.22%  github.com/rqlite/rqlite/v10/command.(*RequestMarshaler).MarshalExecuteBatch
+    3.02MB  1.58% 66.09%     3.02MB  1.58%  bytes.Clone (inline)
+       3MB  1.57% 67.66%        3MB  1.57%  net/http.Header.Clone (inline)
+       3MB  1.57% 69.23%     4.50MB  2.36%  github.com/rqlite/rqlite/v10/http.makeParameter
+    2.51MB  1.31% 70.55%     2.51MB  1.31%  github.com/klauspost/compress/flate.newHuffmanEncoder (inline)
+    2.51MB  1.31% 71.86%     2.51MB  1.31%  go.etcd.io/bbolt.(*Tx).writeMeta
+    2.50MB  1.31% 73.17%    28.51MB 14.93%  github.com/rqlite/rqlite/v10/http.(*Service).execute
+       2MB  1.05% 74.22%        2MB  1.05%  net/textproto.MIMEHeader.Add
+       2MB  1.05% 75.26%        2MB  1.05%  github.com/rqlite/go-sqlite3.(*SQLiteConn).prepare
+       2MB  1.05% 76.31%        2MB  1.05%  encoding/json/jsontext.(*decoderState).fetch
+       2MB  1.05% 77.36%        2MB  1.05%  net/textproto.canonicalMIMEHeaderKey
+    1.71MB  0.89% 78.25%     1.71MB  0.89%  compress/flate.newFastEnc
+    1.52MB   0.8% 79.05%     1.52MB   0.8%  go.etcd.io/bbolt.(*node).put
+    1.51MB  0.79% 79.84%     2.01MB  1.05%  go.etcd.io/bbolt.(*DB).allocate
+    1.51MB  0.79% 80.63%     1.51MB  0.79%  go.etcd.io/bbolt/internal/common.ReadInodeFromPage
+    1.50MB  0.79% 81.42%     1.50MB  0.79%  database/sql.driverArgsConnLocked

@@ -1,0 +1,38 @@
+﻿Main binary filename not available.
+Type: delay
+Active filters:
+   focus=rqlite|hashicorp/raft|bbolt|sqlite|database/sql|net/http\.\(\*conn\)\.serv…
+Showing nodes accounting for 225.96s, 100% of 225.96s total
+Dropped 32 nodes (cum <= 1.13s)
+Showing top 30 nodes out of 38
+      flat  flat%   sum%        cum   cum%
+   225.96s   100%   100%    225.96s   100%  internal/poll.(*FD).execIO
+         0     0%   100%    210.60s 93.20%  internal/poll.(*FD).Read
+         0     0%   100%    210.60s 93.20%  net.(*conn).Read
+         0     0%   100%    210.60s 93.20%  net.(*netFD).Read
+         0     0%   100%    182.93s 80.96%  net/http.(*connReader).backgroundRead
+         0     0%   100%     15.36s  6.80%  internal/poll.(*FD).Accept
+         0     0%   100%     15.36s  6.80%  internal/poll.(*FD).acceptOne
+         0     0%   100%     15.36s  6.80%  net.(*TCPListener).Accept
+         0     0%   100%     15.36s  6.80%  net.(*TCPListener).accept
+         0     0%   100%     15.36s  6.80%  net.(*netFD).accept
+         0     0%   100%     15.34s  6.79%  bufio.(*Reader).fill
+         0     0%   100%     12.33s  5.46%  github.com/rqlite/rqlite/v10/cluster.(*Service).handleConn
+         0     0%   100%     12.33s  5.46%  github.com/rqlite/rqlite/v10/cluster.(*Service).serve.func1
+         0     0%   100%     12.33s  5.46%  io.ReadAtLeast
+         0     0%   100%     12.33s  5.46%  io.ReadFull
+         0     0%   100%     10.21s  4.52%  bufio.(*Reader).ReadByte
+         0     0%   100%      7.68s  3.40%  github.com/rqlite/rqlite/v10/tcp.(*Mux).Serve
+         0     0%   100%      7.68s  3.40%  github.com/rqlite/rqlite/v10/http.(*Service).Start.func2
+         0     0%   100%      7.68s  3.40%  net/http.(*Server).Serve
+         0     0%   100%      6.54s  2.89%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand
+         0     0%   100%      6.54s  2.89%  github.com/hashicorp/raft.(*NetworkTransport).handleConn
+         0     0%   100%      5.13s  2.27%  net/http.(*conn).serve
+         0     0%   100%      5.13s  2.27%  net/http.(*connReader).Read
+         0     0%   100%      5.13s  2.27%  bufio.(*Reader).Peek
+         0     0%   100%      3.67s  1.62%  github.com/hashicorp/go-msgpack/v2/codec.(*Decoder).Decode
+         0     0%   100%      3.67s  1.62%  github.com/hashicorp/go-msgpack/v2/codec.(*Decoder).mustDecode
+         0     0%   100%      3.67s  1.62%  github.com/hashicorp/go-msgpack/v2/codec.(*decReaderSwitch).readn1
+         0     0%   100%      3.67s  1.62%  github.com/hashicorp/go-msgpack/v2/codec.(*decReaderSwitch).readn1IO
+         0     0%   100%      3.67s  1.62%  github.com/hashicorp/go-msgpack/v2/codec.(*ioDecReader).readn1
+         0     0%   100%      3.67s  1.62%  github.com/hashicorp/go-msgpack/v2/codec.(*msgpackDecDriver).TryDecodeAsNil

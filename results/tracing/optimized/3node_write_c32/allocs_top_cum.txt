@@ -1,0 +1,38 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: alloc_space
+Time: 2026-12-20 01:47:33 CST
+Showing nodes accounting for 88.73MB, 44.97% of 197.29MB total
+Dropped 116 nodes (cum <= 0.99MB)
+Showing top 30 nodes out of 225
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%   106.48MB 53.97%  github.com/rqlite/rqlite/v10/store.(*writeCoalescer).applyBatch
+         0     0%     0%   106.48MB 53.97%  github.com/rqlite/rqlite/v10/store.(*writeCoalescer).runLoop
+    3.03MB  1.54%  1.54%   105.48MB 53.46%  github.com/rqlite/rqlite/v10/command.(*RequestMarshaler).MarshalExecuteBatch
+         0     0%  1.54%   105.48MB 53.46%  github.com/rqlite/rqlite/v10/store.(*Store).tryCompressExecuteBatch
+         0     0%  1.54%   102.45MB 51.93%  github.com/rqlite/rqlite/v10/command.gzCompress
+   32.64MB 16.54% 18.08%    58.42MB 29.61%  github.com/klauspost/compress/flate.NewWriter (inline)
+         0     0% 18.08%    58.42MB 29.61%  github.com/klauspost/compress/gzip.(*Writer).Write
+         0     0% 18.08%    44.07MB 22.34%  net/http.(*conn).serve
+         0     0% 18.08%    42.52MB 21.55%  github.com/klauspost/compress/flate.(*Writer).Close (inline)
+         0     0% 18.08%    42.52MB 21.55%  github.com/klauspost/compress/flate.(*compressor).close
+         0     0% 18.08%    42.52MB 21.55%  github.com/klauspost/compress/flate.(*compressor).storeFast
+         0     0% 18.08%    42.52MB 21.55%  github.com/klauspost/compress/gzip.(*Writer).Close
+         0     0% 18.08%    41.02MB 20.79%  github.com/klauspost/compress/flate.(*fastEncL1).Encode
+   41.02MB 20.79% 38.87%    41.02MB 20.79%  github.com/klauspost/compress/flate.(*fastGen).addBlock
+         0     0% 38.87%    35.60MB 18.04%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0% 38.87%    34.56MB 17.52%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0% 38.87%    34.56MB 17.52%  net/http.serverHandler.ServeHTTP
+    2.50MB  1.27% 40.14%    28.51MB 14.45%  github.com/rqlite/rqlite/v10/http.(*Service).execute
+         0     0% 40.14%    28.51MB 14.45%  github.com/rqlite/rqlite/v10/http.(*Service).handleExecute
+    9.04MB  4.58% 44.72%    25.79MB 13.07%  github.com/klauspost/compress/flate.(*compressor).init
+         0     0% 44.72%    19.75MB 10.01%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0% 44.72%    19.75MB 10.01%  github.com/hashicorp/raft.(*Raft).runFSM.func2 (inline)
+         0     0% 44.72%    19.75MB 10.01%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).Process
+         0     0% 44.72%    19.75MB 10.01%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).ProcessCommand
+         0     0% 44.72%    19.75MB 10.01%  github.com/rqlite/rqlite/v10/store.(*FSM).ApplyBatch
+         0     0% 44.72%    19.75MB 10.01%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply
+         0     0% 44.72%    19.75MB 10.01%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply.func2
+         0     0% 44.72%    19.75MB 10.01%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApplyBatch
+         0     0% 44.72%    14.75MB  7.48%  github.com/rqlite/rqlite/v10/command.UnmarshalExecuteBatch
+    0.50MB  0.25% 44.97%    14.51MB  7.35%  github.com/rqlite/rqlite/v10/http.ParseRequest

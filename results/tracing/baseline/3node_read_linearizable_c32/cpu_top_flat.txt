@@ -1,0 +1,34 @@
+﻿File: rqlited-baseline.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-baseline.exe2026-12-20 00:12:15.9221299 +0800 CST
+Type: cpu
+Time: 2026-12-20 00:34:10 CST
+Duration: 8s, Total samples = 247.64s (3095.47%)
+Showing nodes accounting for 229.76s, 92.78% of 247.64s total
+Dropped 1038 nodes (cum <= 1.24s)
+Showing top 25 nodes out of 93
+      flat  flat%   sum%        cum   cum%
+   226.49s 91.46% 91.46%    226.83s 91.60%  runtime.cgocall
+     2.10s  0.85% 92.31%      2.10s  0.85%  runtime.semasleep
+     0.26s   0.1% 92.41%      1.49s   0.6%  runtime.stealWork
+     0.23s 0.093% 92.51%      2.66s  1.07%  runtime.lock2
+     0.10s  0.04% 92.55%      4.10s  1.66%  runtime.findRunnable
+     0.08s 0.032% 92.58%      6.71s  2.71%  internal/poll.(*FD).execIO
+     0.07s 0.028% 92.61%      4.49s  1.81%  runtime.systemstack
+     0.04s 0.016% 92.62%    199.35s 80.50%  github.com/rqlite/go-sqlite3.(*SQLiteDriver).Open
+     0.04s 0.016% 92.64%    231.84s 93.62%  net/http.(*conn).serve
+     0.03s 0.012% 92.65%     16.06s  6.49%  database/sql.(*DB).putConn
+     0.03s 0.012% 92.66%      5.53s  2.23%  database/sql.(*DB).queryDC
+     0.03s 0.012% 92.67%      5.29s  2.14%  database/sql.ctxDriverQuery
+     0.03s 0.012% 92.69%    227.51s 91.87%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+     0.02s 0.0081% 92.70%      5.37s  2.17%  bufio.(*Writer).Flush
+     0.02s 0.0081% 92.70%    199.47s 80.55%  database/sql.(*DB).conn
+     0.02s 0.0081% 92.71%      5.33s  2.15%  database/sql.(*DB).queryDC.func1
+     0.02s 0.0081% 92.72%      1.70s  0.69%  database/sql.(*Rows).Next
+     0.02s 0.0081% 92.73%     22.22s  8.97%  database/sql.withLock
+     0.02s 0.0081% 92.74%      4.53s  1.83%  github.com/hashicorp/raft.(*NetworkTransport).genericRPC
+     0.02s 0.0081% 92.74%      3.58s  1.45%  github.com/rqlite/go-sqlite3.(*SQLiteRows).bindAndFirstStepLocked
+     0.02s 0.0081% 92.75%     16.10s  6.50%  github.com/rqlite/rqlite/v10/db.(*Conn).Close.func1
+     0.02s 0.0081% 92.76%      8.10s  3.27%  github.com/rqlite/rqlite/v10/db.(*Conn).Query
+     0.02s 0.0081% 92.77%    224.25s 90.55%  github.com/rqlite/rqlite/v10/store.(*Store).Query
+     0.02s 0.0081% 92.78%      4.44s  1.79%  internal/poll.(*FD).Write.func2
+     0.01s 0.004% 92.78%    199.48s 80.55%  database/sql.(*DB).retry

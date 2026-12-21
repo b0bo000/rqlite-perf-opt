@@ -1,0 +1,33 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: alloc_objects
+Time: 2026-12-20 01:48:24 CST
+Showing nodes accounting for 680934, 96.63% of 704674 total
+Dropped 123 nodes (cum <= 3523)
+Showing top 25 nodes out of 128
+      flat  flat%   sum%        cum   cum%
+    131074 18.60% 18.60%     131074 18.60%  github.com/rqlite/rqlite/v10/cluster.readResponse
+     68660  9.74% 28.34%      85405 12.12%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand
+     65536  9.30% 37.64%      65536  9.30%  google.golang.org/protobuf/internal/impl.pointer.AppendPointerSlice
+     39322  5.58% 43.22%      72090 10.23%  github.com/rqlite/rqlite/v10/http.makeParameter
+     34257  4.86% 48.09%      34257  4.86%  net/textproto.readMIMEHeader
+     32769  4.65% 52.74%      32769  4.65%  net/textproto.NewReader
+     32768  4.65% 57.39%      32768  4.65%  encoding/json.init.0.func2
+     32768  4.65% 62.04%      32768  4.65%  encoding/json/jsontext.(*stateMachine).pushArray
+     32768  4.65% 66.69%      32768  4.65%  fmt.errorf
+     32768  4.65% 71.34%      32768  4.65%  github.com/klauspost/compress/flate.(*huffmanDecoder).init
+     32768  4.65% 75.99%      32768  4.65%  net.IP.String
+     25670  3.64% 79.63%      25670  3.64%  reflect.unsafe_New
+     22939  3.26% 82.88%      22939  3.26%  github.com/rqlite/rqlite/v10/db.parametersToValues
+     16385  2.33% 85.21%      16385  2.33%  github.com/hashicorp/go-metrics.(*Metrics).allowMetric
+     10240  1.45% 86.66%      10240  1.45%  encoding/json/jsontext.(*decoderState).fetch
+      9831  1.40% 88.06%       9831  1.40%  slices.Grow[go.shape.[]uint8,go.shape.uint8]
+      9363  1.33% 89.39%       9363  1.33%  encoding/json/v2.JoinOptions
+      8322  1.18% 90.57%       8370  1.19%  go.etcd.io/bbolt.(*Bucket).node
+      8192  1.16% 91.73%       8192  1.16%  encoding/json/jsontext.getBufferedEncoder
+      6554  0.93% 92.66%       6554  0.93%  context.withCancel
+      6554  0.93% 93.59%       6554  0.93%  github.com/rqlite/rqlite/v10/tcp/pool.(*channelPool).put
+      5462  0.78% 94.37%      30922  4.39%  github.com/rqlite/rqlite/v10/db.(*Conn).executeStmt
+      5461  0.77% 95.14%       5461  0.77%  github.com/hashicorp/go-msgpack/codec.(*Encoder).Reset
+      5461  0.77% 95.92%     151281 21.47%  github.com/rqlite/rqlite/v10/cluster.(*Client).Execute
+      5042  0.72% 96.63%       5042  0.72%  syscall.Getenv

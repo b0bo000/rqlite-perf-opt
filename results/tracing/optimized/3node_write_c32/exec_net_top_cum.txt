@@ -1,0 +1,21 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 73.69s, 100% of 73.69s total
+Dropped 9 nodes (cum <= 0.37s)
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%     73.69s   100%  internal/poll.(*FD).Read
+    73.69s   100%   100%     73.69s   100%  internal/poll.(*FD).execIO
+         0     0%   100%     73.69s   100%  net.(*conn).Read
+         0     0%   100%     73.69s   100%  net.(*netFD).Read
+         0     0%   100%     72.15s 97.90%  net/http.(*connReader).backgroundRead
+         0     0%   100%      1.55s  2.10%  bufio.(*Reader).fill
+         0     0%   100%      1.37s  1.86%  bufio.(*Reader).ReadByte
+         0     0%   100%      1.37s  1.86%  github.com/hashicorp/go-msgpack/v2/codec.(*Decoder).Decode
+         0     0%   100%      1.37s  1.86%  github.com/hashicorp/go-msgpack/v2/codec.(*Decoder).mustDecode
+         0     0%   100%      1.37s  1.86%  github.com/hashicorp/go-msgpack/v2/codec.(*decReaderSwitch).readn1
+         0     0%   100%      1.37s  1.86%  github.com/hashicorp/go-msgpack/v2/codec.(*decReaderSwitch).readn1IO
+         0     0%   100%      1.37s  1.86%  github.com/hashicorp/go-msgpack/v2/codec.(*ioDecReader).readn1
+         0     0%   100%      1.37s  1.86%  github.com/hashicorp/go-msgpack/v2/codec.(*msgpackDecDriver).TryDecodeAsNil
+         0     0%   100%      1.37s  1.86%  github.com/hashicorp/go-msgpack/v2/codec.(*msgpackDecDriver).readNextBd
+         0     0%   100%      1.37s  1.86%  github.com/hashicorp/raft.decodeResponse
+         0     0%   100%      1.37s  1.85%  github.com/hashicorp/raft.(*netPipeline).decodeResponses

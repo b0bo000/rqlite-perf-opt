@@ -1,0 +1,31 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 327.18s, 100% of 327.22s total
+Dropped 173 nodes (cum <= 1.64s)
+Showing top 25 nodes out of 53
+      flat  flat%   sum%        cum   cum%
+   288.30s 88.11% 88.11%    288.30s 88.11%  runtime.selectgo
+    22.88s  6.99% 95.10%     22.88s  6.99%  runtime.chanrecv1
+    15.99s  4.89%   100%     15.99s  4.89%  runtime.chanrecv2
+         0     0%   100%      6.54s  2.00%  database/sql.(*DB).connectionCleaner
+         0     0%   100%     16.04s  4.90%  database/sql.(*DB).connectionOpener
+         0     0%   100%      8.04s  2.46%  github.com/hashicorp/raft.(*NetworkTransport).listen
+         0     0%   100%      3.56s  1.09%  github.com/hashicorp/raft.(*Raft).Apply
+         0     0%   100%      3.56s  1.09%  github.com/hashicorp/raft.(*Raft).ApplyLog
+         0     0%   100%     13.29s  4.06%  github.com/hashicorp/raft.(*Raft).heartbeat
+         0     0%   100%     13.24s  4.05%  github.com/hashicorp/raft.(*Raft).pipelineDecode
+         0     0%   100%     13.21s  4.04%  github.com/hashicorp/raft.(*Raft).pipelineReplicate
+         0     0%   100%     13.24s  4.05%  github.com/hashicorp/raft.(*Raft).pipelineReplicate.func2
+         0     0%   100%      2.64s  0.81%  github.com/hashicorp/raft.(*Raft).pipelineSend
+         0     0%   100%     13.34s  4.08%  github.com/hashicorp/raft.(*Raft).replicate
+         0     0%   100%     13.29s  4.06%  github.com/hashicorp/raft.(*Raft).replicate.func1
+         0     0%   100%      2.82s  0.86%  github.com/hashicorp/raft.(*Raft).run
+         0     0%   100%      1.92s  0.59%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0%   100%      7.95s  2.43%  github.com/hashicorp/raft.(*Raft).runSnapshots
+         0     0%   100%     13.34s  4.08%  github.com/hashicorp/raft.(*Raft).startStopReplication.func1
+         0     0%   100%     97.52s 29.80%  github.com/hashicorp/raft.(*deferError).Error
+         0     0%   100%      2.64s  0.81%  github.com/hashicorp/raft.(*netPipeline).AppendEntries
+         0     0%   100%      2.95s   0.9%  github.com/hashicorp/raft.(*netPipeline).decodeResponses
+         0     0%   100%     52.55s 16.06%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0%   100%      6.69s  2.05%  github.com/hashicorp/raft.emitLogStoreMetrics
+         0     0%   100%         8s  2.44%  github.com/rqlite/rqlite/v10/cluster.(*Service).serve

@@ -1,0 +1,38 @@
+﻿Main binary filename not available.
+Type: delay
+Active filters:
+   focus=rqlite|hashicorp/raft|bbolt|sqlite|database/sql|net/http\.\(\*conn\)\.serv…
+Showing nodes accounting for 6.33s, 76.98% of 8.22s total
+Dropped 627 nodes (cum <= 0.04s)
+Showing top 30 nodes out of 65
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      8.04s 97.80%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+     6.33s 76.98% 76.98%      6.33s 76.98%  syscall.syscalln
+         0     0% 76.98%      6.32s 76.93%  syscall.SyscallN
+         0     0% 76.98%      6.19s 75.36%  internal/poll.(*FD).Fsync
+         0     0% 76.98%      6.19s 75.36%  os.(*File).Sync
+         0     0% 76.98%      6.19s 75.36%  syscall.FlushFileBuffers
+         0     0% 76.98%      6.19s 75.36%  syscall.Fsync
+         0     0% 76.98%      6.10s 74.22%  go.etcd.io/bbolt.(*Tx).Commit
+         0     0% 76.98%      6.09s 74.05%  go.etcd.io/bbolt.fdatasync
+         0     0% 76.98%         6s 72.94%  github.com/hashicorp/raft.(*Raft).processRPC
+         0     0% 76.98%         6s 72.94%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 76.98%         6s 72.94%  github.com/hashicorp/raft.(*Raft).runFollower
+         0     0% 76.98%      5.97s 72.65%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0% 76.98%      5.97s 72.65%  github.com/hashicorp/raft.(*Raft).appendEntries
+         0     0% 76.98%      5.97s 72.65%  github.com/rqlite/raft-boltdb/v2.(*BoltStore).StoreLogs
+         0     0% 76.98%      3.72s 45.27%  go.etcd.io/bbolt.(*Tx).write
+         0     0% 76.98%      2.38s 28.94%  go.etcd.io/bbolt.(*Tx).writeMeta
+         0     0% 76.98%      1.98s 24.08%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0% 76.98%      1.83s 22.21%  github.com/hashicorp/raft.(*Raft).runFSM.func1
+         0     0% 76.98%      1.83s 22.21%  github.com/hashicorp/raft.(*Raft).runFSM.func2
+         0     0% 76.98%      1.83s 22.21%  github.com/rqlite/rqlite/v10/store.(*FSM).Apply
+         0     0% 76.98%      1.83s 22.21%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply
+         0     0% 76.98%      1.83s 22.21%  github.com/rqlite/rqlite/v10/db.(*Conn).Execute
+         0     0% 76.98%      1.83s 22.21%  github.com/rqlite/rqlite/v10/db.(*DB).Execute
+         0     0% 76.98%      1.83s 22.21%  github.com/rqlite/rqlite/v10/db.(*DB).ExecuteWithContext
+         0     0% 76.98%      1.83s 22.21%  github.com/rqlite/rqlite/v10/db.(*SwappableDB).Execute
+         0     0% 76.98%      1.83s 22.21%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).Process
+         0     0% 76.98%      1.83s 22.21%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply.func2
+         0     0% 76.98%      1.83s 22.20%  database/sql.withLock
+         0     0% 76.98%      1.82s 22.20%  github.com/rqlite/rqlite/v10/db.(*Conn).executeStmt

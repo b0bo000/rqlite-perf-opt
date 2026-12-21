@@ -1,0 +1,31 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 63.38s, 99.62% of 63.62s total
+Dropped 265 nodes (cum <= 0.32s)
+Showing top 25 nodes out of 43
+      flat  flat%   sum%        cum   cum%
+    51.69s 81.25% 81.25%     51.69s 81.25%  runtime.selectgo
+     5.65s  8.89% 90.14%      5.65s  8.89%  sync.(*Cond).Wait
+     4.91s  7.72% 97.86%      4.91s  7.72%  runtime.chanrecv1
+     0.80s  1.26% 99.12%      0.80s  1.26%  sync.(*Mutex).Lock
+     0.32s   0.5% 99.62%      0.32s   0.5%  runtime.gcMarkDone
+         0     0% 99.62%      1.22s  1.92%  database/sql.(*Rows).awaitDone
+         0     0% 99.62%      0.81s  1.28%  github.com/hashicorp/raft.(*Raft).heartbeat
+         0     0% 99.62%      2.38s  3.75%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 99.62%      5.82s  9.15%  github.com/hashicorp/raft.(*Raft).pipelineDecode
+         0     0% 99.62%      5.81s  9.14%  github.com/hashicorp/raft.(*Raft).pipelineReplicate
+         0     0% 99.62%      5.82s  9.15%  github.com/hashicorp/raft.(*Raft).pipelineReplicate.func2
+         0     0% 99.62%      5.81s  9.14%  github.com/hashicorp/raft.(*Raft).replicate
+         0     0% 99.62%      0.81s  1.28%  github.com/hashicorp/raft.(*Raft).replicate.func1
+         0     0% 99.62%      2.38s  3.75%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 99.62%      2.38s  3.75%  github.com/hashicorp/raft.(*Raft).runLeader
+         0     0% 99.62%      5.81s  9.14%  github.com/hashicorp/raft.(*Raft).startStopReplication.func1
+         0     0% 99.62%      2.19s  3.44%  github.com/hashicorp/raft.(*deferError).Error
+         0     0% 99.62%      5.81s  9.13%  github.com/hashicorp/raft.(*netPipeline).decodeResponses
+         0     0% 99.62%     14.84s 23.32%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0% 99.62%      0.38s   0.6%  github.com/rqlite/rqlite/v10/db.(*Conn).Query
+         0     0% 99.62%      0.38s   0.6%  github.com/rqlite/rqlite/v10/db.(*Conn).queryStmt
+         0     0% 99.62%      0.69s  1.08%  github.com/rqlite/rqlite/v10/db.(*DB).QueryWithContext
+         0     0% 99.62%      0.69s  1.08%  github.com/rqlite/rqlite/v10/db.(*SwappableDB).QueryWithContext
+         0     0% 99.62%     29.38s 46.18%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0% 99.62%         3s  4.72%  github.com/rqlite/rqlite/v10/http.(*Service).handlePprof

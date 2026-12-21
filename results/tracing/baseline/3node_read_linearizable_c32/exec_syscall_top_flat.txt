@@ -1,0 +1,31 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 171.70s, 98.65% of 174.05s total
+Dropped 576 nodes (cum <= 0.87s)
+Showing top 25 nodes out of 77
+      flat  flat%   sum%        cum   cum%
+   129.39s 74.34% 74.34%    129.39s 74.34%  github.com/rqlite/go-sqlite3._Cfunc_sqlite3_exec
+    18.27s 10.49% 84.84%     18.27s 10.49%  github.com/rqlite/go-sqlite3._Cfunc__sqlite3_open_v2
+    14.92s  8.57% 93.41%     14.92s  8.57%  github.com/rqlite/go-sqlite3._Cfunc_sqlite3_close_v2
+     4.86s  2.79% 96.20%      4.86s  2.79%  syscall.syscalln
+     2.90s  1.67% 97.87%      2.90s  1.67%  github.com/rqlite/go-sqlite3._Cfunc__sqlite3_bind_step_columns
+     1.36s  0.78% 98.65%      1.36s  0.78%  github.com/rqlite/go-sqlite3._Cfunc__sqlite3_prepare_v2_internal
+         0     0% 98.65%      3.42s  1.97%  bufio.(*Writer).Flush
+         0     0% 98.65%     14.95s  8.59%  database/sql.(*Conn).Close
+         0     0% 98.65%      4.42s  2.54%  database/sql.(*Conn).QueryContext
+         0     0% 98.65%     14.95s  8.59%  database/sql.(*Conn).close
+         0     0% 98.65%    148.72s 85.44%  database/sql.(*DB).Conn
+         0     0% 98.65%    148.72s 85.44%  database/sql.(*DB).Conn.func1
+         0     0% 98.65%    148.72s 85.44%  database/sql.(*DB).conn
+         0     0% 98.65%     14.95s  8.59%  database/sql.(*DB).putConn
+         0     0% 98.65%      4.42s  2.54%  database/sql.(*DB).queryDC
+         0     0% 98.65%      4.42s  2.54%  database/sql.(*DB).queryDC.func1
+         0     0% 98.65%    148.72s 85.44%  database/sql.(*DB).retry
+         0     0% 98.65%      0.96s  0.55%  database/sql.(*Rows).Next
+         0     0% 98.65%     14.95s  8.59%  database/sql.(*driverConn).Close
+         0     0% 98.65%     14.95s  8.59%  database/sql.(*driverConn).finalClose
+         0     0% 98.65%     14.95s  8.59%  database/sql.(*driverConn).finalClose.func2
+         0     0% 98.65%     14.95s  8.59%  database/sql.(*driverConn).releaseConn
+         0     0% 98.65%      4.42s  2.54%  database/sql.ctxDriverQuery
+         0     0% 98.65%     19.95s 11.46%  database/sql.withLock
+         0     0% 98.65%      2.47s  1.42%  github.com/hashicorp/raft.(*NetworkTransport).AppendEntries

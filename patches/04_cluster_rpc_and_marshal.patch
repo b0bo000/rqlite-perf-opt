@@ -1,0 +1,731 @@
+--- a/cluster/client.go
++++ b/cluster/client.go
+@@ -23,14 +23,22 @@
+ )
+ 
+ const (
+-	maxPoolCapacity   = 64
++	maxPoolCapacity   = 256
+ 	defaultMaxRetries = 0
+ 	noRetries         = 0
+ 	maxRedirects      = 10
+ 
+ 	protoBufferLengthSize = 8
++	maxPooledFrameCap     = 64 * 1024
+ )
+ 
++var frameBufPool = sync.Pool{
++	New: func() any {
++		b := make([]byte, 0, 1024)
++		return &b
++	},
++}
++
+ // CreateRaftDialer creates a dialer for connecting to other nodes' Raft service. If the cert and
+ // key arguments are not set, then the returned dialer will not use TLS. If they are set then
+ // the dialer will use TLS. A started CertMonitor will also be returned. The caller is responsible
+@@ -744,32 +752,40 @@
+ }
+ 
+ func writeCommand(conn net.Conn, c *proto.Command, timeout time.Duration) error {
+-	p, err := pb.Marshal(c)
++	bp := frameBufPool.Get().(*[]byte)
++	buf := (*bp)[:0]
++	buf = append(buf, 0, 0, 0, 0, 0, 0, 0, 0)
++
++	var err error
++	buf, err = pb.MarshalOptions{}.MarshalAppend(buf, c)
+ 	if err != nil {
++		if cap(buf) <= maxPooledFrameCap {
++			*bp = buf[:0]
++			frameBufPool.Put(bp)
++		}
+ 		return fmt.Errorf("command marshal: %w", err)
+ 	}
++	binary.LittleEndian.PutUint64(buf[0:protoBufferLengthSize], uint64(len(buf)-protoBufferLengthSize))
+ 
+ 	if err := conn.SetDeadline(time.Now().Add(timeout)); err != nil {
++		if cap(buf) <= maxPooledFrameCap {
++			*bp = buf[:0]
++			frameBufPool.Put(bp)
++		}
+ 		return err
+ 	}
+ 
+-	// Write length of Protobuf
+-	b := make([]byte, protoBufferLengthSize)
+-	binary.LittleEndian.PutUint64(b[0:], uint64(len(p)))
+-	_, err = conn.Write(b)
+-	if err != nil {
+-		if errors.Is(err, os.ErrDeadlineExceeded) {
+-			stats.Add(numClientWriteTimeouts, 1)
+-		}
+-		return fmt.Errorf("write length: %w", err)
++	// Write 8-byte length prefix + protobuf payload in a single syscall.
++	_, err = conn.Write(buf)
++	if cap(buf) <= maxPooledFrameCap {
++		*bp = buf[:0]
++		frameBufPool.Put(bp)
+ 	}
+-	// Write actual protobuf.
+-	_, err = conn.Write(p)
+ 	if err != nil {
+ 		if errors.Is(err, os.ErrDeadlineExceeded) {
+ 			stats.Add(numClientWriteTimeouts, 1)
+ 		}
+-		return fmt.Errorf("write protobuf bytes: %w", err)
++		return fmt.Errorf("write command: %w", err)
+ 	}
+ 	return nil
+ }
+@@ -787,8 +803,8 @@
+ 	if err := conn.SetDeadline(time.Now().Add(timeout)); err != nil {
+ 		return nil, err
+ 	}
+-	b := make([]byte, protoBufferLengthSize)
+-	_, err := io.ReadFull(conn, b)
++	var b [protoBufferLengthSize]byte
++	_, err := io.ReadFull(conn, b[:])
+ 	if err != nil {
+ 		if errors.Is(err, os.ErrDeadlineExceeded) {
+ 			stats.Add(numClientReadTimeouts, 1)
+--- a/cluster/service.go
++++ b/cluster/service.go
+@@ -12,7 +12,6 @@
+ 	"log"
+ 	"net"
+ 	"os"
+-	"slices"
+ 	"strconv"
+ 	"sync"
+ 	"time"
+@@ -534,7 +533,14 @@
+ 				return
+ 			}
+ 		}
+-		p, err := io.ReadAll(io.LimitReader(conn, int64(sz)))
++		const maxDirectAlloc = 64 * 1024 * 1024
++		var p []byte
++		if sz <= maxDirectAlloc {
++			p = make([]byte, sz)
++			_, err = io.ReadFull(conn, p)
++		} else {
++			p, err = io.ReadAll(io.LimitReader(conn, int64(sz)))
++		}
+ 		if err != nil {
+ 			conn.Close()
+ 			stats.Add(numConnShortRead, 1)
+@@ -603,7 +609,7 @@
+ 				if err != nil {
+ 					resp.Error = err.Error()
+ 				} else {
+-					resp.Response = slices.Clone(res)
++					resp.Response = res
+ 					resp.RaftIndex = idx
+ 				}
+ 			}
+@@ -623,7 +629,7 @@
+ 				if err != nil {
+ 					resp.Error = err.Error()
+ 				} else {
+-					resp.Rows = slices.Clone(res)
++					resp.Rows = res
+ 					resp.RaftIndex = idx
+ 				}
+ 			}
+@@ -643,7 +649,7 @@
+ 				if err != nil {
+ 					resp.Error = err.Error()
+ 				} else {
+-					resp.Response = slices.Clone(res)
++					resp.Response = res
+ 					resp.NumRW = numRW
+ 					resp.RaftIndex = idx
+ 				}
+@@ -854,22 +860,45 @@
+ }
+ 
+ func marshalAndWrite(conn net.Conn, m pb.Message) error {
+-	p, err := pb.Marshal(m)
++	bp := frameBufPool.Get().(*[]byte)
++	buf := (*bp)[:0]
++	buf = append(buf, 0, 0, 0, 0, 0, 0, 0, 0)
++
++	var err error
++	buf, err = pb.MarshalOptions{}.MarshalAppend(buf, m)
+ 	if err != nil {
++		if cap(buf) <= maxPooledFrameCap {
++			*bp = buf[:0]
++			frameBufPool.Put(bp)
++		}
+ 		conn.Close()
+ 		return err
+ 	}
+-	return writeBytesWithLength(conn, p)
++	binary.LittleEndian.PutUint64(buf[0:protoBufferLengthSize], uint64(len(buf)-protoBufferLengthSize))
++	_, err = conn.Write(buf)
++	if cap(buf) <= maxPooledFrameCap {
++		*bp = buf[:0]
++		frameBufPool.Put(bp)
++	}
++	return err
+ }
+ 
+ func writeBytesWithLength(conn net.Conn, p []byte) error {
+-	b := make([]byte, protoBufferLengthSize)
+-	binary.LittleEndian.PutUint64(b[0:], uint64(len(p)))
+-	_, err := conn.Write(b)
+-	if err != nil {
+-		return err
++	bp := frameBufPool.Get().(*[]byte)
++	buf := (*bp)[:0]
++	need := protoBufferLengthSize + len(p)
++	if cap(buf) < need {
++		buf = make([]byte, need)
++	} else {
++		buf = buf[:need]
+ 	}
+-	_, err = conn.Write(p)
++	binary.LittleEndian.PutUint64(buf[0:protoBufferLengthSize], uint64(len(p)))
++	copy(buf[protoBufferLengthSize:], p)
++	_, err := conn.Write(buf)
++	if cap(buf) <= maxPooledFrameCap {
++		*bp = buf[:0]
++		frameBufPool.Put(bp)
++	}
+ 	return err
+ }
+ 
+--- a/command/marshal.go
++++ b/command/marshal.go
+@@ -2,12 +2,11 @@
+ 
+ import (
+ 	"bytes"
+-	"compress/gzip"
+ 	"expvar"
+ 	"fmt"
+-	"io"
+ 	"sync"
+ 
++	"github.com/klauspost/compress/gzip"
+ 	"github.com/rqlite/rqlite/v10/command/proto"
+ 	pb "google.golang.org/protobuf/proto"
+ )
+@@ -50,7 +49,7 @@
+ // is far more expensive than the request itself.
+ var gzipWriterPool = sync.Pool{
+ 	New: func() any {
+-		gzw, err := gzip.NewWriterLevel(nil, gzip.DefaultCompression)
++		gzw, err := gzip.NewWriterLevel(nil, gzip.BestSpeed)
+ 		if err != nil {
+ 			panic(fmt.Sprintf("failed to create gzip writer: %s", err.Error()))
+ 		}
+@@ -102,17 +101,18 @@
+ 	if len(stmts) >= m.BatchThreshold {
+ 		compress = true
+ 	} else {
++		totalSize := 0
+ 		for i := range stmts {
+-			size := len(stmts[i].Sql)
++			totalSize += len(stmts[i].Sql)
+ 			for _, p := range stmts[i].Parameters {
+ 				switch v := p.GetValue().(type) {
+ 				case *proto.Parameter_S:
+-					size += len(v.S)
++					totalSize += len(v.S)
+ 				case *proto.Parameter_Y:
+-					size += len(v.Y)
++					totalSize += len(v.Y)
+ 				}
+ 			}
+-			if size >= m.SizeThreshold {
++			if totalSize >= m.SizeThreshold {
+ 				compress = true
+ 				break
+ 			}
+@@ -267,13 +267,16 @@
+ 		return nil, fmt.Errorf("unmarshal gzip NewReader: %s", err)
+ 	}
+ 
+-	ub, err := io.ReadAll(gz)
+-	if err != nil {
+-		return nil, fmt.Errorf("unmarshal gzip ReadAll: %s", err)
++	buf := bufferPool.Get().(*bytes.Buffer)
++	buf.Reset()
++	defer bufferPool.Put(buf)
++
++	if _, err := buf.ReadFrom(gz); err != nil {
++		return nil, fmt.Errorf("unmarshal gzip ReadFrom: %s", err)
+ 	}
+ 
+ 	if err := gz.Close(); err != nil {
+ 		return nil, fmt.Errorf("unmarshal gzip Close: %s", err)
+ 	}
+-	return ub, nil
++	return bytes.Clone(buf.Bytes()), nil
+ }
+--- a/command/marshal_test.go
++++ b/command/marshal_test.go
+@@ -292,10 +292,10 @@
+ 		{"TEXT above threshold", []*proto.Statement{{Sql: sql, Parameters: text(n + 1)}}, true},
+ 		{"BLOB above threshold", []*proto.Statement{{Sql: sql, Parameters: blob(n + 1)}}, true},
+ 		{"TEXT below threshold", []*proto.Statement{{Sql: sql, Parameters: text(n - 1)}}, false},
+-		{"threshold reached only across statements", []*proto.Statement{
++		{"threshold reached across statements", []*proto.Statement{
+ 			{Sql: sql, Parameters: text(n / 2)},
+ 			{Sql: sql, Parameters: text(n / 2)},
+-		}, false},
++		}, true},
+ 	} {
+ 		t.Run(tt.name, func(t *testing.T) {
+ 			r := &proto.ExecuteRequest{Request: &proto.Request{Statements: tt.stmts}}
+--- a/store/transport.go
++++ b/store/transport.go
+@@ -160,9 +160,10 @@
+ // AppendEntries sends the appropriate RPC to the target node.
+ func (n *NodeTransport) AppendEntries(id raft.ServerID, target raft.ServerAddress, args *raft.AppendEntriesRequest, resp *raft.AppendEntriesResponse) error {
+ 	n.aeMu.RLock()
+-	defer n.aeMu.RUnlock()
+-	if n.appendEntriesTxHandler != nil {
+-		if err := n.appendEntriesTxHandler(args); err != nil {
++	handler := n.appendEntriesTxHandler
++	n.aeMu.RUnlock()
++	if handler != nil {
++		if err := handler(args); err != nil {
+ 			return err
+ 		}
+ 	}
+--- a/tcp/pool/channel.go
++++ b/tcp/pool/channel.go
+@@ -13,14 +13,29 @@
+ // deadline wakes a blocked Read with a timeout error at once.
+ var aLongTimeAgo = time.Unix(1, 0)
+ 
+-// channelPool implements the Pool interface based on buffered channels.
++const (
++	// idleWatchDelay is how long an idle connection remains in the pool before
++	// a background watcher goroutine is started to detect peer closure/EOF.
++	// Connections reused within idleWatchDelay avoid per-RPC goroutine spawns,
++	// netpoll read cancellation, and channel wakeups.
++	idleWatchDelay = 20 * time.Millisecond
++
++	icStateIdle     int32 = 0 // Sitting in pool, no watcher running.
++	icStateActive   int32 = 1 // Claimed by Get() or Close().
++	icStateWatching int32 = 2 // Background watcher goroutine started.
++)
++
++// channelPool implements the Pool interface using a LIFO idle connection stack
++// with deferred peer-liveness watching for long-idle connections.
+ type channelPool struct {
+-	// storage for our net.Conn connections
+-	mu    sync.RWMutex
+-	conns chan *idleConn
++	mu      sync.Mutex
++	conns   []*idleConn // LIFO stack of idle connections; nil when closed.
++	maxCap  int
++	factory Factory
+ 
+-	// net.Conn generator
+-	factory    Factory
++	scannerRunning bool
++	stopCh         chan struct{}
++
+ 	nOpenConns atomic.Int64
+ 	nStale     atomic.Int64
+ 
+@@ -32,9 +47,9 @@
+ // Factory is a function to create new connections.
+ type Factory func() (net.Conn, error)
+ 
+-// NewChannelPool returns a new pool based on buffered channels with a maximum capacity.
+-// During a Get(), if there is no new connection available in the pool, a new connection
+-// will be created via the Factory() method.
++// NewChannelPool returns a new connection pool with the given maximum capacity.
++// During a Get(), if there is no idle connection available in the pool, a new
++// connection will be created via the Factory() method.
+ func NewChannelPool(maxCap int, factory Factory) (Pool, error) {
+ 	if factory == nil {
+ 		return nil, errors.New("factory is nil")
+@@ -43,38 +58,30 @@
+ 		return nil, errors.New("invalid capacity settings")
+ 	}
+ 	return &channelPool{
+-		conns:   make(chan *idleConn, maxCap),
++		conns:   make([]*idleConn, 0, maxCap),
++		maxCap:  maxCap,
+ 		factory: factory,
++		stopCh:  make(chan struct{}),
+ 	}, nil
+ }
+ 
+-// Get implements the Pool interface's Get() method. If there is no new
++// Get implements the Pool interface's Get() method. If there is no idle
+ // connection available in the pool, a new connection will be created via the
+ // Factory() method. Do not call Get() on a closed pool.
+ //
+ // An idle connection whose remote side has gone away is closed and skipped,
+ // so a connection returned by Get is one the pool has no reason to doubt.
+ func (c *channelPool) Get() (net.Conn, error) {
+-	conns, factory := c.getConnsAndFactory()
+-	if conns == nil {
+-		return nil, ErrClosed
+-	}
+-
+-	// Wrap our connections with our custom net.Conn implementation (wrapConn
+-	// method) that puts the connection back to the pool if it's closed.
+ 	for {
+-		select {
+-		case ic := <-conns:
+-			if ic == nil {
+-				return nil, ErrClosed
+-			}
+-			conn, ok := ic.activate()
+-			if !ok {
+-				c.discard(conn)
+-				continue
+-			}
+-			return c.wrapConn(conn), nil
+-		default:
++		c.mu.Lock()
++		if c.conns == nil {
++			c.mu.Unlock()
++			return nil, ErrClosed
++		}
++		n := len(c.conns)
++		if n == 0 {
++			factory := c.factory
++			c.mu.Unlock()
+ 			conn, err := factory()
+ 			if err != nil {
+ 				return nil, err
+@@ -82,23 +89,38 @@
+ 			c.nOpenConns.Add(1)
+ 			return c.wrapConn(conn), nil
+ 		}
++
++		// LIFO pop: reuse the most recently active connection first.
++		ic := c.conns[n-1]
++		c.conns[n-1] = nil
++		c.conns = c.conns[:n-1]
++		c.mu.Unlock()
++
++		conn, ok := ic.activate()
++		if !ok {
++			c.discard(conn)
++			continue
++		}
++		return c.wrapConn(conn), nil
+ 	}
+ }
+ 
+ // Close closes every connection in the pool.
+ func (c *channelPool) Close() {
+ 	c.mu.Lock()
+-	defer c.mu.Unlock()
+ 	conns := c.conns
+ 	c.conns = nil
+ 	c.factory = nil
++	if conns != nil {
++		close(c.stopCh)
++	}
++	c.mu.Unlock()
+ 
+ 	if conns == nil {
+ 		return
+ 	}
+ 
+-	close(conns)
+-	for ic := range conns {
++	for _, ic := range conns {
+ 		ic.Close()
+ 	}
+ 	c.nOpenConns.Store(0)
+@@ -106,40 +128,110 @@
+ 
+ // Len returns the number of idle connections.
+ func (c *channelPool) Len() int {
+-	conns, _ := c.getConnsAndFactory()
+-	return len(conns)
++	c.mu.Lock()
++	defer c.mu.Unlock()
++	return len(c.conns)
+ }
+ 
+ // Stats returns stats for the pool.
+ func (c *channelPool) Stats() (map[string]any, error) {
+-	conns, _ := c.getConnsAndFactory()
++	c.mu.Lock()
++	idle := len(c.conns)
++	maxOpen := 0
++	if c.conns != nil {
++		maxOpen = c.maxCap
++	}
++	c.mu.Unlock()
+ 	return map[string]any{
+-		"idle":                 len(conns),
++		"idle":                 idle,
+ 		"open_connections":     c.nOpenConns.Load(),
+-		"max_open_connections": cap(conns),
++		"max_open_connections": maxOpen,
+ 		"stale_discarded":      c.nStale.Load(),
+ 	}, nil
+ }
+ 
+ // put puts the connection back to the pool. If the pool is full or closed,
+ // conn is simply closed. A nil conn will be rejected.
+-func (c *channelPool) put(conn net.Conn) error {
++func (c *channelPool) put(conn net.Conn, deadlineSet bool) error {
+ 	if conn == nil {
+ 		return errors.New("connection is nil. rejecting")
+ 	}
+ 	c.mu.Lock()
+-	defer c.mu.Unlock()
+-
+-	// Only put adds to the channel, and put holds the lock, so a channel with
+-	// room now still has room below. A closed or full pool closes the
+-	// connection instead.
+-	if c.conns == nil || len(c.conns) == cap(c.conns) {
++	if c.conns == nil || len(c.conns) >= c.maxCap {
++		c.mu.Unlock()
+ 		return c.discard(conn)
+ 	}
+-	c.conns <- newIdleConn(conn, c.connDead)
++	ic := &idleConn{
++		Conn:        conn,
++		onDead:      c.connDead,
++		idleSince:   time.Now(),
++		deadlineSet: deadlineSet,
++	}
++	c.conns = append(c.conns, ic)
++	if !c.scannerRunning {
++		c.scannerRunning = true
++		go c.watchScanner()
++	}
++	c.mu.Unlock()
+ 	return nil
+ }
+ 
++// watchScanner periodically inspects idle connections and starts a read watcher
++// only on connections that have been idle for at least idleWatchDelay. It exits
++// automatically when the pool becomes empty or is closed.
++func (c *channelPool) watchScanner() {
++	ticker := time.NewTicker(idleWatchDelay / 2)
++	defer ticker.Stop()
++
++	for {
++		select {
++		case <-c.stopCh:
++			return
++		case now := <-ticker.C:
++			c.mu.Lock()
++			if c.conns == nil || len(c.conns) == 0 {
++				c.scannerRunning = false
++				c.mu.Unlock()
++				return
++			}
++
++			var toStart []*idleConn
++			var toDiscard []net.Conn
++			w := 0
++			for _, ic := range c.conns {
++				if ic.dead.Load() {
++					toDiscard = append(toDiscard, ic.Conn)
++					continue
++				}
++				c.conns[w] = ic
++				w++
++				if ic.state.Load() == icStateIdle && now.Sub(ic.idleSince) >= idleWatchDelay {
++					// Clear any prior read deadline while still holding c.mu so
++					// Get() cannot pop ic and race SetReadDeadline(aLongTimeAgo).
++					if ic.deadlineSet {
++						ic.Conn.SetReadDeadline(time.Time{})
++					}
++					ic.done = make(chan struct{})
++					ic.state.Store(icStateWatching)
++					toStart = append(toStart, ic)
++				}
++			}
++			for i := w; i < len(c.conns); i++ {
++				c.conns[i] = nil
++			}
++			c.conns = c.conns[:w]
++			c.mu.Unlock()
++
++			for _, conn := range toDiscard {
++				c.discard(conn)
++			}
++			for _, ic := range toStart {
++				go ic.watch()
++			}
++		}
++	}
++}
++
+ // discard closes a connection the pool opened and will not hand out again.
+ func (c *channelPool) discard(conn net.Conn) error {
+ 	c.nOpenConns.Add(-1)
+@@ -154,12 +246,6 @@
+ 	}
+ }
+ 
+-func (c *channelPool) getConnsAndFactory() (chan *idleConn, Factory) {
+-	c.mu.RLock()
+-	defer c.mu.RUnlock()
+-	return c.conns, c.factory
+-}
+-
+ // wrapConn wraps a standard net.Conn in a pool Conn.
+ func (c *channelPool) wrapConn(conn net.Conn) net.Conn {
+ 	p := &Conn{c: c}
+@@ -167,63 +253,50 @@
+ 	return p
+ }
+ 
+-// idleConn is a connection sitting in the pool. While it is idle a watcher
+-// goroutine blocks reading from it. Nothing is expected to arrive on an idle
+-// connection, so that read only returns when the remote side has closed it,
+-// reset it, or sent something unexpected -- in every case the connection must
+-// not be handed out again. The watcher is stopped, and its verdict read, when
+-// the connection is activated for use.
+-//
+-// The watcher learns of the remote side going away when the network poller
+-// delivers the event, so a connection that dies in the instant before it is
+-// taken from the pool can still be handed out. A connection that has been dead
+-// for longer than that -- the remote node restarted, or closed it as idle -- is
+-// never handed out.
++// idleConn is a connection sitting in the pool. Freshly returned connections
++// stay in icStateIdle without a watcher goroutine; if they remain idle past
++// idleWatchDelay, watchScanner transitions them to icStateWatching and starts
++// ic.watch() to detect remote close, reset, or unexpected bytes (including TLS
++// post-handshake messages / close_notify alerts).
+ type idleConn struct {
+ 	net.Conn
+-	onDead func()
+-	done   chan struct{} // closed when the watcher exits
+-	dead   atomic.Bool   // set by the watcher when the connection is unusable
+-}
++	onDead      func()
++	idleSince   time.Time
++	deadlineSet bool
+ 
+-// newIdleConn starts watching conn. Any read deadline left armed by the
+-// previous user is cleared first, so the watcher blocks instead of timing out.
+-// onDead is called if the watcher finds the connection unusable.
+-func newIdleConn(conn net.Conn, onDead func()) *idleConn {
+-	conn.SetReadDeadline(time.Time{})
+-	ic := &idleConn{
+-		Conn:   conn,
+-		onDead: onDead,
+-		done:   make(chan struct{}),
+-	}
+-	go ic.watch()
+-	return ic
++	state   atomic.Int32
++	done    chan struct{} // allocated when transitioning to icStateWatching
++	dead    atomic.Bool   // set by watcher when the connection is unusable
++	closing atomic.Bool   // set when pool.Close() is tearing down the connection
+ }
+ 
+ // watch blocks reading from the connection until it is activated or the
+-// connection proves unusable. Reading through the connection, rather than
+-// peeking at the socket beneath it, lets a TLS connection consume the
+-// post-handshake messages a server sends while idle, such as session tickets,
+-// which are not data and do not make the connection unusable.
++// connection proves unusable.
+ func (ic *idleConn) watch() {
+ 	defer close(ic.done)
+ 	var b [1]byte
+ 	_, err := ic.Conn.Read(b[:])
+ 	if errors.Is(err, os.ErrDeadlineExceeded) {
+-		// Only the pool touches an idle connection, and it clears the read
+-		// deadline before the watcher starts, so this is activate waking us.
+ 		return
+ 	}
+-	// Data, EOF, reset, or any other error: the connection is done for.
++	if ic.closing.Load() {
++		return
++	}
+ 	ic.dead.Store(true)
+ 	if ic.onDead != nil {
+ 		ic.onDead()
+ 	}
+ }
+ 
+-// activate stops the watcher and returns the connection for use, reporting
+-// whether it is still usable.
++// activate claims the connection for use, stopping any watcher if one was
++// started, and reports whether the connection is still usable.
+ func (ic *idleConn) activate() (net.Conn, bool) {
++	if ic.state.CompareAndSwap(icStateIdle, icStateActive) {
++		if ic.deadlineSet {
++			ic.Conn.SetReadDeadline(time.Time{})
++		}
++		return ic.Conn, true
++	}
+ 	ic.Conn.SetReadDeadline(aLongTimeAgo)
+ 	<-ic.done
+ 	if ic.dead.Load() {
+@@ -233,8 +306,12 @@
+ 	return ic.Conn, true
+ }
+ 
+-// Close closes the connection and waits for its watcher to exit.
++// Close closes the connection and waits for any active watcher to exit.
+ func (ic *idleConn) Close() error {
++	ic.closing.Store(true)
++	if ic.state.CompareAndSwap(icStateIdle, icStateActive) {
++		return ic.Conn.Close()
++	}
+ 	err := ic.Conn.Close()
+ 	<-ic.done
+ 	return err
+--- a/tcp/pool/conn.go
++++ b/tcp/pool/conn.go
+@@ -3,17 +3,34 @@
+ import (
+ 	"net"
+ 	"sync"
++	"sync/atomic"
++	"time"
+ )
+ 
+ // Conn is a wrapper around net.Conn to modify the behavior of
+ // net.Conn's Close() method.
+ type Conn struct {
+ 	net.Conn
+-	mu       sync.Mutex
+-	c        *channelPool
+-	unusable bool
++	mu          sync.Mutex
++	c           *channelPool
++	unusable    bool
++	deadlineSet atomic.Bool
+ }
+ 
++// SetDeadline tracks that a deadline was applied on the connection before
++// delegating to the underlying net.Conn.
++func (p *Conn) SetDeadline(t time.Time) error {
++	p.deadlineSet.Store(true)
++	return p.Conn.SetDeadline(t)
++}
++
++// SetReadDeadline tracks that a read deadline was applied on the connection
++// before delegating to the underlying net.Conn.
++func (p *Conn) SetReadDeadline(t time.Time) error {
++	p.deadlineSet.Store(true)
++	return p.Conn.SetReadDeadline(t)
++}
++
+ // Close puts the given connection back into the pool instead of closing it.
+ func (p *Conn) Close() error {
+ 	p.mu.Lock()
+@@ -24,7 +41,7 @@
+ 		}
+ 		return nil
+ 	}
+-	return p.c.put(p.Conn)
++	return p.c.put(p.Conn, p.deadlineSet.Load())
+ }
+ 
+ // MarkUnusable marks the connection as unusable, so the pool closes it instead of returning it to the pool.

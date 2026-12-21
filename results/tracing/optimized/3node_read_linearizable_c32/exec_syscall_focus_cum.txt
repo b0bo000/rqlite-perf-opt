@@ -1,0 +1,38 @@
+﻿Main binary filename not available.
+Type: delay
+Active filters:
+   focus=rqlite|hashicorp/raft|bbolt|sqlite|database/sql|net/http\.\(\*conn\)\.serv…
+Showing nodes accounting for 6.15s, 50.02% of 12.30s total
+Dropped 6 nodes (cum <= 0.06s)
+Showing top 30 nodes out of 110
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      9.52s 77.34%  net/http.(*conn).serve
+         0     0%     0%      6.15s 50.02%  internal/poll.(*FD).execIO
+         0     0%     0%      6.15s 50.02%  syscall.SyscallN
+     6.15s 50.02% 50.02%      6.15s 50.02%  syscall.syscalln
+         0     0% 50.02%      6.15s 49.98%  github.com/rqlite/rqlite/v10/db.(*Conn).Query
+         0     0% 50.02%      6.15s 49.98%  github.com/rqlite/rqlite/v10/db.(*Conn).queryStmt
+         0     0% 50.02%      6.15s 49.98%  github.com/rqlite/rqlite/v10/db.(*DB).QueryWithContext
+         0     0% 50.02%      6.15s 49.98%  github.com/rqlite/rqlite/v10/db.(*SwappableDB).QueryWithContext
+         0     0% 50.02%      6.15s 49.98%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0% 50.02%      6.15s 49.98%  github.com/rqlite/rqlite/v10/http.(*Service).handleQuery
+         0     0% 50.02%      6.15s 49.98%  github.com/rqlite/rqlite/v10/proxy.(*Proxy).Query
+         0     0% 50.02%      6.15s 49.98%  github.com/rqlite/rqlite/v10/store.(*Store).Query
+         0     0% 50.02%      6.15s 49.98%  net/http.serverHandler.ServeHTTP
+         0     0% 50.02%      4.80s 39.04%  database/sql.withLock
+         0     0% 50.02%      4.51s 36.63%  database/sql.(*Conn).QueryContext
+         0     0% 50.02%      4.51s 36.63%  database/sql.(*DB).queryDC
+         0     0% 50.02%      4.51s 36.63%  database/sql.(*DB).queryDC.func1
+         0     0% 50.02%      4.51s 36.63%  database/sql.ctxDriverQuery
+         0     0% 50.02%      4.51s 36.63%  github.com/rqlite/go-sqlite3.(*SQLiteConn).QueryContext
+         0     0% 50.02%      4.51s 36.63%  github.com/rqlite/go-sqlite3.(*SQLiteConn).query
+         0     0% 50.02%      3.24s 26.33%  internal/poll.(*FD).Write
+         0     0% 50.02%      3.24s 26.33%  net.(*conn).Write
+         0     0% 50.02%      3.24s 26.33%  net.(*netFD).Write
+         0     0% 50.02%      3.24s 26.33%  internal/poll.(*FD).Write.func2
+         0     0% 50.02%      3.24s 26.33%  syscall.WSASend
+         0     0% 50.02%      3.21s 26.07%  bufio.(*Writer).Flush
+         0     0% 50.02%      2.94s 23.92%  github.com/rqlite/go-sqlite3.(*SQLiteConn).prepare
+         0     0% 50.02%      2.94s 23.92%  github.com/rqlite/go-sqlite3.(*SQLiteConn).prepareWithCache
+         0     0% 50.02%      2.91s 23.69%  internal/poll.(*FD).Read
+         0     0% 50.02%      2.91s 23.69%  net.(*conn).Read

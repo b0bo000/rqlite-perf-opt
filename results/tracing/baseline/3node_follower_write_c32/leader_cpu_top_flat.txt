@@ -1,0 +1,34 @@
+﻿File: rqlited-baseline.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-baseline.exe2026-12-20 00:12:15.9221299 +0800 CST
+Type: cpu
+Time: 2026-12-20 00:34:24 CST
+Duration: 8s, Total samples = 15.63s (195.37%)
+Showing nodes accounting for 15.40s, 98.53% of 15.63s total
+Dropped 216 nodes (cum <= 0.08s)
+Showing top 25 nodes out of 73
+      flat  flat%   sum%        cum   cum%
+    15.39s 98.46% 98.46%     15.40s 98.53%  runtime.cgocall
+     0.01s 0.064% 98.53%      7.44s 47.60%  github.com/rqlite/rqlite/v10/db.(*Conn).executeStmt
+         0     0% 98.53%      0.08s  0.51%  bufio.(*Writer).Flush
+         0     0% 98.53%      7.43s 47.54%  database/sql.(*Conn).ExecContext
+         0     0% 98.53%      0.24s  1.54%  database/sql.(*Conn).Raw
+         0     0% 98.53%      7.43s 47.54%  database/sql.(*DB).execDC
+         0     0% 98.53%      7.43s 47.54%  database/sql.(*DB).execDC.func2
+         0     0% 98.53%      7.43s 47.54%  database/sql.ctxDriverExec
+         0     0% 98.53%      7.43s 47.54%  database/sql.withLock
+         0     0% 98.53%      7.44s 47.60%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0% 98.53%      7.45s 47.66%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0% 98.53%      7.46s 47.73%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 98.53%      7.46s 47.73%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 98.53%      7.63s 48.82%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0% 98.53%      7.46s 47.73%  github.com/hashicorp/raft.(*Raft).runFSM.func1
+         0     0% 98.53%      7.46s 47.73%  github.com/hashicorp/raft.(*Raft).runFSM.func2 (inline)
+         0     0% 98.53%      0.17s  1.09%  github.com/hashicorp/raft.(*Raft).runFSM.func4 (inline)
+         0     0% 98.53%      7.46s 47.73%  github.com/hashicorp/raft.(*Raft).runLeader
+         0     0% 98.53%      0.09s  0.58%  github.com/hashicorp/raft.(*Raft).runSnapshots
+         0     0% 98.53%      0.09s  0.58%  github.com/hashicorp/raft.(*Raft).takeSnapshot
+         0     0% 98.53%     15.29s 97.82%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0% 98.53%      0.08s  0.51%  github.com/hashicorp/raft.sendRPC
+         0     0% 98.53%      7.43s 47.54%  github.com/rqlite/go-sqlite3.(*SQLiteConn).ExecContext
+         0     0% 98.53%      0.24s  1.54%  github.com/rqlite/go-sqlite3.(*SQLiteConn).WALCheckpoint
+         0     0% 98.53%      0.24s  1.54%  github.com/rqlite/go-sqlite3.(*SQLiteConn).WALCheckpoint.func2 (inline)

@@ -1,0 +1,31 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 238.50s, 100% of 238.50s total
+Dropped 42 nodes (cum <= 1.19s)
+Showing top 25 nodes out of 31
+      flat  flat%   sum%        cum   cum%
+   238.50s   100%   100%    238.50s   100%  internal/poll.(*FD).execIO
+         0     0%   100%      2.33s  0.98%  bufio.(*Reader).Peek
+         0     0%   100%     10.45s  4.38%  bufio.(*Reader).ReadByte
+         0     0%   100%     12.78s  5.36%  bufio.(*Reader).fill
+         0     0%   100%     10.45s  4.38%  github.com/hashicorp/go-msgpack/v2/codec.(*Decoder).Decode
+         0     0%   100%     10.45s  4.38%  github.com/hashicorp/go-msgpack/v2/codec.(*Decoder).mustDecode
+         0     0%   100%     10.45s  4.38%  github.com/hashicorp/go-msgpack/v2/codec.(*decReaderSwitch).readn1
+         0     0%   100%     10.45s  4.38%  github.com/hashicorp/go-msgpack/v2/codec.(*decReaderSwitch).readn1IO
+         0     0%   100%     10.45s  4.38%  github.com/hashicorp/go-msgpack/v2/codec.(*ioDecReader).readn1
+         0     0%   100%     10.45s  4.38%  github.com/hashicorp/go-msgpack/v2/codec.(*msgpackDecDriver).TryDecodeAsNil
+         0     0%   100%     10.45s  4.38%  github.com/hashicorp/go-msgpack/v2/codec.(*msgpackDecDriver).readNextBd
+         0     0%   100%     10.29s  4.31%  github.com/hashicorp/raft.(*netPipeline).decodeResponses
+         0     0%   100%     10.45s  4.38%  github.com/hashicorp/raft.decodeResponse
+         0     0%   100%     12.85s  5.39%  github.com/rqlite/rqlite/v10/cluster.(*Service).handleConn
+         0     0%   100%     12.85s  5.39%  github.com/rqlite/rqlite/v10/cluster.(*Service).serve.func1
+         0     0%   100%      7.89s  3.31%  github.com/rqlite/rqlite/v10/http.(*Service).Start.func2
+         0     0%   100%         8s  3.35%  github.com/rqlite/rqlite/v10/tcp.(*Mux).Serve
+         0     0%   100%     15.89s  6.66%  internal/poll.(*FD).Accept
+         0     0%   100%    222.61s 93.34%  internal/poll.(*FD).Read
+         0     0%   100%     15.89s  6.66%  internal/poll.(*FD).acceptOne
+         0     0%   100%     12.85s  5.39%  io.ReadAtLeast
+         0     0%   100%     12.85s  5.39%  io.ReadFull
+         0     0%   100%     15.89s  6.66%  net.(*TCPListener).Accept
+         0     0%   100%     15.89s  6.66%  net.(*TCPListener).accept
+         0     0%   100%    222.61s 93.34%  net.(*conn).Read

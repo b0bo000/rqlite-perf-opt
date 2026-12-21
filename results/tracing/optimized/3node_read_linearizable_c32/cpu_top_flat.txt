@@ -1,0 +1,34 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: cpu
+Time: 2026-12-20 01:48:05 CST
+Duration: 8s, Total samples = 89.95s (1124.33%)
+Showing nodes accounting for 65.35s, 72.65% of 89.95s total
+Dropped 1035 nodes (cum <= 0.45s)
+Showing top 25 nodes out of 189
+      flat  flat%   sum%        cum   cum%
+    20.87s 23.20% 23.20%     20.93s 23.27%  runtime.osyield.func1
+    17.84s 19.83% 43.04%     18.72s 20.81%  runtime.cgocall
+    15.41s 17.13% 60.17%     15.41s 17.13%  runtime.semasleep
+     3.41s  3.79% 63.96%     14.64s 16.28%  runtime.preemptM
+     1.08s  1.20% 65.16%      1.29s  1.43%  runtime.netpoll
+     0.85s  0.94% 66.10%      0.85s  0.94%  runtime.semawakeup
+     0.70s  0.78% 66.88%      1.49s  1.66%  runtime.tryDeferToSpanScan
+     0.67s  0.74% 67.63%      0.67s  0.74%  runtime.procyieldAsm
+     0.52s  0.58% 68.20%      0.52s  0.58%  runtime.spanClass.sizeclass (inline)
+     0.45s   0.5% 68.70%      1.22s  1.36%  runtime.mallocgcSmallScanSlowPath
+     0.35s  0.39% 69.09%      1.62s  1.80%  runtime.wbBufFlush1
+     0.34s  0.38% 69.47%      3.17s  3.52%  runtime.mallocgc
+     0.31s  0.34% 69.82%     18.04s 20.06%  runtime.lock2
+     0.31s  0.34% 70.16%      0.88s  0.98%  runtime.selectgo
+     0.27s   0.3% 70.46%      0.56s  0.62%  runtime.gcmarknewobject
+     0.27s   0.3% 70.76%      0.70s  0.78%  runtime.mallocgcSmallScanNoHeaderSC7
+     0.25s  0.28% 71.04%     28.70s 31.91%  runtime.systemstack
+     0.21s  0.23% 71.27%      3.16s  3.51%  encoding/json/v2.makeStructArshaler.func2
+     0.21s  0.23% 71.51%     11.62s 12.92%  runtime.runqgrab
+     0.21s  0.23% 71.74%      0.49s  0.54%  runtime.scanObjectsSmall
+     0.20s  0.22% 71.96%      0.59s  0.66%  runtime.mallocgcSmallScanNoHeaderSC2
+     0.19s  0.21% 72.17%     12.05s 13.40%  runtime.stealWork
+     0.17s  0.19% 72.36%      1.22s  1.36%  gcWriteBarrier
+     0.15s  0.17% 72.53%      0.82s  0.91%  database/sql.rowsColumnInfoSetupConnLocked
+     0.11s  0.12% 72.65%     24.59s 27.34%  github.com/rqlite/rqlite/v10/http.(*Service).handleQuery

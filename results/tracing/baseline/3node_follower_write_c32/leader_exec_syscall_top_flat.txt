@@ -1,0 +1,31 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 7974.51ms, 99.59% of 8007.69ms total
+Dropped 663 nodes (cum <= 40.04ms)
+Showing top 25 nodes out of 79
+      flat  flat%   sum%        cum   cum%
+ 6222.15ms 77.70% 77.70%  6222.15ms 77.70%  syscall.syscalln
+ 1431.17ms 17.87% 95.57%  1431.17ms 17.87%  github.com/rqlite/go-sqlite3._Cfunc__sqlite3_step_row_internal
+  321.19ms  4.01% 99.59%   321.19ms  4.01%  github.com/rqlite/go-sqlite3._Cfunc_sqlite3_wal_checkpoint_v2
+         0     0% 99.59%  1452.11ms 18.13%  database/sql.(*Conn).ExecContext
+         0     0% 99.59%   323.38ms  4.04%  database/sql.(*Conn).Raw
+         0     0% 99.59%  1452.11ms 18.13%  database/sql.(*DB).execDC
+         0     0% 99.59%  1452.11ms 18.13%  database/sql.(*DB).execDC.func2
+         0     0% 99.59%  1452.11ms 18.13%  database/sql.ctxDriverExec
+         0     0% 99.59%  1452.60ms 18.14%  database/sql.withLock
+         0     0% 99.59%  5561.43ms 69.45%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0% 99.59%  5561.43ms 69.45%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0% 99.59%  5763.85ms 71.98%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 99.59%   129.64ms  1.62%  github.com/hashicorp/raft.(*Raft).persistVote
+         0     0% 99.59%   215.51ms  2.69%  github.com/hashicorp/raft.(*Raft).processRPC
+         0     0% 99.59%   215.51ms  2.69%  github.com/hashicorp/raft.(*Raft).requestVote
+         0     0% 99.59%  5807.70ms 72.53%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 99.59%  1899.76ms 23.72%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0% 99.59%  1454.90ms 18.17%  github.com/hashicorp/raft.(*Raft).runFSM.func1
+         0     0% 99.59%  1454.90ms 18.17%  github.com/hashicorp/raft.(*Raft).runFSM.func2
+         0     0% 99.59%   444.85ms  5.56%  github.com/hashicorp/raft.(*Raft).runFSM.func4
+         0     0% 99.59%  5776.94ms 72.14%  github.com/hashicorp/raft.(*Raft).runLeader
+         0     0% 99.59%    81.06ms  1.01%  github.com/hashicorp/raft.(*Raft).runSnapshots
+         0     0% 99.59%   124.47ms  1.55%  github.com/hashicorp/raft.(*Raft).setCurrentTerm
+         0     0% 99.59%    81.06ms  1.01%  github.com/hashicorp/raft.(*Raft).takeSnapshot
+         0     0% 99.59%  7812.64ms 97.56%  github.com/hashicorp/raft.(*raftState).goFunc.func1

@@ -1,0 +1,41 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 17388.13us, 49.18% of 35352.88us total
+Dropped 343 nodes (cum <= 176.76us)
+Showing top 35 nodes out of 121
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%  7261.63us 20.54%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0%     0%  7258.28us 20.53%  net/http.(*conn).serve
+         0     0%     0%  5945.11us 16.82%  internal/poll.(*FD).SetReadDeadline
+ 5945.11us 16.82% 16.82%  5945.11us 16.82%  internal/poll.setDeadlineImpl
+         0     0% 16.82%  5945.11us 16.82%  net.(*conn).SetReadDeadline
+         0     0% 16.82%  5945.11us 16.82%  net.(*netFD).SetReadDeadline
+         0     0% 16.82%  4393.89us 12.43%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 16.82%  4329.01us 12.25%  github.com/hashicorp/raft.(*Raft).runFollower
+         0     0% 16.82%  4305.83us 12.18%  github.com/hashicorp/raft.(*Raft).processRPC
+         0     0% 16.82%  4111.84us 11.63%  net/http.(*connReader).abortPendingRead
+         0     0% 16.82%  4111.84us 11.63%  net/http.(*response).finishRequest
+    4.67us 0.013% 16.83%  4047.73us 11.45%  github.com/hashicorp/raft.(*Raft).appendEntries
+         0     0% 16.83%  3509.43us  9.93%  net/http.(*connReader).backgroundRead
+ 3508.98us  9.93% 26.76%  3508.98us  9.93%  sync.(*Cond).Broadcast
+ 3172.80us  8.97% 35.73%  3172.80us  8.97%  runtime.systemstack_switch
+         0     0% 35.73%  2999.05us  8.48%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0% 35.73%  2999.05us  8.48%  net/http.serverHandler.ServeHTTP
+         0     0% 35.73%  2839.47us  8.03%  runtime.gcBgMarkWorker
+         0     0% 35.73%  2756.43us  7.80%  github.com/rqlite/rqlite/v10/http.(*Service).execute
+         0     0% 35.73%  2756.43us  7.80%  github.com/rqlite/rqlite/v10/http.(*Service).handleExecute
+         0     0% 35.73%  2707.15us  7.66%  github.com/hashicorp/raft.(*Raft).runFSM
+   26.19us 0.074% 35.80%  2520.32us  7.13%  github.com/hashicorp/raft.(*Raft).runFSM.func1
+         0     0% 35.80%  2520.32us  7.13%  github.com/hashicorp/raft.(*Raft).runFSM.func2
+ 2453.24us  6.94% 42.74%  2464.74us  6.97%  github.com/rqlite/rqlite/v10/tcp/pool.(*idleConn).watch
+         0     0% 42.74%  2436.34us  6.89%  github.com/rqlite/rqlite/v10/store.(*FSM).Apply
+         0     0% 42.74%  2436.34us  6.89%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply
+   13.50us 0.038% 42.78%  2432.20us  6.88%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).Process
+         0     0% 42.78%  2432.20us  6.88%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply.func2
+         0     0% 42.78%  2398.45us  6.78%  github.com/rqlite/rqlite/v10/cluster.(*Client).Execute
+         0     0% 42.78%  2398.45us  6.78%  github.com/rqlite/rqlite/v10/cluster.(*Client).retry
+         0     0% 42.78%  2398.45us  6.78%  github.com/rqlite/rqlite/v10/cluster.(*Client).roundTrip
+         0     0% 42.78%  2398.45us  6.78%  github.com/rqlite/rqlite/v10/proxy.(*Proxy).Execute
+ 2263.65us  6.40% 49.18%  2263.65us  6.40%  runtime.chansend1
+         0     0% 49.18%  2187.98us  6.19%  github.com/hashicorp/raft.(*RPC).Respond
+         0     0% 49.18%  2165.02us  6.12%  github.com/rqlite/rqlite/v10/db.(*DB).Execute

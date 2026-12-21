@@ -1,0 +1,38 @@
+{
+  "name": "3node_follower_write_c32_trace",
+  "mode": "write_single",
+  "urls": [
+    "http://127.0.0.1:14003",
+    "http://127.0.0.1:14005"
+  ],
+  "concurrency": 32,
+  "warmup_seconds": 1,
+  "duration_seconds": 5,
+  "timestamp": "2026-12-19T16:35:10Z",
+  "total_requests": 1673,
+  "success_count": 1673,
+  "error_count": 0,
+  "qps": 334.6,
+  "effective_stmts_per_sec": 334.6,
+  "latency": {
+    "count": 1673,
+    "min_ms": 25.709,
+    "avg_ms": 93.378,
+    "p50_ms": 80.285,
+    "p90_ms": 102.239,
+    "p95_ms": 114.12,
+    "p99_ms": 625.994,
+    "p999_ms": 921.681,
+    "max_ms": 931.397
+  },
+  "per_second_qps": [
+    450,
+    393,
+    386,
+    390,
+    54
+  ],
+  "served_by_counts": {
+    "127.0.0.1:14002": 1673
+  }
+}

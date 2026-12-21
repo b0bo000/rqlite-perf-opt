@@ -1,0 +1,33 @@
+﻿File: rqlited-baseline.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-baseline.exe2026-12-20 00:12:15.9221299 +0800 CST
+Type: alloc_space
+Time: 2026-12-20 00:34:07 CST
+Showing nodes accounting for 75.85MB, 56.32% of 134.67MB total
+Dropped 187 nodes (cum <= 0.67MB)
+Showing top 25 nodes out of 272
+      flat  flat%   sum%        cum   cum%
+   12.09MB  8.98%  8.98%    12.09MB  8.98%  go.etcd.io/bbolt/internal/common.ReadInodeFromPage
+    8.12MB  6.03% 15.00%     8.12MB  6.03%  go.etcd.io/bbolt.(*node).put
+    5.02MB  3.73% 18.73%     5.02MB  3.73%  go.etcd.io/bbolt.(*Tx).writeMeta
+    4.50MB  3.34% 22.07%     4.50MB  3.34%  reflect.unsafe_New
+    4.50MB  3.34% 25.41%     4.50MB  3.34%  github.com/rqlite/rqlite/v10/db.parametersToValues
+    3.01MB  2.24% 27.65%     3.01MB  2.24%  runtime.mallocgc
+       3MB  2.23% 29.88%        3MB  2.23%  encoding/json/jsontext.NewDecoder
+       3MB  2.23% 32.11%    12.50MB  9.28%  github.com/rqlite/rqlite/v10/db.(*Conn).executeStmt
+    2.83MB  2.10% 34.20%     2.83MB  2.10%  github.com/hashicorp/go-msgpack/codec.decByteSlice
+    2.50MB  1.86% 36.06%     2.50MB  1.86%  github.com/rqlite/rqlite/v10/http.NewQueryParams
+    2.41MB  1.79% 37.85%     2.41MB  1.79%  bufio.NewWriterSize
+    2.31MB  1.72% 39.57%     2.31MB  1.72%  runtime/pprof.StartCPUProfile
+    2.03MB  1.51% 41.07%     2.03MB  1.51%  net.adapterAddresses
+    2.02MB  1.50% 42.57%     2.02MB  1.50%  compress/flate.(*fastGen).addBlock
+       2MB  1.49% 44.06%        2MB  1.49%  database/sql.driverArgsConnLocked
+       2MB  1.49% 45.54%        2MB  1.49%  github.com/rqlite/rqlite/v10/command/encoding.NewValuesFromQueryValues
+       2MB  1.49% 47.03%        2MB  1.49%  google.golang.org/protobuf/internal/impl.pointer.AppendPointerSlice
+    1.92MB  1.43% 48.45%     2.45MB  1.82%  compress/flate.NewWriter
+    1.60MB  1.18% 49.64%     1.60MB  1.18%  os.init.func1
+    1.50MB  1.12% 50.75%     1.50MB  1.12%  sync.(*Pool).pinSlow
+    1.50MB  1.11% 51.87%     1.50MB  1.11%  net/http.Header.Clone
+    1.50MB  1.11% 52.98%        3MB  2.23%  net/http.readRequestLimit
+    1.50MB  1.11% 54.10%     1.50MB  1.11%  net/textproto.MIMEHeader.Add
+    1.50MB  1.11% 55.21%        2MB  1.49%  go.etcd.io/bbolt.(*Bucket).Bucket
+    1.50MB  1.11% 56.32%        2MB  1.49%  syscall.Getenv

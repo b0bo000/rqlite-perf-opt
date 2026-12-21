@@ -1,0 +1,24 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 6.99s, 100% of 6.99s total
+Dropped 6 nodes (cum <= 0.03s)
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      6.99s   100%  internal/poll.(*FD).Read
+     6.99s   100%   100%      6.99s   100%  internal/poll.(*FD).execIO
+         0     0%   100%      6.99s   100%  net.(*conn).Read
+         0     0%   100%      6.99s   100%  net.(*netFD).Read
+         0     0%   100%      5.75s 82.19%  github.com/rqlite/rqlite/v10/cluster.(*Service).handleConn
+         0     0%   100%      5.75s 82.19%  github.com/rqlite/rqlite/v10/cluster.(*Service).serve.func1
+         0     0%   100%      5.75s 82.19%  io.ReadAtLeast
+         0     0%   100%      5.75s 82.19%  io.ReadFull
+         0     0%   100%      1.25s 17.81%  bufio.(*Reader).ReadByte
+         0     0%   100%      1.25s 17.81%  bufio.(*Reader).fill
+         0     0%   100%      1.25s 17.81%  github.com/hashicorp/go-msgpack/v2/codec.(*Decoder).Decode
+         0     0%   100%      1.25s 17.81%  github.com/hashicorp/go-msgpack/v2/codec.(*Decoder).mustDecode
+         0     0%   100%      1.25s 17.81%  github.com/hashicorp/go-msgpack/v2/codec.(*decReaderSwitch).readn1
+         0     0%   100%      1.25s 17.81%  github.com/hashicorp/go-msgpack/v2/codec.(*decReaderSwitch).readn1IO
+         0     0%   100%      1.25s 17.81%  github.com/hashicorp/go-msgpack/v2/codec.(*ioDecReader).readn1
+         0     0%   100%      1.25s 17.81%  github.com/hashicorp/go-msgpack/v2/codec.(*msgpackDecDriver).TryDecodeAsNil
+         0     0%   100%      1.25s 17.81%  github.com/hashicorp/go-msgpack/v2/codec.(*msgpackDecDriver).readNextBd
+         0     0%   100%      1.25s 17.81%  github.com/hashicorp/raft.decodeResponse
+         0     0%   100%      1.24s 17.77%  github.com/hashicorp/raft.(*netPipeline).decodeResponses

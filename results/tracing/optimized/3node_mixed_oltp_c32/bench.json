@@ -1,0 +1,79 @@
+{
+  "name": "3node_mixed_oltp_c32",
+  "mode": "mixed_oltp",
+  "urls": [
+    "http://127.0.0.1:14005"
+  ],
+  "concurrency": 32,
+  "warmup_seconds": 2,
+  "duration_seconds": 12,
+  "timestamp": "2026-12-19T17:47:54Z",
+  "total_requests": 4586,
+  "success_count": 4586,
+  "error_count": 0,
+  "qps": 382.167,
+  "effective_stmts_per_sec": 382.167,
+  "latency": {
+    "count": 4586,
+    "min_ms": 0,
+    "avg_ms": 83.184,
+    "p50_ms": 1.001,
+    "p90_ms": 229.971,
+    "p95_ms": 258.002,
+    "p99_ms": 846.078,
+    "p999_ms": 1458.271,
+    "max_ms": 1458.271
+  },
+  "sub_ops": {
+    "read_linearizable": {
+      "count": 2336,
+      "min_ms": 0,
+      "avg_ms": 7.98,
+      "p50_ms": 0.502,
+      "p90_ms": 21.292,
+      "p95_ms": 26.499,
+      "p99_ms": 110.451,
+      "p999_ms": 135.862,
+      "max_ms": 135.862
+    },
+    "read_weak": {
+      "count": 874,
+      "min_ms": 0,
+      "avg_ms": 0.415,
+      "p50_ms": 0.5,
+      "p90_ms": 0.505,
+      "p95_ms": 0.999,
+      "p99_ms": 1.143,
+      "p999_ms": 11.502,
+      "max_ms": 11.502
+    },
+    "write_sync": {
+      "count": 1376,
+      "min_ms": 98.514,
+      "avg_ms": 263.428,
+      "p50_ms": 204.231,
+      "p90_ms": 314.101,
+      "p95_ms": 808.965,
+      "p99_ms": 1451.769,
+      "p999_ms": 1458.271,
+      "max_ms": 1458.271
+    }
+  },
+  "per_second_qps": [
+    414,
+    578,
+    171,
+    159,
+    491,
+    484,
+    540,
+    492,
+    473,
+    38,
+    169,
+    577
+  ],
+  "served_by_counts": {
+    "127.0.0.1:14005": 4586
+  }
+}

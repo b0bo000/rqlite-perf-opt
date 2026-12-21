@@ -1,0 +1,41 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 8.06ms, 64.91% of 12.42ms total
+Dropped 237 nodes (cum <= 0.06ms)
+Showing top 35 nodes out of 101
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%     8.91ms 71.70%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0%     0%     7.87ms 63.39%  github.com/hashicorp/raft.(*Raft).run
+         0     0%     0%     7.87ms 63.39%  github.com/hashicorp/raft.(*Raft).runFollower
+         0     0%     0%     7.84ms 63.13%  github.com/hashicorp/raft.(*Raft).processRPC
+    0.03ms  0.25%  0.25%     7.82ms 63.00%  github.com/hashicorp/raft.(*Raft).appendEntries
+         0     0%  0.25%     3.86ms 31.05%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0%  0.25%     3.61ms 29.09%  github.com/rqlite/raft-boltdb/v2.(*BoltStore).StoreLogs
+    3.23ms 25.99% 26.24%     3.23ms 26.00%  runtime.selectgo
+         0     0% 26.24%     2.79ms 22.47%  go.etcd.io/bbolt.(*Tx).Commit
+    2.17ms 17.48% 43.72%     2.17ms 17.48%  runtime.chansend1
+         0     0% 43.72%     2.12ms 17.08%  github.com/hashicorp/raft.(*RPC).Respond
+         0     0% 43.72%     2.11ms 16.95%  github.com/hashicorp/raft.(*Raft).appendEntries.func1
+    0.16ms  1.32% 45.03%     1.82ms 14.65%  go.etcd.io/bbolt.(*Tx).writeMeta
+         0     0% 45.03%     1.57ms 12.67%  github.com/hashicorp/raft.(*Raft).processLogs
+         0     0% 45.03%     1.55ms 12.49%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand
+         0     0% 45.03%     1.55ms 12.49%  github.com/hashicorp/raft.(*NetworkTransport).handleConn
+         0     0% 45.03%     1.53ms 12.29%  github.com/hashicorp/raft.(*Raft).processLogs.func1
+    0.08ms  0.68% 45.71%     1.48ms 11.89%  runtime.mallocgc
+    0.07ms  0.53% 46.24%     1.11ms  8.93%  runtime.makeslice
+         0     0% 46.24%     0.94ms  7.56%  github.com/hashicorp/raft.(*Raft).runFSM
+    0.05ms  0.44% 46.68%     0.93ms  7.51%  runtime.mallocgcSmallNoscan
+         0     0% 46.68%     0.87ms  7.03%  github.com/hashicorp/raft.(*Raft).runFSM.func1
+         0     0% 46.68%     0.87ms  7.03%  github.com/hashicorp/raft.(*Raft).runFSM.func2
+         0     0% 46.68%     0.87ms  7.03%  github.com/rqlite/rqlite/v10/store.(*FSM).Apply
+         0     0% 46.68%     0.87ms  7.03%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply
+    0.80ms  6.42% 53.10%     0.80ms  6.42%  runtime.gcTrigger.test
+    0.78ms  6.31% 59.41%     0.78ms  6.31%  runtime.systemstack_switch
+         0     0% 59.41%     0.60ms  4.81%  go.etcd.io/bbolt.(*Tx).write
+    0.17ms  1.36% 60.77%     0.54ms  4.34%  github.com/rqlite/raft-boltdb/v2.(*BoltStore).StoreLogs.func1
+    0.51ms  4.15% 64.91%     0.51ms  4.15%  sync.(*RWMutex).Lock
+         0     0% 64.91%     0.49ms  3.92%  runtime.gcStart
+         0     0% 64.91%     0.48ms  3.89%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).Process
+         0     0% 64.91%     0.48ms  3.89%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply.func2
+         0     0% 64.91%     0.46ms  3.73%  github.com/rqlite/rqlite/v10/db.(*DB).Execute
+         0     0% 64.91%     0.46ms  3.73%  github.com/rqlite/rqlite/v10/db.(*DB).ExecuteWithContext

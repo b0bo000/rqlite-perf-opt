@@ -1,0 +1,1836 @@
+--- /dev/null
++++ b/command/batch.go
+@@ -0,0 +1,133 @@
++package command
++
++import (
++	"encoding/binary"
++	"fmt"
++
++	"github.com/rqlite/rqlite/v10/command/proto"
++	pb "google.golang.org/protobuf/proto"
++)
++
++// MarshalExecuteBatch encodes a slice of ExecuteRequest messages as a single
++// length-prefixed binary payload, applying gzip compression according to the
++// marshaler's thresholds.
++func (m *RequestMarshaler) MarshalExecuteBatch(reqs []*proto.ExecuteRequest) ([]byte, bool, error) {
++	stats.Add(numRequests, int64(len(reqs)))
++
++	compress := false
++	totalStmts := 0
++	totalSize := 0
++	for _, r := range reqs {
++		stmts := r.GetRequest().GetStatements()
++		totalStmts += len(stmts)
++		if totalStmts >= m.BatchThreshold {
++			compress = true
++			break
++		}
++		for i := range stmts {
++			totalSize += len(stmts[i].Sql)
++			for _, p := range stmts[i].Parameters {
++				switch v := p.GetValue().(type) {
++				case *proto.Parameter_S:
++					totalSize += len(v.S)
++				case *proto.Parameter_Y:
++					totalSize += len(v.Y)
++				}
++			}
++			if totalSize >= m.SizeThreshold {
++				compress = true
++				break
++			}
++		}
++		if compress {
++			break
++		}
++	}
++
++	// Precompute exact buffer size to avoid intermediate allocations.
++	bufCap := 4
++	sizes := make([]int, len(reqs))
++	for i, r := range reqs {
++		sz := pb.Size(r)
++		sizes[i] = sz
++		bufCap += 4 + sz
++	}
++
++	buf := make([]byte, 4, bufCap)
++	binary.LittleEndian.PutUint32(buf[0:4], uint32(len(reqs)))
++	marshalOpts := pb.MarshalOptions{}
++	for i, r := range reqs {
++		var lenBuf [4]byte
++		binary.LittleEndian.PutUint32(lenBuf[:], uint32(sizes[i]))
++		buf = append(buf, lenBuf[:]...)
++		var err error
++		buf, err = marshalOpts.MarshalAppend(buf, r)
++		if err != nil {
++			return nil, false, err
++		}
++	}
++
++	ubz := len(buf)
++	stats.Add(numPrecompressedBytes, int64(ubz))
++
++	if compress || m.ForceCompression {
++		gzData, err := gzCompress(buf)
++		if err != nil {
++			return nil, false, err
++		}
++		if ubz > len(gzData) || m.ForceCompression {
++			buf = gzData
++			compress = true
++			stats.Add(numCompressedRequests, 1)
++			stats.Add(numCompressedBytes, int64(len(buf)))
++		} else {
++			compress = false
++			stats.Add(numCompressionMisses, 1)
++		}
++	} else {
++		stats.Add(numUncompressedRequests, 1)
++		stats.Add(numUncompressedBytes, int64(len(buf)))
++	}
++
++	return buf, compress, nil
++}
++
++// UnmarshalExecuteBatch decodes a COMMAND_TYPE_EXECUTE_BATCH payload into its
++// constituent ExecuteRequest messages in deterministic order.
++func UnmarshalExecuteBatch(c *proto.Command) ([]*proto.ExecuteRequest, error) {
++	b := c.SubCommand
++	if c.Compressed {
++		var err error
++		b, err = gzUncompress(b)
++		if err != nil {
++			return nil, fmt.Errorf("unmarshal execute-batch uncompress: %w", err)
++		}
++	}
++	if len(b) < 4 {
++		return nil, fmt.Errorf("unmarshal execute-batch: truncated header (%d bytes)", len(b))
++	}
++	count := int(binary.LittleEndian.Uint32(b[0:4]))
++	off := 4
++	if count < 0 || len(b)-off < count*4 {
++		return nil, fmt.Errorf("unmarshal execute-batch: invalid count %d for %d bytes", count, len(b))
++	}
++
++	reqs := make([]*proto.ExecuteRequest, count)
++	for i := 0; i < count; i++ {
++		if off+4 > len(b) {
++			return nil, fmt.Errorf("unmarshal execute-batch: truncated length at item %d", i)
++		}
++		sz := int(binary.LittleEndian.Uint32(b[off : off+4]))
++		off += 4
++		if sz < 0 || off+sz > len(b) {
++			return nil, fmt.Errorf("unmarshal execute-batch: truncated payload at item %d (need %d, have %d)", i, sz, len(b)-off)
++		}
++		er := &proto.ExecuteRequest{}
++		if err := pb.Unmarshal(b[off:off+sz], er); err != nil {
++			return nil, fmt.Errorf("unmarshal execute-batch item %d: %w", i, err)
++		}
++		reqs[i] = er
++		off += sz
++	}
++	return reqs, nil
++}
+--- /dev/null
++++ b/command/batch_test.go
+@@ -0,0 +1,77 @@
++package command
++
++import (
++	"testing"
++
++	"github.com/rqlite/rqlite/v10/command/proto"
++)
++
++func Test_MarshalUnmarshalExecuteBatch(t *testing.T) {
++	m := NewRequestMarshaler()
++	reqs := []*proto.ExecuteRequest{
++		{
++			Request: &proto.Request{
++				Transaction: true,
++				Statements: []*proto.Statement{
++					{Sql: "INSERT INTO foo(id, name) VALUES(1, 'alice')"},
++				},
++			},
++			Timings: true,
++		},
++		{
++			Request: &proto.Request{
++				Transaction: false,
++				Statements: []*proto.Statement{
++					{Sql: "INSERT INTO foo(id, name) VALUES(2, 'bob')"},
++					{Sql: "UPDATE foo SET name='bobby' WHERE id=2"},
++				},
++			},
++		},
++	}
++
++	for _, forceComp := range []bool{false, true} {
++		m.ForceCompression = forceComp
++		b, compressed, err := m.MarshalExecuteBatch(reqs)
++		if err != nil {
++			t.Fatalf("MarshalExecuteBatch(forceComp=%v) failed: %v", forceComp, err)
++		}
++		if forceComp && !compressed {
++			t.Fatalf("expected compressed=true when ForceCompression=true")
++		}
++
++		cmd := &proto.Command{
++			Type:       proto.Command_COMMAND_TYPE_EXECUTE_BATCH,
++			SubCommand: b,
++			Compressed: compressed,
++		}
++		wire, err := Marshal(cmd)
++		if err != nil {
++			t.Fatalf("Marshal Command failed: %v", err)
++		}
++
++		var decodedCmd proto.Command
++		if err := Unmarshal(wire, &decodedCmd); err != nil {
++			t.Fatalf("Unmarshal Command failed: %v", err)
++		}
++		if decodedCmd.Type != proto.Command_COMMAND_TYPE_EXECUTE_BATCH {
++			t.Fatalf("expected type %v, got %v", proto.Command_COMMAND_TYPE_EXECUTE_BATCH, decodedCmd.Type)
++		}
++
++		got, err := UnmarshalExecuteBatch(&decodedCmd)
++		if err != nil {
++			t.Fatalf("UnmarshalExecuteBatch failed: %v", err)
++		}
++		if len(got) != len(reqs) {
++			t.Fatalf("expected %d reqs, got %d", len(reqs), len(got))
++		}
++		if !got[0].Request.Transaction || !got[0].Timings {
++			t.Fatalf("unexpected item 0 flags: tx=%v timings=%v", got[0].Request.Transaction, got[0].Timings)
++		}
++		if got[0].Request.Statements[0].Sql != reqs[0].Request.Statements[0].Sql {
++			t.Fatalf("unexpected item 0 sql: %q", got[0].Request.Statements[0].Sql)
++		}
++		if len(got[1].Request.Statements) != 2 || got[1].Request.Statements[1].Sql != reqs[1].Request.Statements[1].Sql {
++			t.Fatalf("unexpected item 1 stmts: %v", got[1].Request.Statements)
++		}
++	}
++}
+--- /dev/null
++++ b/command/proto/batch.go
+@@ -0,0 +1,11 @@
++package proto
++
++// Command_COMMAND_TYPE_EXECUTE_BATCH is the command type for a coalesced batch
++// of ExecuteRequest messages encoded as length-prefixed protobuf records inside
++// Command.SubCommand.
++const Command_COMMAND_TYPE_EXECUTE_BATCH Command_Type = 8
++
++func init() {
++	Command_Type_name[int32(Command_COMMAND_TYPE_EXECUTE_BATCH)] = "COMMAND_TYPE_EXECUTE_BATCH"
++	Command_Type_value["COMMAND_TYPE_EXECUTE_BATCH"] = int32(Command_COMMAND_TYPE_EXECUTE_BATCH)
++}
+--- /dev/null
++++ b/db/batch.go
+@@ -0,0 +1,386 @@
++package db
++
++import (
++	"context"
++	"strings"
++	"time"
++
++	command "github.com/rqlite/rqlite/v10/command/proto"
++)
++
++// ExecuteBatchItem represents a single Execute request in a batch.
++type ExecuteBatchItem struct {
++	Request *command.Request
++	Timings bool
++}
++
++// ExecuteBatchResult holds the execution result and error for one ExecuteBatchItem.
++type ExecuteBatchResult struct {
++	Results []*command.ExecuteQueryResponse
++	Error   error
++}
++
++// HasCDC returns true if the writer connection has a CDC pre-update hook configured.
++func (db *DB) HasCDC() bool {
++	return db.cfg.Writer.PreUpdateHook != nil
++}
++
++// HasCDC returns true if the underlying database has a CDC pre-update hook configured.
++func (s *SwappableDB) HasCDC() bool {
++	s.dbMu.RLock()
++	defer s.dbMu.RUnlock()
++	return s.db.HasCDC()
++}
++
++// ExecuteBatch executes a sequence of Execute requests on the underlying database,
++// amortizing SQLite WAL transaction commits while preserving per-request isolation
++// and exact error/rollback semantics.
++func (s *SwappableDB) ExecuteBatch(ctx context.Context, items []ExecuteBatchItem) ([]ExecuteBatchResult, error) {
++	s.dbMu.RLock()
++	defer s.dbMu.RUnlock()
++	return s.db.ExecuteBatch(ctx, items)
++}
++
++// ExecuteBatch executes a sequence of Execute requests on a single acquired writer
++// connection, grouping contiguous safe requests into a single outer SQLite WAL
++// transaction.
++func (db *DB) ExecuteBatch(ctx context.Context, items []ExecuteBatchItem) (results []ExecuteBatchResult, retErr error) {
++	if len(items) == 0 {
++		return nil, nil
++	}
++	if len(items) == 1 {
++		res, err := db.ExecuteWithContext(ctx, items[0].Request, items[0].Timings)
++		if isFatalError(err) {
++			return nil, err
++		}
++		return []ExecuteBatchResult{{Results: res, Error: err}}, nil
++	}
++
++	defer func() { retErr = classifyError(retErr) }()
++
++	totalStmts := int64(0)
++	for i := range items {
++		if items[i].Request != nil {
++			totalStmts += int64(len(items[i].Request.Statements))
++		}
++	}
++	stats.Add(numExecutions, totalStmts)
++
++	conn, err := db.AcquireWriter(ctx)
++	if err != nil {
++		return nil, err
++	}
++	defer func() { preserveFatalError(&retErr, conn.Close()) }()
++
++	return conn.ExecuteBatch(ctx, items, db.HasCDC())
++}
++
++// canBatchExecuteRequest reports whether req can safely execute inside a shared
++// outer SQLite transaction without changing its observable semantics.
++func canBatchExecuteRequest(req *command.Request, hasCDC bool) bool {
++	if req == nil {
++		return true
++	}
++	if req.RollbackOnError || req.DbTimeout > 0 {
++		return false
++	}
++	if req.Transaction && hasCDC {
++		return false
++	}
++	for _, stmt := range req.Statements {
++		if stmt == nil || stmt.Sql == "" {
++			continue
++		}
++		if hasUnsafeBatchKeyword(stmt.Sql) {
++			return false
++		}
++	}
++	return true
++}
++
++// hasUnsafeBatchKeyword scans SQL tokens (skipping comments and quoted literals)
++// for keywords that manipulate transaction state or cannot run inside a shared
++// outer transaction.
++func hasUnsafeBatchKeyword(s string) bool {
++	for len(s) > 0 {
++		var tok string
++		tok, s = nextPragmaToken(s)
++		if len(tok) == 0 {
++			break
++		}
++		switch tok[0] {
++		case '\'', '"', '`', '[':
++			continue
++		}
++		switch len(tok) {
++		case 3:
++			if strings.EqualFold(tok, "END") {
++				return true
++			}
++		case 5:
++			if strings.EqualFold(tok, "BEGIN") {
++				return true
++			}
++		case 6:
++			if strings.EqualFold(tok, "COMMIT") ||
++				strings.EqualFold(tok, "PRAGMA") ||
++				strings.EqualFold(tok, "VACUUM") ||
++				strings.EqualFold(tok, "ATTACH") ||
++				strings.EqualFold(tok, "DETACH") {
++				return true
++			}
++		case 7:
++			if strings.EqualFold(tok, "RELEASE") {
++				return true
++			}
++		case 8:
++			if strings.EqualFold(tok, "ROLLBACK") {
++				return true
++			}
++		case 9:
++			if strings.EqualFold(tok, "SAVEPOINT") {
++				return true
++			}
++		}
++	}
++	return false
++}
++
++// ExecuteBatch runs multiple Execute requests sequentially on this writer
++// connection. Contiguous safe requests are grouped into a single outer SQLite
++// transaction; sub-requests with Transaction=true are isolated via SAVEPOINT
++// _rq_sp. Any request with explicit transaction/control SQL, RollbackOnError,
++// DbTimeout, or Transaction+CDC commits the outer transaction and runs standalone.
++// If a hidden schema-level conflict clause (e.g. ON CONFLICT ROLLBACK) or
++// deferred constraint aborts the outer transaction, the affected range is
++// deterministically replayed standalone so every caller observes identical
++// results to independent execution.
++func (c *Conn) ExecuteBatch(ctx context.Context, items []ExecuteBatchItem, hasCDC bool) (out []ExecuteBatchResult, retErr error) {
++	out = make([]ExecuteBatchResult, len(items))
++	outerTx := false
++	batchStart := 0
++	var lastPinnedStmt *command.Statement
++	lastPinTime := false
++
++	defer func() {
++		if outerTx {
++			_, rbErr := c.conn.ExecContext(context.Background(), "ROLLBACK")
++			preserveFatalError(&retErr, rbErr)
++			outerTx = false
++		}
++		retErr = classifyError(retErr)
++	}()
++
++	replayRangeStandalone := func(start, end int) error {
++		for k := start; k <= end; k++ {
++			res, err := c.Execute(ctx, items[k].Request, items[k].Timings)
++			if isFatalError(err) {
++				return err
++			}
++			out[k] = ExecuteBatchResult{Results: res, Error: err}
++		}
++		return nil
++	}
++
++	commitOuter := func(end int) error {
++		if !outerTx {
++			return nil
++		}
++		var err error
++		func() {
++			if ns := lastPinnedStmt.GetTimestamp().GetUnixNano(); lastPinTime && ns != 0 && c.clock != nil {
++				c.clock.Pin(time.Unix(0, ns))
++				defer c.clock.Unpin()
++			}
++			_, err = c.conn.ExecContext(ctx, "COMMIT")
++		}()
++		outerTx = false
++		lastPinnedStmt = nil
++		lastPinTime = false
++		if err == nil {
++			return nil
++		}
++		err = classifyError(err)
++		if isFatalError(err) {
++			return err
++		}
++		// Non-fatal COMMIT error (e.g., deferred FK constraint): roll back
++		// cleanly and deterministically replay [batchStart..end] standalone.
++		if inTx, checkErr := c.InTransaction(); checkErr != nil {
++			return classifyError(checkErr)
++		} else if inTx {
++			if _, rbErr := c.conn.ExecContext(context.Background(), "ROLLBACK"); rbErr != nil {
++				return classifyError(rbErr)
++			}
++		}
++		return replayRangeStandalone(batchStart, end)
++	}
++
++	for i := 0; i < len(items); i++ {
++		req := items[i].Request
++		xTime := items[i].Timings
++
++		if !canBatchExecuteRequest(req, hasCDC) {
++			if err := commitOuter(i - 1); err != nil {
++				return nil, err
++			}
++			res, err := c.Execute(ctx, req, xTime)
++			if isFatalError(err) {
++				return nil, err
++			}
++			out[i] = ExecuteBatchResult{Results: res, Error: err}
++			continue
++		}
++
++		stmts := trimTrailingEmptyStatements(req.GetStatements())
++		if len(stmts) == 0 {
++			continue
++		}
++
++		// If no outer transaction is open and the next item cannot share a batch,
++		// execute standalone directly to avoid redundant BEGIN/COMMIT overhead.
++		if !outerTx && (i+1 == len(items) || !canBatchExecuteRequest(items[i+1].Request, hasCDC)) {
++			res, err := c.Execute(ctx, req, xTime)
++			if isFatalError(err) {
++				return nil, err
++			}
++			out[i] = ExecuteBatchResult{Results: res, Error: err}
++			continue
++		}
++
++		if !outerTx {
++			if _, err := c.conn.ExecContext(ctx, "BEGIN"); err != nil {
++				return nil, classifyError(err)
++			}
++			outerTx = true
++			batchStart = i
++		}
++
++		// Per-item random seed setup.
++		seeded := false
++		if req.PinRandom && len(req.RandomSeed) != 0 && c.seededRandom {
++			seed, err := randomSeed(req)
++			if err != nil {
++				out[i] = ExecuteBatchResult{Error: classifyError(err)}
++				continue
++			}
++			if err := c.seedRandom(seed); err != nil {
++				return nil, err
++			}
++			seeded = true
++		}
++
++		spActive := false
++		if req.Transaction {
++			stats.Add(numETx, 1)
++			if _, err := c.conn.ExecContext(ctx, "SAVEPOINT _rq_sp"); err != nil {
++				if seeded {
++					c.unseedRandom()
++				}
++				return nil, classifyError(err)
++			}
++			spActive = true
++		}
++
++		var itemResults []*command.ExecuteQueryResponse
++		var itemErr error
++		outerAborted := false
++
++		for _, stmt := range stmts {
++			if stmt.Sql == "" {
++				continue
++			}
++			result, err := c.executeStmt(ctx, stmt, req.PinTime, xTime, c.conn, 0)
++			if err != nil {
++				err = classifyError(err)
++				if isFatalError(err) {
++					if seeded {
++						c.unseedRandom()
++					}
++					return nil, err
++				}
++				// Check whether SQLite silently aborted the outer transaction
++				// (e.g., table-level ON CONFLICT ROLLBACK or RAISE(ROLLBACK)).
++				inTx, txCheckErr := c.InTransaction()
++				if txCheckErr != nil {
++					if seeded {
++						c.unseedRandom()
++					}
++					return nil, classifyError(txCheckErr)
++				}
++				if !inTx {
++					outerTx = false
++					spActive = false
++					lastPinnedStmt = nil
++					lastPinTime = false
++					if seeded {
++						c.unseedRandom()
++						seeded = false
++					}
++					if repErr := replayRangeStandalone(batchStart, i); repErr != nil {
++						return nil, repErr
++					}
++					outerAborted = true
++					break
++				}
++
++				stats.Add(numExecutionErrors, 1)
++				if result == nil {
++					result = &command.ExecuteQueryResponse{}
++				}
++				result.Result = &command.ExecuteQueryResponse_E{
++					E: newExecuteResultError(err),
++				}
++				itemResults = append(itemResults, result)
++				if spActive {
++					if _, rbErr := c.conn.ExecContext(context.Background(), "ROLLBACK TO SAVEPOINT _rq_sp"); rbErr != nil {
++						preserveFatalError(&itemErr, classifyError(rbErr))
++					}
++					if _, relErr := c.conn.ExecContext(context.Background(), "RELEASE SAVEPOINT _rq_sp"); relErr != nil {
++						preserveFatalError(&itemErr, classifyError(relErr))
++					}
++					spActive = false
++					if isFatalError(itemErr) {
++						if seeded {
++							c.unseedRandom()
++						}
++						return nil, itemErr
++					}
++					break
++				}
++				continue
++			}
++			itemResults = append(itemResults, result)
++		}
++
++		if outerAborted {
++			continue
++		}
++
++		if spActive {
++			if _, err := c.conn.ExecContext(ctx, "RELEASE SAVEPOINT _rq_sp"); err != nil {
++				err = classifyError(err)
++				if isFatalError(err) {
++					if seeded {
++						c.unseedRandom()
++					}
++					return nil, err
++				}
++				itemErr = err
++			}
++		}
++
++		if seeded {
++			c.unseedRandom()
++		}
++
++		lastPinnedStmt = stmts[len(stmts)-1]
++		lastPinTime = req.PinTime
++		out[i] = ExecuteBatchResult{Results: itemResults, Error: itemErr}
++	}
++
++	if err := commitOuter(len(items) - 1); err != nil {
++		return nil, err
++	}
++	return out, nil
++}
+--- /dev/null
++++ b/db/batch_test.go
+@@ -0,0 +1,104 @@
++package db
++
++import (
++	"context"
++	"testing"
++
++	command "github.com/rqlite/rqlite/v10/command/proto"
++)
++
++func Test_HasUnsafeBatchKeyword(t *testing.T) {
++	unsafe := []string{
++		"BEGIN",
++		"BEGIN IMMEDIATE",
++		"COMMIT",
++		"END TRANSACTION",
++		"ROLLBACK",
++		"INSERT OR ROLLBACK INTO foo VALUES (1)",
++		"CREATE TABLE t (id INT PRIMARY KEY ON CONFLICT ROLLBACK)",
++		"SAVEPOINT s1",
++		"RELEASE s1",
++		"PRAGMA cache_size=100",
++		"VACUUM",
++		"ATTACH DATABASE 'x' AS y",
++		"DETACH DATABASE y",
++		"/* comment */ begin;",
++	}
++	for _, s := range unsafe {
++		if !hasUnsafeBatchKeyword(s) {
++			t.Errorf("expected unsafe for SQL: %q", s)
++		}
++	}
++
++	safe := []string{
++		"INSERT INTO foo VALUES (1, 'BEGIN COMMIT ROLLBACK PRAGMA VACUUM')",
++		"INSERT INTO foo VALUES (2, \"SAVEPOINT\") -- ROLLBACK",
++		"UPDATE foo SET x = 1 WHERE id = 2 /* BEGIN */",
++		"DELETE FROM foo WHERE name = 'END'",
++	}
++	for _, s := range safe {
++		if hasUnsafeBatchKeyword(s) {
++			t.Errorf("expected safe for SQL: %q", s)
++		}
++	}
++}
++
++func Test_DB_ExecuteBatch_SavepointAndFallback(t *testing.T) {
++	db, _ := mustCreateOnDiskDatabaseWAL(t)
++	defer db.Close()
++
++	mustExecute(db, "CREATE TABLE foo (id INTEGER PRIMARY KEY, val TEXT)")
++	mustExecute(db, "CREATE TABLE strict_t (id INTEGER PRIMARY KEY ON CONFLICT ROLLBACK, val TEXT)")
++	mustExecute(db, "INSERT INTO strict_t VALUES (1, 'existing')")
++
++	// Mix:
++	// 0: valid tx insert (id=1)
++	// 1: failing tx multi-stmt (inserts id=2, then duplicates id=1 -> must rollback id=2 via SAVEPOINT, keep id=1)
++	// 2: valid non-tx insert (id=3)
++	// 3: explicit BEGIN/COMMIT fallback (id=4)
++	// 4: valid insert (id=5)
++	// 5: hidden schema-level ON CONFLICT ROLLBACK conflict on strict_t (must replay [4..5] standalone so id=5 survives!)
++	// 6: valid insert (id=6)
++	items := []ExecuteBatchItem{
++		{Request: &command.Request{Transaction: true, Statements: []*command.Statement{{Sql: "INSERT INTO foo VALUES (1, 'a')"}}}},
++		{Request: &command.Request{Transaction: true, Statements: []*command.Statement{
++			{Sql: "INSERT INTO foo VALUES (2, 'should_rollback')"},
++			{Sql: "INSERT INTO foo VALUES (1, 'dup_fail')"},
++		}}},
++		{Request: &command.Request{Transaction: false, Statements: []*command.Statement{{Sql: "INSERT INTO foo VALUES (3, 'c')"}}}},
++		{Request: &command.Request{Transaction: false, Statements: []*command.Statement{
++			{Sql: "BEGIN"},
++			{Sql: "INSERT INTO foo VALUES (4, 'd')"},
++			{Sql: "COMMIT"},
++		}}},
++		{Request: &command.Request{Transaction: true, Statements: []*command.Statement{{Sql: "INSERT INTO foo VALUES (5, 'e')"}}}},
++		{Request: &command.Request{Transaction: true, Statements: []*command.Statement{{Sql: "INSERT INTO strict_t VALUES (1, 'conflict_rollback')"}}}},
++		{Request: &command.Request{Transaction: true, Statements: []*command.Statement{{Sql: "INSERT INTO foo VALUES (6, 'f')"}}}},
++	}
++
++	res, err := db.ExecuteBatch(context.Background(), items)
++	if err != nil {
++		t.Fatalf("ExecuteBatch failed: %v", err)
++	}
++	if len(res) != len(items) {
++		t.Fatalf("expected %d results, got %d", len(items), len(res))
++	}
++
++	// Verify item 1 reported error on 2nd stmt.
++	if len(res[1].Results) != 2 || res[1].Results[1].GetE().GetError() == "" {
++		t.Fatalf("expected error on item 1 stmt 2, got %v", res[1].Results)
++	}
++	// Verify item 5 reported constraint error.
++	if len(res[5].Results) != 1 || res[5].Results[0].GetE().GetError() == "" {
++		t.Fatalf("expected error on item 5, got %v", res[5].Results)
++	}
++
++	// Verify exact surviving rows in foo: 1, 3, 4, 5, 6 (NOT 2!).
++	q, err := db.QueryStringStmt("SELECT id FROM foo ORDER BY id")
++	if err != nil {
++		t.Fatalf("query failed: %v", err)
++	}
++	if exp, got := `[{"columns":["id"],"types":["integer"],"values":[[1],[3],[4],[5],[6]]}]`, asJSON(q); exp != got {
++		t.Fatalf("unexpected rows: exp %s, got %s", exp, got)
++	}
++}
+--- a/store/command_processor.go
++++ b/store/command_processor.go
+@@ -1,6 +1,7 @@
+ package store
+ 
+ import (
++	"context"
+ 	"fmt"
+ 	"log"
+ 	"path/filepath"
+@@ -50,7 +51,11 @@
+ 	if err := command.Unmarshal(data, cmd); err != nil {
+ 		return nil, false, nil, fmt.Errorf("failed to unmarshal cluster command: %w", err)
+ 	}
++	return c.ProcessCommand(cmd, db)
++}
+ 
++// ProcessCommand processes an already-unmarshaled command against the given database.
++func (c *CommandProcessor) ProcessCommand(cmd *proto.Command, db *sql.SwappableDB) (*proto.Command, bool, any, error) {
+ 	switch cmd.Type {
+ 	case proto.Command_COMMAND_TYPE_QUERY:
+ 		var qr proto.QueryRequest
+@@ -69,6 +74,37 @@
+ 			return cmd, false, nil, err
+ 		}
+ 		return cmd, true, &fsmExecuteQueryResponse{results: r, error: err}, nil
++	case proto.Command_COMMAND_TYPE_EXECUTE_BATCH:
++		reqs, err := command.UnmarshalExecuteBatch(cmd)
++		if err != nil {
++			return cmd, false, nil, fmt.Errorf("failed to unmarshal execute-batch subcommand: %w", err)
++		}
++		items := make([]sql.ExecuteBatchItem, len(reqs))
++		for i, er := range reqs {
++			items[i] = sql.ExecuteBatchItem{
++				Request: er.Request,
++				Timings: er.Timings,
++			}
++		}
++		batchRes, err := db.ExecuteBatch(context.Background(), items)
++		if err != nil {
++			if _, ok := err.(*sql.FatalError); ok {
++				return cmd, false, nil, err
++			}
++			resps := make([]*fsmExecuteQueryResponse, len(reqs))
++			for i := range resps {
++				resps[i] = &fsmExecuteQueryResponse{error: err}
++			}
++			return cmd, false, resps, nil
++		}
++		resps := make([]*fsmExecuteQueryResponse, len(batchRes))
++		for i := range batchRes {
++			resps[i] = &fsmExecuteQueryResponse{
++				results: batchRes[i].Results,
++				error:   batchRes[i].Error,
++			}
++		}
++		return cmd, len(reqs) > 0, resps, nil
+ 	case proto.Command_COMMAND_TYPE_EXECUTE_QUERY:
+ 		var eqr proto.ExecuteQueryRequest
+ 		if err := command.UnmarshalSubCommand(cmd, &eqr); err != nil {
+--- a/store/fsm.go
++++ b/store/fsm.go
+@@ -13,11 +13,13 @@
+ 
+ var fsmSnapshotErrLogger = log.New(os.Stderr, "[fsm-snapshot] ", log.LstdFlags)
+ 
+-// FSM is a wrapper around the Store which implements raft.FSM.
++// FSM is a wrapper around the Store which implements raft.BatchingFSM.
+ type FSM struct {
+ 	s *Store
+ }
+ 
++var _ raft.BatchingFSM = (*FSM)(nil)
++
+ // NewFSM returns a new FSM.
+ func NewFSM(s *Store) *FSM {
+ 	return &FSM{s: s}
+@@ -26,6 +28,11 @@
+ // Apply applies a Raft log entry to the Store.
+ func (f *FSM) Apply(l *raft.Log) any {
+ 	return f.s.fsmApply(l)
++}
++
++// ApplyBatch applies a batch of Raft log entries to the Store.
++func (f *FSM) ApplyBatch(logs []*raft.Log) []any {
++	return f.s.fsmApplyBatch(logs)
+ }
+ 
+ // Snapshot returns a Snapshot of the Store
+--- a/store/store.go
++++ b/store/store.go
+@@ -210,6 +210,10 @@
+ 	failedHeartbeatObserved     = "failed_heartbeat_observed"
+ 	nodesReapedOK               = "nodes_reaped_ok"
+ 	nodesReapedFailed           = "nodes_reaped_failed"
++	numWriteCoalesceBatches     = "num_write_coalesce_batches"
++	numWriteCoalesceRequests    = "num_write_coalesce_requests"
++	numFSMApplyBatches          = "num_fsm_apply_batches"
++	numFSMApplyBatchLogs        = "num_fsm_apply_batch_logs"
+ )
+ 
+ // stats captures stats for the Store.
+@@ -281,6 +285,10 @@
+ 	stats.Add(failedHeartbeatObserved, 0)
+ 	stats.Add(nodesReapedOK, 0)
+ 	stats.Add(nodesReapedFailed, 0)
++	stats.Add(numWriteCoalesceBatches, 0)
++	stats.Add(numWriteCoalesceRequests, 0)
++	stats.Add(numFSMApplyBatches, 0)
++	stats.Add(numFSMApplyBatchLogs, 0)
+ }
+ 
+ // SnapshotStore is the interface Snapshot stores must implement.
+@@ -356,6 +364,7 @@
+ 
+ 	dechunkManager *chunking.DechunkerManager
+ 	cmdProc        *CommandProcessor
++	writeCoalescer *writeCoalescer
+ 
+ 	// Channels that must be closed for the Store to be considered ready.
+ 	readyChans *rsync.ReadyChannels
+@@ -576,6 +585,7 @@
+ 	}
+ 	s.dechunkManager = decMgmr
+ 	s.cmdProc = NewCommandProcessor(s.logger, s.dechunkManager)
++	s.writeCoalescer = newWriteCoalescer(s)
+ 
+ 	// Create the database directory, if it doesn't already exist.
+ 	parentDBDir := filepath.Dir(s.dbPath)
+@@ -1055,6 +1065,10 @@
+ 	close(s.snapshotWClose)
+ 	<-s.snapshotWDone
+ 
++	if s.writeCoalescer != nil {
++		s.writeCoalescer.Close()
++	}
++
+ 	f := s.raft.Shutdown()
+ 	if wait {
+ 		if f.Error() != nil {
+@@ -1517,6 +1531,9 @@
+ 	if !s.Ready() {
+ 		return nil, 0, ErrNotReady
+ 	}
++	if s.cdcCollator == nil && s.writeCoalescer != nil {
++		return s.writeCoalescer.Submit(ctx, ex)
++	}
+ 	return s.execute(ex)
+ }
+ 
+@@ -2501,6 +2518,8 @@
+ 	config.LocalID = raft.ServerID(s.raftID)
+ 	config.ShutdownOnRemove = s.ShutdownOnRemove
+ 	config.LogLevel = s.RaftLogLevel
++	config.BatchApplyCh = true
++	config.MaxAppendEntries = 128
+ 	if s.SnapshotThreshold != 0 {
+ 		config.SnapshotThreshold = s.SnapshotThreshold
+ 		config.TrailingLogs = s.numTrailingLogs
+@@ -2658,6 +2677,172 @@
+ 	return r
+ }
+ 
++// fsmApplyBatch applies a batch of Raft log entries to the database, coalescing
++// contiguous execute entries into a single SQLite WAL transaction and signaling
++// FSM/applied progress once at the end of the batch.
++func (s *Store) fsmApplyBatch(logs []*raft.Log) []any {
++	if len(logs) == 0 {
++		return nil
++	}
++	if len(logs) == 1 || s.cdcCollator != nil {
++		responses := make([]any, len(logs))
++		for i, l := range logs {
++			if l.Type != raft.LogCommand {
++				continue
++			}
++			responses[i] = s.fsmApply(l)
++		}
++		return responses
++	}
++
++	startT := time.Now()
++	stats.Add(numFSMApplyBatches, 1)
++	stats.Add(numFSMApplyBatchLogs, int64(len(logs)))
++
++	responses := make([]any, len(logs))
++	var lastMutatedIdx uint64
++	var lastCmdLog *raft.Log
++
++	type execLogMeta struct {
++		logIdx  int
++		isBatch bool
++		offset  int
++		count   int
++	}
++	var flatItems []sql.ExecuteBatchItem
++	var metas []execLogMeta
++
++	flushExecs := func() {
++		if len(metas) == 0 {
++			return
++		}
++		batchRes, err := s.db.ExecuteBatch(context.Background(), flatItems)
++		if err != nil {
++			if _, ok := err.(*sql.FatalError); ok {
++				s.logger.Fatalf("fatal error applying execute batch ending at index %d - aborting to prevent divergence between nodes: %s",
++					logs[metas[len(metas)-1].logIdx].Index, err)
++			}
++			for _, m := range metas {
++				if m.isBatch {
++					resps := make([]*fsmExecuteQueryResponse, m.count)
++					for j := range resps {
++						resps[j] = &fsmExecuteQueryResponse{error: err}
++					}
++					responses[m.logIdx] = resps
++				} else {
++					responses[m.logIdx] = &fsmExecuteQueryResponse{error: err}
++				}
++			}
++			flatItems = flatItems[:0]
++			metas = metas[:0]
++			return
++		}
++		for _, m := range metas {
++			if m.isBatch {
++				resps := make([]*fsmExecuteQueryResponse, m.count)
++				for j := 0; j < m.count; j++ {
++					r := batchRes[m.offset+j]
++					resps[j] = &fsmExecuteQueryResponse{results: r.Results, error: r.Error}
++				}
++				responses[m.logIdx] = resps
++				if m.count > 0 {
++					lastMutatedIdx = logs[m.logIdx].Index
++				}
++			} else {
++				r := batchRes[m.offset]
++				responses[m.logIdx] = &fsmExecuteQueryResponse{results: r.Results, error: r.Error}
++				lastMutatedIdx = logs[m.logIdx].Index
++			}
++		}
++		flatItems = flatItems[:0]
++		metas = metas[:0]
++	}
++
++	for i, l := range logs {
++		if l.Type != raft.LogCommand {
++			continue
++		}
++		lastCmdLog = l
++		if s.firstLogAppliedT.IsZero() {
++			s.firstLogAppliedT = time.Now()
++			s.logger.Printf("first log applied since node %s started, log at index %d", s.raftID, l.Index)
++		}
++
++		cmd := &proto.Command{}
++		if err := command.Unmarshal(l.Data, cmd); err != nil {
++			s.logger.Fatalf("fatal error applying command at index %d - aborting to prevent divergence between nodes: failed to unmarshal cluster command: %s", l.Index, err)
++		}
++
++		switch cmd.Type {
++		case proto.Command_COMMAND_TYPE_EXECUTE:
++			var er proto.ExecuteRequest
++			if err := command.UnmarshalSubCommand(cmd, &er); err != nil {
++				s.logger.Fatalf("fatal error applying command at index %d - aborting to prevent divergence between nodes: failed to unmarshal execute subcommand: %s", l.Index, err)
++			}
++			metas = append(metas, execLogMeta{
++				logIdx:  i,
++				isBatch: false,
++				offset:  len(flatItems),
++				count:   1,
++			})
++			flatItems = append(flatItems, sql.ExecuteBatchItem{
++				Request: er.Request,
++				Timings: er.Timings,
++			})
++		case proto.Command_COMMAND_TYPE_EXECUTE_BATCH:
++			reqs, err := command.UnmarshalExecuteBatch(cmd)
++			if err != nil {
++				s.logger.Fatalf("fatal error applying command at index %d - aborting to prevent divergence between nodes: failed to unmarshal execute-batch subcommand: %s", l.Index, err)
++			}
++			metas = append(metas, execLogMeta{
++				logIdx:  i,
++				isBatch: true,
++				offset:  len(flatItems),
++				count:   len(reqs),
++			})
++			for _, er := range reqs {
++				flatItems = append(flatItems, sql.ExecuteBatchItem{
++					Request: er.Request,
++					Timings: er.Timings,
++				})
++			}
++		default:
++			flushExecs()
++			_, mutated, r, err := s.cmdProc.ProcessCommand(cmd, s.db)
++			if err != nil {
++				s.logger.Fatalf("fatal error applying command at index %d - aborting to prevent divergence between nodes: %s", l.Index, err)
++			}
++			if mutated {
++				lastMutatedIdx = l.Index
++			}
++			switch cmd.Type {
++			case proto.Command_COMMAND_TYPE_NOOP:
++				s.numNoops.Add(1)
++			case proto.Command_COMMAND_TYPE_LOAD:
++				if err := s.snapshotStore.SetDueNext(snapshot.Full); err != nil {
++					s.logger.Fatalf("failed to set full snapshot needed: %s", err)
++				}
++			}
++			responses[i] = r
++		}
++	}
++	flushExecs()
++
++	if lastMutatedIdx > 0 {
++		s.dbAppliedIdx.Store(lastMutatedIdx)
++		s.appliedTarget.Signal(lastMutatedIdx)
++	}
++	if lastCmdLog != nil {
++		s.fsmIdx.Store(lastCmdLog.Index)
++		s.fsmTarget.Signal(lastCmdLog.Index)
++		s.fsmTerm.Store(lastCmdLog.Term)
++		s.fsmUpdateTime.Store(time.Now())
++		s.appendedAtTime.Store(lastCmdLog.AppendedAt)
++		stats.Get(fsmApplyDuration).(*expvar.Int).Set(time.Since(startT).Microseconds())
++	}
++	return responses
++}
++
+ // fsmSnapshot returns a snapshot of the database.
+ //
+ // Hashicorp Raft guarantees that this function will not be called concurrently
+@@ -3297,6 +3482,19 @@
+ // accordingly.
+ func (s *Store) tryCompress(rq command.Requester) ([]byte, bool, error) {
+ 	b, compressed, err := s.reqMarshaller.Marshal(rq)
++	if err != nil {
++		return nil, false, err
++	}
++	if compressed {
++		stats.Add(numCompressedCommands, 1)
++	} else {
++		stats.Add(numUncompressedCommands, 1)
++	}
++	return b, compressed, nil
++}
++
++func (s *Store) tryCompressExecuteBatch(reqs []*proto.ExecuteRequest) ([]byte, bool, error) {
++	b, compressed, err := s.reqMarshaller.MarshalExecuteBatch(reqs)
+ 	if err != nil {
+ 		return nil, false, err
+ 	}
+--- a/store/store_multi_test.go
++++ b/store/store_multi_test.go
+@@ -1183,13 +1183,13 @@
+ 		t.Fatalf("Error waiting for leader: %s", err)
+ 	}
+ 
+-	err := s0.Snapshot(0)
+-	if err == nil {
+-		t.Fatalf("expected error when snapshotting multi-node store immediately after joining")
++	// With raft.BatchingFSM implemented, HashiCorp Raft advances its FSM
++	// lastIndex across LogConfiguration entries (raft/fsm.go:applyBatch), so
++	// snapshotting immediately after a node joins now succeeds cleanly instead
++	// of failing with "wait until the configuration entry at...".
++	if err := s0.Snapshot(0); err != nil {
++		t.Fatalf("unexpected error snapshotting multi-node store after joining with BatchingFSM: %s", err.Error())
+ 	}
+-	if !strings.Contains(err.Error(), "wait until the configuration entry at") {
+-		t.Fatalf("expected error to contain 'wait until the configuration entry at', got %s", err.Error())
+-	}
+ }
+ 
+ // Test_MultiNodeSnapshot_BlockedSnapshot ensures that if a Snapshot is failed by the Raft
+@@ -1267,22 +1267,24 @@
+ 		t.Fatalf("Error waiting for leader: %s", err)
+ 	}
+ 
+-	// Snapshotting should fail due to the config-change record at the head of the log.
+-	err = s0.Snapshot(0)
+-	if err == nil {
+-		t.Fatalf("expected error when snapshotting multi-node store immediately after joining")
++	// With raft.BatchingFSM, HashiCorp Raft advances its FSM lastIndex across
++	// LogConfiguration entries, so a join no longer blocks Snapshot(). Simulate
++	// a Raft-aborted snapshot after WAL checkpointing by invoking fsmSnapshot()
++	// and releasing without Persist(), which must retain the staged WAL file
++	// for inclusion in the next snapshot.
++	abortedSnap, err := s0.fsmSnapshot()
++	if err != nil {
++		t.Fatalf("failed to create fsmSnapshot: %s", err.Error())
+ 	}
+-	if !strings.Contains(err.Error(), "wait until the configuration entry at") {
+-		t.Fatalf("expected error to contain 'wait until the configuration entry at', got %s", err.Error())
+-	}
++	abortedSnap.Release()
+ 
+-	// Since Snapshotting failed, confirm that there is a WAL file in the staging directory.
++	// Since Persist was never invoked, confirm that there is a WAL file in the staging directory.
+ 	files, err := s0.StagedWALs()
+ 	if err != nil {
+ 		t.Fatalf("failed to list WAL files: %s", err.Error())
+ 	}
+ 	if len(files) != 1 {
+-		t.Fatalf("expected WAL file in staging directory, found none")
++		t.Fatalf("expected WAL file in staging directory, found %d", len(files))
+ 	}
+ 
+ 	// Insert another record into the cluster.
+--- /dev/null
++++ b/store/write_coalescer.go
+@@ -0,0 +1,310 @@
++package store
++
++import (
++	"context"
++	"sync"
++
++	"github.com/hashicorp/raft"
++	"github.com/rqlite/rqlite/v10/command"
++	"github.com/rqlite/rqlite/v10/command/proto"
++)
++
++const (
++	writeCoalesceMaxBatchReqs  = 128
++	writeCoalesceMaxBatchBytes = 512 * 1024
++	writeCoalesceMaxInFlight   = 2
++)
++
++type writeResult struct {
++	results   []*proto.ExecuteQueryResponse
++	raftIndex uint64
++	err       error
++}
++
++type writeEntry struct {
++	req        *proto.ExecuteRequest
++	estBytes   int
++	done       chan writeResult
++	dispatched bool
++	canceled   bool
++}
++
++// writeCoalescer adaptively batches concurrent synchronous Store.Execute calls
++// into single Raft log entries (COMMAND_TYPE_EXECUTE_BATCH) with zero added
++// delay when idle.
++type writeCoalescer struct {
++	store *Store
++
++	mu           sync.Mutex
++	closed       bool
++	inFlight     int
++	pending      []*writeEntry
++	pendingBytes int
++}
++
++func newWriteCoalescer(s *Store) *writeCoalescer {
++	return &writeCoalescer{store: s}
++}
++
++// Close marks the coalescer closed and fails all queued (not yet dispatched)
++// requests with ErrNotOpen.
++func (w *writeCoalescer) Close() {
++	w.mu.Lock()
++	w.closed = true
++	pending := w.pending
++	w.pending = nil
++	w.pendingBytes = 0
++	w.mu.Unlock()
++
++	for _, e := range pending {
++		if !e.canceled {
++			e.done <- writeResult{err: ErrNotOpen}
++		}
++	}
++}
++
++// Submit submits an ExecuteRequest through the coalescer. When no batch is
++// currently in flight, Submit dispatches immediately on the caller's goroutine
++// with zero wait. When a batch is already in flight in Raft, concurrent callers
++// accumulate into pending and are committed together in a single Raft entry.
++func (w *writeCoalescer) Submit(ctx context.Context, ex *proto.ExecuteRequest) ([]*proto.ExecuteQueryResponse, uint64, error) {
++	estBytes := estimateExecuteRequestBytes(ex)
++	entry := &writeEntry{
++		req:      ex,
++		estBytes: estBytes,
++		done:     make(chan writeResult, 1),
++	}
++
++	w.mu.Lock()
++	if w.closed {
++		w.mu.Unlock()
++		return nil, 0, ErrNotOpen
++	}
++
++	// Zero-wait fast path: nothing in flight and nothing pending.
++	if w.inFlight == 0 && len(w.pending) == 0 {
++		entry.dispatched = true
++		w.inFlight++
++		w.mu.Unlock()
++
++		w.applyBatch([]*writeEntry{entry})
++
++		w.mu.Lock()
++		next := w.nextBatchLocked()
++		if len(next) == 0 {
++			w.inFlight--
++			w.mu.Unlock()
++		} else {
++			// Hand off subsequent accumulated work so this caller returns immediately.
++			w.mu.Unlock()
++			go w.runLoop(next)
++		}
++
++		res := <-entry.done
++		return res.results, res.raftIndex, res.err
++	}
++
++	// Enqueue behind the in-flight Raft Apply.
++	w.pending = append(w.pending, entry)
++	w.pendingBytes += estBytes
++
++	// If pending reached a full batch and pipelining headroom exists, launch a
++	// second concurrent in-flight Raft Apply immediately.
++	if w.inFlight < writeCoalesceMaxInFlight &&
++		(len(w.pending) >= writeCoalesceMaxBatchReqs || w.pendingBytes >= writeCoalesceMaxBatchBytes) {
++		batch := w.popPendingLocked()
++		if len(batch) > 0 {
++			w.inFlight++
++			w.mu.Unlock()
++			go w.runLoop(batch)
++		} else {
++			w.mu.Unlock()
++		}
++	} else {
++		w.mu.Unlock()
++	}
++
++	select {
++	case res := <-entry.done:
++		return res.results, res.raftIndex, res.err
++	case <-ctx.Done():
++		w.mu.Lock()
++		if !entry.dispatched {
++			entry.canceled = true
++			w.mu.Unlock()
++			return nil, 0, ctx.Err()
++		}
++		w.mu.Unlock()
++		return nil, 0, ctx.Err()
++	}
++}
++
++func (w *writeCoalescer) runLoop(batch []*writeEntry) {
++	for {
++		w.applyBatch(batch)
++
++		w.mu.Lock()
++		batch = w.nextBatchLocked()
++		if len(batch) == 0 {
++			w.inFlight--
++			w.mu.Unlock()
++			return
++		}
++		w.mu.Unlock()
++	}
++}
++
++// nextBatchLocked returns the next batch to dispatch while holding w.mu, or nil
++// if the caller should decrement inFlight and stop.
++func (w *writeCoalescer) nextBatchLocked() []*writeEntry {
++	if w.closed {
++		return nil
++	}
++	// Trim leading canceled entries before checking thresholds.
++	start := 0
++	for start < len(w.pending) && w.pending[start].canceled {
++		w.pendingBytes -= w.pending[start].estBytes
++		start++
++	}
++	if start > 0 {
++		w.pending = w.pending[start:]
++	}
++	if len(w.pending) == 0 {
++		w.pending = nil
++		w.pendingBytes = 0
++		return nil
++	}
++	// When another batch is already in flight, keep steady-state concurrency at
++	// 1 in-flight batch unless pending has already filled a full batch.
++	if w.inFlight > 1 && len(w.pending) < writeCoalesceMaxBatchReqs && w.pendingBytes < writeCoalesceMaxBatchBytes {
++		return nil
++	}
++	return w.popPendingLocked()
++}
++
++// popPendingLocked pops up to writeCoalesceMaxBatchReqs / writeCoalesceMaxBatchBytes
++// non-canceled entries from w.pending while holding w.mu, marking them dispatched.
++func (w *writeCoalescer) popPendingLocked() []*writeEntry {
++	if len(w.pending) == 0 {
++		return nil
++	}
++	batch := make([]*writeEntry, 0, min(len(w.pending), writeCoalesceMaxBatchReqs))
++	batchBytes := 0
++	consumed := 0
++	for consumed < len(w.pending) {
++		e := w.pending[consumed]
++		if e.canceled {
++			w.pendingBytes -= e.estBytes
++			consumed++
++			continue
++		}
++		if len(batch) > 0 && (len(batch) >= writeCoalesceMaxBatchReqs || batchBytes+e.estBytes > writeCoalesceMaxBatchBytes) {
++			break
++		}
++		e.dispatched = true
++		batch = append(batch, e)
++		batchBytes += e.estBytes
++		w.pendingBytes -= e.estBytes
++		consumed++
++	}
++	if consumed == len(w.pending) {
++		w.pending = nil
++		w.pendingBytes = 0
++	} else {
++		// Copy remaining entries to avoid retaining old backing array references.
++		rem := len(w.pending) - consumed
++		copy(w.pending, w.pending[consumed:])
++		for i := rem; i < len(w.pending); i++ {
++			w.pending[i] = nil
++		}
++		w.pending = w.pending[:rem]
++	}
++	return batch
++}
++
++func (w *writeCoalescer) applyBatch(batch []*writeEntry) {
++	if len(batch) == 0 {
++		return
++	}
++	s := w.store
++
++	stats.Add(numWriteCoalesceBatches, 1)
++	stats.Add(numWriteCoalesceRequests, int64(len(batch)))
++
++	// Single-request fast path: emit standard COMMAND_TYPE_EXECUTE with zero
++	// batch-framing overhead.
++	if len(batch) == 1 {
++		res, idx, err := s.execute(batch[0].req)
++		batch[0].done <- writeResult{results: res, raftIndex: idx, err: err}
++		return
++	}
++
++	reqs := make([]*proto.ExecuteRequest, len(batch))
++	for i, e := range batch {
++		reqs[i] = e.req
++	}
++
++	b, compressed, err := s.tryCompressExecuteBatch(reqs)
++	if err != nil {
++		for _, e := range batch {
++			e.done <- writeResult{err: err}
++		}
++		return
++	}
++
++	c := &proto.Command{
++		Type:       proto.Command_COMMAND_TYPE_EXECUTE_BATCH,
++		SubCommand: b,
++		Compressed: compressed,
++	}
++	b, err = command.Marshal(c)
++	if err != nil {
++		for _, e := range batch {
++			e.done <- writeResult{err: err}
++		}
++		return
++	}
++
++	af := s.raft.Apply(b, s.ApplyTimeout)
++	if af.Error() != nil {
++		applyErr := af.Error()
++		if applyErr == raft.ErrNotLeader {
++			applyErr = ErrNotLeader
++		}
++		for _, e := range batch {
++			e.done <- writeResult{err: applyErr}
++		}
++		return
++	}
++
++	resps := af.Response().([]*fsmExecuteQueryResponse)
++	idx := af.Index()
++	for i, e := range batch {
++		r := resps[i]
++		e.done <- writeResult{results: r.results, raftIndex: idx, err: r.error}
++	}
++}
++
++func estimateExecuteRequestBytes(ex *proto.ExecuteRequest) int {
++	if ex == nil || ex.Request == nil {
++		return 16
++	}
++	n := 32
++	for _, stmt := range ex.Request.Statements {
++		if stmt == nil {
++			continue
++		}
++		n += len(stmt.Sql) + 16
++		for _, p := range stmt.Parameters {
++			switch v := p.GetValue().(type) {
++			case *proto.Parameter_S:
++				n += len(v.S) + 4
++			case *proto.Parameter_Y:
++				n += len(v.Y) + 4
++			default:
++				n += 12
++			}
++		}
++	}
++	return n
++}
+--- /dev/null
++++ b/store/write_coalescer_test.go
+@@ -0,0 +1,386 @@
++package store
++
++import (
++	"context"
++	"expvar"
++	"fmt"
++	"sync"
++	"testing"
++	"time"
++
++	"github.com/rqlite/rqlite/v10/command/proto"
++)
++
++func Test_WriteCoalescer_ConcurrentWrites_3Node(t *testing.T) {
++	s0, ln0 := mustNewStore(t)
++	defer ln0.Close()
++	if err := s0.Open(); err != nil {
++		t.Fatalf("failed to open s0: %s", err)
++	}
++	defer s0.Close(true)
++	if err := s0.Bootstrap(NewServer(s0.ID(), s0.Addr(), true)); err != nil {
++		t.Fatalf("failed to bootstrap s0: %s", err)
++	}
++	if _, err := s0.WaitForLeader(10 * time.Second); err != nil {
++		t.Fatalf("s0 wait for leader: %s", err)
++	}
++
++	s1, ln1 := mustNewStore(t)
++	defer ln1.Close()
++	if err := s1.Open(); err != nil {
++		t.Fatalf("failed to open s1: %s", err)
++	}
++	defer s1.Close(true)
++	if err := s0.Join(joinRequest(s1.ID(), s1.Addr(), true)); err != nil {
++		t.Fatalf("failed to join s1: %s", err)
++	}
++	if _, err := s1.WaitForLeader(10 * time.Second); err != nil {
++		t.Fatalf("s1 wait for leader: %s", err)
++	}
++
++	s2, ln2 := mustNewStore(t)
++	defer ln2.Close()
++	if err := s2.Open(); err != nil {
++		t.Fatalf("failed to open s2: %s", err)
++	}
++	defer s2.Close(true)
++	if err := s0.Join(joinRequest(s2.ID(), s2.Addr(), true)); err != nil {
++		t.Fatalf("failed to join s2: %s", err)
++	}
++	if _, err := s2.WaitForLeader(10 * time.Second); err != nil {
++		t.Fatalf("s2 wait for leader: %s", err)
++	}
++
++	_, _, err := s0.Execute(context.Background(), executeRequestFromString(
++		"CREATE TABLE items (id INTEGER PRIMARY KEY AUTOINCREMENT, worker INT, seq INT)", false, false))
++	if err != nil {
++		t.Fatalf("create table failed: %s", err)
++	}
++
++	batchesBefore := stats.Get(numWriteCoalesceBatches).(*expvar.Int).Value()
++	reqsBefore := stats.Get(numWriteCoalesceRequests).(*expvar.Int).Value()
++
++	const workers = 32
++	const perWorker = 10
++	const total = workers * perWorker
++
++	var (
++		wg        sync.WaitGroup
++		mu        sync.Mutex
++		seenIDs   = make(map[int64]bool, total)
++		maxIdx    uint64
++		firstErr  error
++	)
++
++	wg.Add(workers)
++	for w := 0; w < workers; w++ {
++		go func(workerID int) {
++			defer wg.Done()
++			for seq := 0; seq < perWorker; seq++ {
++				er := executeRequestFromString(
++					fmt.Sprintf("INSERT INTO items(worker, seq) VALUES(%d, %d)", workerID, seq),
++					false, true)
++				res, idx, err := s0.Execute(context.Background(), er)
++				mu.Lock()
++				if err != nil && firstErr == nil {
++					firstErr = fmt.Errorf("worker %d seq %d err: %w", workerID, seq, err)
++				} else if err == nil {
++					if idx == 0 && firstErr == nil {
++						firstErr = fmt.Errorf("worker %d seq %d got raftIndex=0", workerID, seq)
++					}
++					if idx > maxIdx {
++						maxIdx = idx
++					}
++					if len(res) != 1 || res[0].GetE() == nil {
++						if firstErr == nil {
++							firstErr = fmt.Errorf("worker %d seq %d unexpected res: %v", workerID, seq, res)
++						}
++					} else {
++						e := res[0].GetE()
++						if e.RowsAffected != 1 && firstErr == nil {
++							firstErr = fmt.Errorf("worker %d seq %d rows_affected=%d", workerID, seq, e.RowsAffected)
++						}
++						if seenIDs[e.LastInsertId] && firstErr == nil {
++							firstErr = fmt.Errorf("duplicate last_insert_id %d", e.LastInsertId)
++						}
++						seenIDs[e.LastInsertId] = true
++					}
++				}
++				mu.Unlock()
++			}
++		}(w)
++	}
++	wg.Wait()
++
++	if firstErr != nil {
++		t.Fatalf("concurrent write error: %v", firstErr)
++	}
++	if len(seenIDs) != total {
++		t.Fatalf("expected %d unique last_insert_ids, got %d", total, len(seenIDs))
++	}
++
++	batches := stats.Get(numWriteCoalesceBatches).(*expvar.Int).Value() - batchesBefore
++	reqs := stats.Get(numWriteCoalesceRequests).(*expvar.Int).Value() - reqsBefore
++	if reqs != total {
++		t.Fatalf("expected %d coalesced requests, got %d", total, reqs)
++	}
++	if batches >= reqs {
++		t.Fatalf("expected write coalescing to reduce Raft entries (batches=%d, reqs=%d)", batches, reqs)
++	}
++	t.Logf("3-node write coalescing: %d requests committed in %d Raft batches (avg %.2f reqs/batch)",
++		reqs, batches, float64(reqs)/float64(batches))
++
++	// Wait for all 3 nodes to apply maxIdx and verify identical row counts.
++	for name, node := range map[string]*Store{"leader": s0, "follower1": s1, "follower2": s2} {
++		select {
++		case <-node.fsmTarget.Subscribe(maxIdx):
++		case <-time.After(10 * time.Second):
++			t.Fatalf("%s timed out waiting for fsmIndex %d (current %d)", name, maxIdx, node.fsmIdx.Load())
++		}
++		qr := queryRequestFromString("SELECT COUNT(*) FROM items", false, false, false)
++		qr.Level = proto.ConsistencyLevel_NONE
++		rows, _, _, err := node.Query(context.Background(), qr)
++		if err != nil {
++			t.Fatalf("%s query failed: %s", name, err)
++		}
++		if got := rows[0].Values[0].Parameters[0].GetI(); got != total {
++			t.Fatalf("%s row count mismatch: want %d, got %d", name, total, got)
++		}
++	}
++}
++
++func Test_WriteCoalescer_TransactionErrorIsolationAndFallback(t *testing.T) {
++	s, ln := mustNewStore(t)
++	defer ln.Close()
++	if err := s.Open(); err != nil {
++		t.Fatalf("failed to open store: %s", err)
++	}
++	defer s.Close(true)
++	if err := s.Bootstrap(NewServer(s.ID(), s.Addr(), true)); err != nil {
++		t.Fatalf("failed to bootstrap store: %s", err)
++	}
++	if _, err := s.WaitForLeader(10 * time.Second); err != nil {
++		t.Fatalf("wait for leader: %s", err)
++	}
++
++	_, _, err := s.Execute(context.Background(), executeRequestFromStrings([]string{
++		"CREATE TABLE kv (k INT PRIMARY KEY, v TEXT)",
++		"CREATE TABLE strict_kv (k INT PRIMARY KEY ON CONFLICT ROLLBACK, v TEXT)",
++		"INSERT INTO kv VALUES (0, 'seed')",
++		"INSERT INTO strict_kv VALUES (0, 'seed')",
++	}, false, true))
++	if err != nil {
++		t.Fatalf("setup failed: %s", err)
++	}
++
++	const nGood = 20
++	const nBadTx = 10
++	const nFallback = 10
++
++	var wg sync.WaitGroup
++	errCh := make(chan error, nGood+nBadTx+nFallback)
++
++	// Good concurrent tx writes (keys 1..20).
++	for i := 1; i <= nGood; i++ {
++		wg.Add(1)
++		go func(id int) {
++			defer wg.Done()
++			er := executeRequestFromString(fmt.Sprintf("INSERT INTO kv VALUES (%d, 'good')", id), false, true)
++			res, _, err := s.Execute(context.Background(), er)
++			if err != nil {
++				errCh <- fmt.Errorf("good %d err: %w", id, err)
++				return
++			}
++			if res[0].GetE().GetError() != "" {
++				errCh <- fmt.Errorf("good %d sql err: %s", id, res[0].GetE().GetError())
++			}
++		}(i)
++	}
++
++	// Failing tx writes: stmt 1 inserts key 1000+i, stmt 2 collides with key 0 -> MUST rollback stmt 1 only!
++	for i := 1; i <= nBadTx; i++ {
++		wg.Add(1)
++		go func(id int) {
++			defer wg.Done()
++			er := executeRequestFromStrings([]string{
++				fmt.Sprintf("INSERT INTO kv VALUES (%d, 'rolled_back')", 1000+id),
++				"INSERT INTO kv VALUES (0, 'dup')",
++			}, false, true)
++			res, _, err := s.Execute(context.Background(), er)
++			if err != nil {
++				errCh <- fmt.Errorf("badTx %d err: %w", id, err)
++				return
++			}
++			if len(res) != 2 || res[1].GetE().GetError() == "" {
++				errCh <- fmt.Errorf("badTx %d expected error on stmt 2, got %v", id, res)
++			}
++		}(i)
++	}
++
++	// Fallback writes: explicit BEGIN/COMMIT, PRAGMA, and hidden ON CONFLICT ROLLBACK.
++	for i := 1; i <= nFallback; i++ {
++		wg.Add(1)
++		go func(id int) {
++			defer wg.Done()
++			var er *proto.ExecuteRequest
++			switch id % 3 {
++			case 0:
++				er = executeRequestFromStrings([]string{
++					"BEGIN",
++					fmt.Sprintf("INSERT INTO kv VALUES (%d, 'explicit_tx')", 2000+id),
++					"COMMIT",
++				}, false, false)
++			case 1:
++				er = executeRequestFromString("INSERT INTO strict_kv VALUES (0, 'conflict_rollback')", false, true)
++			case 2:
++				er = executeRequestFromString("PRAGMA cache_size", false, false)
++			}
++			if _, _, err := s.Execute(context.Background(), er); err != nil {
++				errCh <- fmt.Errorf("fallback %d err: %w", id, err)
++			}
++		}(i)
++	}
++
++	wg.Wait()
++	close(errCh)
++	for e := range errCh {
++		t.Fatal(e)
++	}
++
++	// Verify all 20 good rows + 3 explicit_tx rows (id=3,6,9) + 1 seed row = 24 rows,
++	// and ZERO rolled-back rows (1001..1010)!
++	qr := queryRequestFromString("SELECT COUNT(*) FROM kv WHERE k >= 1000 AND k < 2000", false, false, false)
++	rows, _, _, err := s.Query(context.Background(), qr)
++	if err != nil {
++		t.Fatalf("query rolled back failed: %s", err)
++	}
++	if got := rows[0].Values[0].Parameters[0].GetI(); got != 0 {
++		t.Fatalf("expected 0 rolled-back rows, got %d", got)
++	}
++
++	qr2 := queryRequestFromString("SELECT COUNT(*) FROM kv WHERE k >= 1 AND k <= 20", false, false, false)
++	rows2, _, _, err := s.Query(context.Background(), qr2)
++	if err != nil {
++		t.Fatalf("query good failed: %s", err)
++	}
++	if got := rows2[0].Values[0].Parameters[0].GetI(); got != nGood {
++		t.Fatalf("expected %d good rows preserved, got %d", nGood, got)
++	}
++}
++
++func Test_WriteCoalescer_PreSubmitCancel(t *testing.T) {
++	s, ln := mustNewStore(t)
++	defer ln.Close()
++	if err := s.Open(); err != nil {
++		t.Fatalf("failed to open store: %s", err)
++	}
++	defer s.Close(true)
++	if err := s.Bootstrap(NewServer(s.ID(), s.Addr(), true)); err != nil {
++		t.Fatalf("failed to bootstrap store: %s", err)
++	}
++	if _, err := s.WaitForLeader(10 * time.Second); err != nil {
++		t.Fatalf("wait for leader: %s", err)
++	}
++
++	_, _, err := s.Execute(context.Background(), executeRequestFromString("CREATE TABLE ctest (id INT)", false, false))
++	if err != nil {
++		t.Fatalf("create table: %s", err)
++	}
++
++	// Hold the coalescer's inFlight slot artificially so a queued request sits in pending,
++	// then cancel its context before dispatch!
++	wc := s.writeCoalescer
++	wc.mu.Lock()
++	wc.inFlight = 1
++	wc.mu.Unlock()
++
++	ctx, cancel := context.WithCancel(context.Background())
++	doneCh := make(chan error, 1)
++	go func() {
++		_, _, err := wc.Submit(ctx, executeRequestFromString("INSERT INTO ctest VALUES (999)", false, false))
++		doneCh <- err
++	}()
++
++	// Wait until the entry is queued in pending.
++	deadline := time.Now().Add(2 * time.Second)
++	for {
++		wc.mu.Lock()
++		n := len(wc.pending)
++		wc.mu.Unlock()
++		if n == 1 {
++			break
++		}
++		if time.Now().After(deadline) {
++			t.Fatal("timed out waiting for entry to enqueue")
++		}
++		time.Sleep(time.Millisecond)
++	}
++
++	cancel()
++	select {
++	case err := <-doneCh:
++		if err != context.Canceled {
++			t.Fatalf("expected context.Canceled, got %v", err)
++		}
++	case <-time.After(2 * time.Second):
++		t.Fatal("timed out waiting for canceled Submit")
++	}
++
++	// Drain pending via nextBatchLocked and release inFlight; canceled entry must be skipped.
++	wc.mu.Lock()
++	next := wc.nextBatchLocked()
++	wc.inFlight = 0
++	wc.mu.Unlock()
++	if len(next) != 0 {
++		t.Fatalf("expected 0 dispatched entries after cancel, got %d", len(next))
++	}
++
++	qr := queryRequestFromString("SELECT COUNT(*) FROM ctest", false, false, false)
++	rows, _, _, err := s.Query(context.Background(), qr)
++	if err != nil {
++		t.Fatalf("query failed: %s", err)
++	}
++	if got := rows[0].Values[0].Parameters[0].GetI(); got != 0 {
++		t.Fatalf("canceled write was unexpectedly applied (count=%d)", got)
++	}
++}
++
++func Test_WriteCoalescer_LeadershipLoss(t *testing.T) {
++	s0, ln0 := mustNewStore(t)
++	defer ln0.Close()
++	if err := s0.Open(); err != nil {
++		t.Fatalf("open s0: %s", err)
++	}
++	defer s0.Close(true)
++	if err := s0.Bootstrap(NewServer(s0.ID(), s0.Addr(), true)); err != nil {
++		t.Fatalf("bootstrap s0: %s", err)
++	}
++	if _, err := s0.WaitForLeader(10 * time.Second); err != nil {
++		t.Fatalf("s0 leader: %s", err)
++	}
++
++	s1, ln1 := mustNewStore(t)
++	defer ln1.Close()
++	if err := s1.Open(); err != nil {
++		t.Fatalf("open s1: %s", err)
++	}
++	defer s1.Close(true)
++	if err := s0.Join(joinRequest(s1.ID(), s1.Addr(), true)); err != nil {
++		t.Fatalf("join s1: %s", err)
++	}
++	if _, err := s1.WaitForLeader(10 * time.Second); err != nil {
++		t.Fatalf("s1 leader: %s", err)
++	}
++
++	// Executing on follower s1 must return ErrNotLeader cleanly.
++	_, _, err := s1.Execute(context.Background(), executeRequestFromString("CREATE TABLE t (id INT)", false, false))
++	if err != ErrNotLeader {
++		t.Fatalf("expected ErrNotLeader on follower, got %v", err)
++	}
++
++	// Direct submission through follower's coalescer must also propagate ErrNotLeader.
++	_, _, err = s1.writeCoalescer.Submit(context.Background(), executeRequestFromString("CREATE TABLE t (id INT)", false, false))
++	if err != ErrNotLeader {
++		t.Fatalf("expected ErrNotLeader from follower coalescer, got %v", err)
++	}
++}

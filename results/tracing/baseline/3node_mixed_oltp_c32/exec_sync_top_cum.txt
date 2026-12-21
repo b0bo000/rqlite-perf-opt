@@ -1,0 +1,41 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 327.18s, 100% of 327.22s total
+Dropped 173 nodes (cum <= 1.64s)
+Showing top 35 nodes out of 53
+      flat  flat%   sum%        cum   cum%
+   288.30s 88.11% 88.11%    288.30s 88.11%  runtime.selectgo
+         0     0% 88.11%    147.40s 45.05%  net/http.(*conn).serve
+         0     0% 88.11%    147.36s 45.03%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0% 88.11%    147.36s 45.03%  net/http.serverHandler.ServeHTTP
+         0     0% 88.11%     97.52s 29.80%  github.com/hashicorp/raft.(*deferError).Error
+         0     0% 88.11%     74.29s 22.70%  github.com/rqlite/rqlite/v10/http.(*Service).execute
+         0     0% 88.11%     74.29s 22.70%  github.com/rqlite/rqlite/v10/http.(*Service).handleExecute
+         0     0% 88.11%     74.29s 22.70%  github.com/rqlite/rqlite/v10/proxy.(*Proxy).Execute
+         0     0% 88.11%     74.29s 22.70%  github.com/rqlite/rqlite/v10/store.(*Store).Execute
+         0     0% 88.11%     74.29s 22.70%  github.com/rqlite/rqlite/v10/store.(*Store).execute
+         0     0% 88.11%     73.07s 22.33%  github.com/rqlite/rqlite/v10/http.(*Service).handleQuery
+         0     0% 88.11%     73.07s 22.33%  github.com/rqlite/rqlite/v10/proxy.(*Proxy).Query
+         0     0% 88.11%     73.07s 22.33%  github.com/rqlite/rqlite/v10/store.(*Store).Query
+         0     0% 88.11%     71.47s 21.84%  github.com/rqlite/rqlite/v10/store.(*Store).waitForLinearizableRead
+         0     0% 88.11%     52.55s 16.06%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0% 88.11%     24.78s  7.57%  github.com/rqlite/rqlite/v10/store.(*Store).VerifyLeader
+    22.88s  6.99% 95.10%     22.88s  6.99%  runtime.chanrecv1
+         0     0% 95.10%     16.04s  4.90%  database/sql.(*DB).connectionOpener
+         0     0% 95.10%     15.99s  4.89%  github.com/rqlite/rqlite/v10/tcp.(*listener).Accept
+    15.99s  4.89%   100%     15.99s  4.89%  runtime.chanrecv2
+         0     0%   100%     15.05s  4.60%  runtime.(*wakeableSleep).sleep
+         0     0%   100%     13.34s  4.08%  github.com/hashicorp/raft.(*Raft).replicate
+         0     0%   100%     13.34s  4.08%  github.com/hashicorp/raft.(*Raft).startStopReplication.func1
+         0     0%   100%     13.29s  4.06%  github.com/hashicorp/raft.(*Raft).heartbeat
+         0     0%   100%     13.29s  4.06%  github.com/hashicorp/raft.(*Raft).replicate.func1
+         0     0%   100%     13.24s  4.05%  github.com/hashicorp/raft.(*Raft).pipelineDecode
+         0     0%   100%     13.24s  4.05%  github.com/hashicorp/raft.(*Raft).pipelineReplicate.func2
+         0     0%   100%     13.21s  4.04%  github.com/hashicorp/raft.(*Raft).pipelineReplicate
+         0     0%   100%      8.04s  2.46%  github.com/rqlite/rqlite/v10/store.(*NodeTransport).consume.func1
+         0     0%   100%      8.04s  2.46%  github.com/hashicorp/raft.(*NetworkTransport).listen
+         0     0%   100%      8.04s  2.46%  github.com/rqlite/rqlite/v10/snapshot.(*Store).reapLoop
+         0     0%   100%      8.04s  2.46%  sync.(*WaitGroup).Go.func1
+         0     0%   100%      8.04s  2.46%  runtime.traceStartReadCPU.func1
+         0     0%   100%         8s  2.45%  github.com/rqlite/rqlite/v10/store.(*Store).observe.func1
+         0     0%   100%         8s  2.44%  github.com/rqlite/rqlite/v10/store.(*Store).runWALSnapshotting.func1

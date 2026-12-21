@@ -1,0 +1,39 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: cpu
+Time: 2026-12-20 01:48:05 CST
+Duration: 8s, Total samples = 89.95s (1124.33%)
+Showing nodes accounting for 59.26s, 65.88% of 89.95s total
+Dropped 1035 nodes (cum <= 0.45s)
+Showing top 30 nodes out of 189
+      flat  flat%   sum%        cum   cum%
+     0.05s 0.056% 0.056%     35.88s 39.89%  net/http.(*conn).serve
+     0.25s  0.28%  0.33%     28.70s 31.91%  runtime.systemstack
+     0.01s 0.011%  0.34%     25.64s 28.50%  net/http.serverHandler.ServeHTTP
+     0.02s 0.022%  0.37%     25.63s 28.49%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+     0.11s  0.12%  0.49%     24.59s 27.34%  github.com/rqlite/rqlite/v10/http.(*Service).handleQuery
+    20.87s 23.20% 23.69%     20.93s 23.27%  runtime.osyield.func1
+     0.03s 0.033% 23.72%     19.89s 22.11%  runtime.mcall
+     0.11s  0.12% 23.85%     19.68s 21.88%  runtime.schedule
+     0.09s   0.1% 23.95%     19.32s 21.48%  runtime.findRunnable
+    17.84s 19.83% 43.78%     18.72s 20.81%  runtime.cgocall
+     0.31s  0.34% 44.12%     18.04s 20.06%  runtime.lock2
+         0     0% 44.12%     18.04s 20.06%  runtime.lockWithRank (inline)
+     0.01s 0.011% 44.14%        18s 20.01%  runtime.lock (partial-inline)
+     0.03s 0.033% 44.17%     16.96s 18.85%  github.com/rqlite/rqlite/v10/proxy.(*Proxy).Query
+     0.06s 0.067% 44.24%     16.91s 18.80%  github.com/rqlite/rqlite/v10/store.(*Store).Query
+     0.03s 0.033% 44.27%     15.85s 17.62%  github.com/rqlite/rqlite/v10/db.(*SwappableDB).QueryWithContext
+     0.03s 0.033% 44.30%     15.80s 17.57%  github.com/rqlite/rqlite/v10/db.(*DB).QueryWithContext
+     0.02s 0.022% 44.32%     15.62s 17.37%  runtime.park_m
+    15.41s 17.13% 61.46%     15.41s 17.13%  runtime.semasleep
+     0.10s  0.11% 61.57%     15.11s 16.80%  github.com/rqlite/rqlite/v10/db.(*Conn).Query
+         0     0% 61.57%     14.96s 16.63%  runtime.gcBgMarkWorker.func2
+     0.10s  0.11% 61.68%     14.96s 16.63%  runtime.gcDrain
+     0.09s   0.1% 61.78%     14.94s 16.61%  github.com/rqlite/rqlite/v10/db.(*Conn).queryStmt
+     3.41s  3.79% 65.57%     14.64s 16.28%  runtime.preemptM
+         0     0% 65.57%     14.07s 15.64%  runtime.preemptone
+     0.03s 0.033% 65.60%     14.01s 15.58%  runtime.(*gcControllerState).enlistWorker
+     0.01s 0.011% 65.61%     13.33s 14.82%  runtime.osyield (inline)
+         0     0% 65.61%     12.24s 13.61%  runtime.gcDrainMarkWorkerDedicated (inline)
+     0.19s  0.21% 65.83%     12.05s 13.40%  runtime.stealWork
+     0.05s 0.056% 65.88%     11.67s 12.97%  runtime.runqsteal

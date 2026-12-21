@@ -1,0 +1,31 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 111846.62us, 90.23% of 123955.47us total
+Dropped 389 nodes (cum <= 619.78us)
+Showing top 25 nodes out of 39
+      flat  flat%   sum%        cum   cum%
+47269.39us 38.13% 38.13% 47269.39us 38.13%  runtime.selectnbrecv
+31603.61us 25.50% 63.63% 31603.61us 25.50%  runtime.chansend1
+22780.61us 18.38% 82.01% 22959.59us 18.52%  runtime.selectgo
+ 6058.23us  4.89% 86.90%  6058.23us  4.89%  runtime.selectnbsend
+ 2631.48us  2.12% 89.02%  2631.48us  2.12%  runtime.systemstack_switch
+  801.89us  0.65% 89.67%   801.89us  0.65%  sync.(*Mutex).Unlock
+  335.32us  0.27% 89.94%  1755.78us  1.42%  runtime.gcMarkDone
+  271.91us  0.22% 90.16%   747.49us   0.6%  sync.(*Pool).Put
+   56.47us 0.046% 90.20%   660.98us  0.53%  internal/poll.(*FD).execIO
+   27.58us 0.022% 90.22%  1564.94us  1.26%  runtime.mallocgc
+    4.51us 0.0036% 90.23% 31836.70us 25.68%  github.com/hashicorp/raft.(*Raft).runFSM.func1
+    3.89us 0.0031% 90.23%   842.67us  0.68%  runtime.mallocgcSmallNoscan
+    1.72us 0.0014% 90.23%   978.64us  0.79%  runtime.makeslice
+         0     0% 90.23%  2744.16us  2.21%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0% 90.23%   602.99us  0.49%  github.com/hashicorp/raft.(*Raft).Apply
+         0     0% 90.23%   602.99us  0.49%  github.com/hashicorp/raft.(*Raft).ApplyLog
+         0     0% 90.23%  8843.23us  7.13%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0% 90.23% 63745.40us 51.43%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 90.23%  2249.76us  1.81%  github.com/hashicorp/raft.(*Raft).processLogs
+         0     0% 90.23%  2249.76us  1.81%  github.com/hashicorp/raft.(*Raft).processLogs.func1
+         0     0% 90.23% 63862.70us 51.52%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 90.23% 32050.87us 25.86%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0% 90.23% 31465.13us 25.38%  github.com/hashicorp/raft.(*Raft).runFSM.func1.1
+         0     0% 90.23% 31836.70us 25.68%  github.com/hashicorp/raft.(*Raft).runFSM.func2
+         0     0% 90.23% 63810.93us 51.48%  github.com/hashicorp/raft.(*Raft).runLeader

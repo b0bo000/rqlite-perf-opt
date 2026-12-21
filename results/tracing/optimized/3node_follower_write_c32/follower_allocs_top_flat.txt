@@ -1,0 +1,33 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: alloc_space
+Time: 2026-12-20 01:48:38 CST
+Showing nodes accounting for 136.92MB, 75.82% of 180.60MB total
+Dropped 123 nodes (cum <= 0.90MB)
+Showing top 25 nodes out of 251
+      flat  flat%   sum%        cum   cum%
+      34MB 18.83% 18.83%    58.51MB 32.40%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand
+   10.50MB  5.81% 24.64%    51.79MB 28.68%  github.com/hashicorp/raft.(*Raft).appendEntries
+   10.08MB  5.58% 30.22%    12.09MB  6.69%  go.etcd.io/bbolt.(*DB).allocate
+      10MB  5.54% 35.76%       10MB  5.54%  reflect.unsafe_New
+    9.15MB  5.07% 40.83%     9.15MB  5.07%  go.etcd.io/bbolt.(*node).put
+    6.05MB  3.35% 44.18%     6.05MB  3.35%  bytes.growSlice
+    5.50MB  3.05% 47.22%     5.50MB  3.05%  github.com/hashicorp/go-metrics.(*Metrics).allowMetric
+    4.54MB  2.51% 49.74%     4.54MB  2.51%  bytes.Clone
+    4.53MB  2.51% 52.25%     4.53MB  2.51%  go.etcd.io/bbolt/internal/common.ReadInodeFromPage
+    4.52MB  2.50% 54.75%     4.52MB  2.50%  go.etcd.io/bbolt.(*Tx).writeMeta
+    4.01MB  2.22% 56.97%     4.01MB  2.22%  runtime.mallocgc
+    3.50MB  1.94% 58.91%     3.50MB  1.94%  github.com/rqlite/rqlite/v10/db.parametersToValues
+    3.09MB  1.71% 60.62%     3.09MB  1.71%  github.com/klauspost/compress/flate.(*dictDecoder).init
+       3MB  1.66% 62.28%       16MB  8.86%  github.com/hashicorp/raft.(*Raft).processHeartbeat
+    2.66MB  1.47% 63.75%     2.66MB  1.47%  os.init.func1
+    2.51MB  1.39% 65.14%     4.01MB  2.22%  encoding/json/v2.makeStringArshaler.func2
+    2.50MB  1.39% 66.53%     2.50MB  1.39%  google.golang.org/protobuf/internal/impl.consumeBytesNoZero
+    2.50MB  1.39% 67.92%     2.50MB  1.39%  github.com/hashicorp/go-msgpack/v2/codec.decByteSlice
+    2.31MB  1.28% 69.20%     2.31MB  1.28%  runtime/pprof.StartCPUProfile
+    2.31MB  1.28% 70.48%     2.31MB  1.28%  runtime/trace.(*traceMultiplexer).startLocked
+       2MB  1.11% 71.59%        2MB  1.11%  github.com/rqlite/go-sqlite3.(*SQLiteConn).prepare
+       2MB  1.11% 72.69%     6.53MB  3.62%  go.etcd.io/bbolt.(*Bucket).node
+       2MB  1.11% 73.80%        2MB  1.11%  google.golang.org/protobuf/internal/impl.pointer.AppendPointerSlice
+       2MB  1.11% 74.91%        2MB  1.11%  github.com/rqlite/rqlite/v10/cluster.readResponse
+    1.64MB  0.91% 75.82%     1.64MB  0.91%  bufio.NewReaderSize

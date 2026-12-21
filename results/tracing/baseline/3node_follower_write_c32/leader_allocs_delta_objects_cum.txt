@@ -1,0 +1,38 @@
+﻿File: rqlited-baseline.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-baseline.exe2026-12-20 00:12:15.9221299 +0800 CST
+Type: alloc_objects
+Time: 2026-12-20 00:34:21 CST
+Showing nodes accounting for 32768, 19.57% of 167469 total
+Dropped 34 nodes (cum <= 837)
+Showing top 30 nodes out of 120
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%     122334 73.05%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0%     0%      62335 37.22%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0%     0%      35011 20.91%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0%     0%      35011 20.91%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0%     0%      35011 20.91%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0%     0%      35011 20.91%  github.com/hashicorp/raft.(*Raft).run
+         0     0%     0%      35011 20.91%  github.com/hashicorp/raft.(*Raft).runLeader
+         0     0%     0%      35011 20.91%  github.com/rqlite/raft-boltdb/v2.(*BoltStore).StoreLogs
+         0     0%     0%      32776 19.57%  github.com/hashicorp/raft.(*Raft).runFSM.func4 (inline)
+         0     0%     0%      32776 19.57%  github.com/rqlite/rqlite/v10/store.(*FSM).Snapshot
+         0     0%     0%      32776 19.57%  github.com/rqlite/rqlite/v10/store.(*Store).fsmSnapshot
+         0     0%     0%      32768 19.57%  github.com/rqlite/rqlite/v10/db.(*CheckpointManager).Checkpoint
+         0     0%     0%      32768 19.57%  github.com/rqlite/rqlite/v10/db.(*SwappableDB).Checkpoint
+     32768 19.57% 19.57%      32768 19.57%  github.com/rqlite/rqlite/v10/db/wal.(*CompactingFrameScanner).scan
+         0     0% 19.57%      32768 19.57%  github.com/rqlite/rqlite/v10/db/wal.NewCompactingFrameScanner
+         0     0% 19.57%      29559 17.65%  github.com/hashicorp/raft.(*Raft).runFSM.func1
+         0     0% 19.57%      29559 17.65%  github.com/hashicorp/raft.(*Raft).runFSM.func2 (inline)
+         0     0% 19.57%      29559 17.65%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).Process
+         0     0% 19.57%      29559 17.65%  github.com/rqlite/rqlite/v10/store.(*FSM).Apply
+         0     0% 19.57%      29559 17.65%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply
+         0     0% 19.57%      29559 17.65%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply.func2
+         0     0% 19.57%      24983 14.92%  github.com/rqlite/rqlite/v10/cluster.(*Service).handleConn
+         0     0% 19.57%      24983 14.92%  github.com/rqlite/rqlite/v10/cluster.(*Service).serve.func1
+         0     0% 19.57%      24410 14.58%  google.golang.org/protobuf/internal/impl.(*MessageInfo).unmarshal
+         0     0% 19.57%      24410 14.58%  google.golang.org/protobuf/internal/impl.(*MessageInfo).unmarshalPointer
+         0     0% 19.57%      24410 14.58%  google.golang.org/protobuf/internal/impl.(*MessageInfo).unmarshalPointerEager
+         0     0% 19.57%      24410 14.58%  google.golang.org/protobuf/proto.Unmarshal
+         0     0% 19.57%      24410 14.58%  google.golang.org/protobuf/proto.UnmarshalOptions.unmarshal
+         0     0% 19.57%      21430 12.80%  google.golang.org/protobuf/internal/impl.consumeMessageInfo
+         0     0% 19.57%      21430 12.80%  google.golang.org/protobuf/internal/impl.consumeMessageSliceInfo

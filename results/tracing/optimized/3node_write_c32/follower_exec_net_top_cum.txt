@@ -1,0 +1,12 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 5.14s, 100% of 5.14s total
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      5.14s   100%  bufio.(*Reader).ReadByte
+         0     0%     0%      5.14s   100%  bufio.(*Reader).fill
+         0     0%     0%      5.14s   100%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand
+         0     0%     0%      5.14s   100%  github.com/hashicorp/raft.(*NetworkTransport).handleConn
+         0     0%     0%      5.14s   100%  internal/poll.(*FD).Read
+     5.14s   100%   100%      5.14s   100%  internal/poll.(*FD).execIO
+         0     0%   100%      5.14s   100%  net.(*conn).Read
+         0     0%   100%      5.14s   100%  net.(*netFD).Read

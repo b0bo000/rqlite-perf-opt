@@ -1,0 +1,25 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 57.57ms, 83.37% of 69.05ms total
+Dropped 167 nodes (cum <= 0.35ms)
+      flat  flat%   sum%        cum   cum%
+   54.26ms 78.58% 78.58%    54.26ms 78.58%  runtime.chansend1
+         0     0% 78.58%    54.03ms 78.24%  github.com/rqlite/rqlite/v10/store.(*writeCoalescer).applyBatch
+         0     0% 78.58%    54.03ms 78.24%  github.com/rqlite/rqlite/v10/store.(*writeCoalescer).runLoop
+         0     0% 78.58%     3.29ms  4.77%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+    2.32ms  3.36% 81.94%     2.32ms  3.36%  runtime.selectgo
+         0     0% 81.94%     1.30ms  1.88%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 81.94%     1.30ms  1.88%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 81.94%     1.30ms  1.88%  github.com/hashicorp/raft.(*Raft).runLeader
+         0     0% 81.94%     1.10ms  1.60%  github.com/hashicorp/raft.(*Raft).pipelineReplicate
+         0     0% 81.94%     1.10ms  1.60%  github.com/hashicorp/raft.(*Raft).pipelineSend
+         0     0% 81.94%     1.10ms  1.60%  github.com/hashicorp/raft.(*Raft).replicate
+         0     0% 81.94%     1.10ms  1.60%  github.com/hashicorp/raft.(*Raft).startStopReplication.func1
+         0     0% 81.94%     1.10ms  1.60%  github.com/hashicorp/raft.(*netPipeline).AppendEntries
+         0     0% 81.94%     1.10ms  1.59%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0% 81.94%     0.99ms  1.43%  github.com/hashicorp/raft.asyncNotifyCh
+    0.99ms  1.43% 83.37%     0.99ms  1.43%  runtime.selectnbsend
+         0     0% 83.37%     0.77ms  1.11%  github.com/hashicorp/raft.(*netPipeline).decodeResponses
+         0     0% 83.37%     0.73ms  1.06%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0% 83.37%     0.55ms   0.8%  github.com/hashicorp/raft.(*Raft).runFSM.func2
+         0     0% 83.37%     0.36ms  0.53%  github.com/hashicorp/raft.(*deferError).respond

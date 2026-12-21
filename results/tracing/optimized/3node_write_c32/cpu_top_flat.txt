@@ -1,0 +1,34 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: cpu
+Time: 2026-12-20 01:47:22 CST
+Duration: 8s, Total samples = 5.49s (68.63%)
+Showing nodes accounting for 5.11s, 93.08% of 5.49s total
+Dropped 232 nodes (cum <= 0.03s)
+Showing top 25 nodes out of 142
+      flat  flat%   sum%        cum   cum%
+     4.83s 87.98% 87.98%      4.84s 88.16%  runtime.cgocall
+     0.08s  1.46% 89.44%      0.08s  1.46%  runtime.semasleep
+     0.07s  1.28% 90.71%      0.07s  1.28%  runtime.osyield.func1
+     0.04s  0.73% 91.44%      0.04s  0.73%  runtime.semawakeup
+     0.03s  0.55% 91.99%      0.03s  0.55%  runtime.netpollQueueTimer
+     0.02s  0.36% 92.35%      0.06s  1.09%  runtime.preemptM
+     0.01s  0.18% 92.53%      0.03s  0.55%  github.com/hashicorp/raft.(*Raft).heartbeat
+     0.01s  0.18% 92.71%      0.68s 12.39%  github.com/rqlite/rqlite/v10/db.(*Conn).executeStmt
+     0.01s  0.18% 92.90%      0.05s  0.91%  github.com/rqlite/rqlite/v10/store.(*writeCoalescer).applyBatch
+     0.01s  0.18% 93.08%      0.09s  1.64%  net/http.(*response).finishRequest
+         0     0% 93.08%      0.03s  0.55%  bufio.(*Reader).Peek
+         0     0% 93.08%      0.05s  0.91%  bufio.(*Reader).fill
+         0     0% 93.08%      0.14s  2.55%  bufio.(*Writer).Flush
+         0     0% 93.08%      2.07s 37.70%  database/sql.(*Conn).ExecContext
+         0     0% 93.08%      0.04s  0.73%  database/sql.(*Conn).Raw
+         0     0% 93.08%      2.07s 37.70%  database/sql.(*DB).execDC
+         0     0% 93.08%      2.07s 37.70%  database/sql.(*DB).execDC.func2
+         0     0% 93.08%      2.07s 37.70%  database/sql.ctxDriverExec
+         0     0% 93.08%      2.07s 37.70%  database/sql.withLock
+         0     0% 93.08%      0.03s  0.55%  github.com/hashicorp/go-msgpack/v2/codec.(*Encoder).Encode
+         0     0% 93.08%      0.03s  0.55%  github.com/hashicorp/go-msgpack/v2/codec.(*Encoder).mustEncode
+         0     0% 93.08%      2.49s 45.36%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0% 93.08%      2.49s 45.36%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0% 93.08%      2.49s 45.36%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 93.08%      0.08s  1.46%  github.com/hashicorp/raft.(*Raft).pipelineReplicate

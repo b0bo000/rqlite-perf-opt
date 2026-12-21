@@ -1,0 +1,34 @@
+﻿File: rqlited-baseline.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-baseline.exe2026-12-20 00:12:15.9221299 +0800 CST
+Type: cpu
+Time: 2026-12-20 00:33:56 CST
+Duration: 8s, Total samples = 68.83s (860.34%)
+Showing nodes accounting for 68.32s, 99.26% of 68.83s total
+Dropped 316 nodes (cum <= 0.34s)
+Showing top 25 nodes out of 76
+      flat  flat%   sum%        cum   cum%
+    68.30s 99.23% 99.23%     68.30s 99.23%  runtime.cgocall
+     0.01s 0.015% 99.24%     52.09s 75.68%  database/sql.(*DB).retry
+     0.01s 0.015% 99.26%     54.36s 78.98%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0% 99.26%      1.92s  2.79%  database/sql.(*Conn).Close (inline)
+         0     0% 99.26%      7.20s 10.46%  database/sql.(*Conn).ExecContext
+         0     0% 99.26%      1.92s  2.79%  database/sql.(*Conn).close
+         0     0% 99.26%     52.09s 75.68%  database/sql.(*DB).Conn
+         0     0% 99.26%     52.08s 75.66%  database/sql.(*DB).Conn.func1
+         0     0% 99.26%     52.08s 75.66%  database/sql.(*DB).conn
+         0     0% 99.26%      7.20s 10.46%  database/sql.(*DB).execDC
+         0     0% 99.26%      7.20s 10.46%  database/sql.(*DB).execDC.func2
+         0     0% 99.26%      1.92s  2.79%  database/sql.(*DB).putConn
+         0     0% 99.26%      1.92s  2.79%  database/sql.(*driverConn).Close
+         0     0% 99.26%      1.92s  2.79%  database/sql.(*driverConn).finalClose
+         0     0% 99.26%      1.92s  2.79%  database/sql.(*driverConn).finalClose.func2
+         0     0% 99.26%      1.92s  2.79%  database/sql.(*driverConn).releaseConn (inline)
+         0     0% 99.26%      7.20s 10.46%  database/sql.ctxDriverExec
+         0     0% 99.26%      9.30s 13.51%  database/sql.withLock
+         0     0% 99.26%      6.59s  9.57%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0% 99.26%      6.59s  9.57%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0% 99.26%      6.61s  9.60%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 99.26%      6.61s  9.60%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 99.26%      7.33s 10.65%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0% 99.26%      7.21s 10.48%  github.com/hashicorp/raft.(*Raft).runFSM.func1
+         0     0% 99.26%      7.21s 10.48%  github.com/hashicorp/raft.(*Raft).runFSM.func2 (inline)

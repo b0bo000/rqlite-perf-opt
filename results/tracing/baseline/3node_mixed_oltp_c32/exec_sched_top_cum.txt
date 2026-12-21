@@ -1,0 +1,41 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 122.39ms, 72.36% of 169.14ms total
+Dropped 525 nodes (cum <= 0.85ms)
+Showing top 35 nodes out of 90
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%   111.62ms 65.99%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0%     0%    60.21ms 35.60%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0%     0%    60.03ms 35.49%  github.com/hashicorp/raft.(*Raft).runFSM.func1
+         0     0%     0%    60.03ms 35.49%  github.com/hashicorp/raft.(*Raft).runFSM.func2
+         0     0%     0%    47.15ms 27.88%  github.com/hashicorp/raft.(*Raft).run
+         0     0%     0%    47.04ms 27.81%  github.com/hashicorp/raft.(*Raft).runLeader
+         0     0%     0%    46.95ms 27.76%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0%     0%    40.15ms 23.74%  github.com/rqlite/rqlite/v10/store.(*FSM).Apply
+         0     0%     0%    40.15ms 23.74%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply
+         0     0%     0%    39.54ms 23.38%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply.func1
+   39.48ms 23.34% 23.34%    39.48ms 23.34%  github.com/rqlite/rqlite/v10/internal/rsync.(*ReadyTarget[...]).Signal
+   34.87ms 20.61% 43.95%    34.87ms 20.61%  runtime.chansend1
+         0     0% 43.95%    32.58ms 19.26%  github.com/hashicorp/raft.(*deferError).respond
+         0     0% 43.95%    25.27ms 14.94%  net/http.(*conn).serve
+         0     0% 43.95%    19.88ms 11.75%  github.com/hashicorp/raft.(*Raft).runFSM.func1.1
+   19.65ms 11.62% 55.57%    19.65ms 11.62%  runtime.selectnbsend
+         0     0% 55.57%    19.55ms 11.56%  github.com/hashicorp/raft.asyncNotifyCh
+   17.59ms 10.40% 65.97%    17.59ms 10.40%  runtime.selectgo
+         0     0% 65.97%       17ms 10.05%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0% 65.97%       17ms 10.05%  net/http.serverHandler.ServeHTTP
+         0     0% 65.97%    15.57ms  9.20%  github.com/rqlite/rqlite/v10/http.(*Service).handleQuery
+         0     0% 65.97%    14.32ms  8.47%  github.com/rqlite/rqlite/v10/proxy.(*Proxy).Query
+         0     0% 65.97%    14.32ms  8.47%  github.com/rqlite/rqlite/v10/store.(*Store).Query
+         0     0% 65.97%    13.85ms  8.19%  github.com/rqlite/rqlite/v10/db.(*DB).QueryWithContext
+         0     0% 65.97%    13.85ms  8.19%  github.com/rqlite/rqlite/v10/db.(*SwappableDB).QueryWithContext
+         0     0% 65.97%    11.81ms  6.98%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0% 65.97%    11.20ms  6.62%  github.com/rqlite/rqlite/v10/db.(*Conn).Query
+         0     0% 65.97%    11.20ms  6.62%  github.com/rqlite/rqlite/v10/db.(*Conn).queryStmt
+         0     0% 65.97%    10.98ms  6.49%  database/sql.(*Rows).Next
+         0     0% 65.97%    10.98ms  6.49%  database/sql.(*Rows).Close
+         0     0% 65.97%    10.98ms  6.49%  database/sql.(*Rows).close
+   10.80ms  6.39% 72.36%    10.97ms  6.49%  context.(*cancelCtx).cancel
+         0     0% 72.36%    10.80ms  6.39%  context.WithCancel.func1
+         0     0% 72.36%     9.54ms  5.64%  github.com/hashicorp/raft.(*netPipeline).decodeResponses
+         0     0% 72.36%     8.82ms  5.21%  github.com/hashicorp/raft.(*Raft).verifyLeader

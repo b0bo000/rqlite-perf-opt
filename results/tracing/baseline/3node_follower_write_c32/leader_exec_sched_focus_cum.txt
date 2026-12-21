@@ -1,0 +1,38 @@
+﻿Main binary filename not available.
+Type: delay
+Active filters:
+   focus=rqlite|hashicorp/raft|bbolt|sqlite|database/sql|net/http\.\(\*conn\)\.serv…
+Showing nodes accounting for 110712.45us, 89.32% of 123955.47us total
+Dropped 389 nodes (cum <= 619.78us)
+Showing top 30 nodes out of 39
+      flat  flat%   sum%        cum   cum%
+         0     0%     0% 96494.68us 77.85%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0%     0% 63862.70us 51.52%  github.com/hashicorp/raft.(*Raft).run
+         0     0%     0% 63810.93us 51.48%  github.com/hashicorp/raft.(*Raft).runLeader
+         0     0%     0% 63745.40us 51.43%  github.com/hashicorp/raft.(*Raft).leaderLoop
+47269.39us 38.13% 38.13% 47269.39us 38.13%  runtime.selectnbrecv
+         0     0% 38.13% 32050.87us 25.86%  github.com/hashicorp/raft.(*Raft).runFSM
+    4.51us 0.0036% 38.14% 31836.70us 25.68%  github.com/hashicorp/raft.(*Raft).runFSM.func1
+         0     0% 38.14% 31836.70us 25.68%  github.com/hashicorp/raft.(*Raft).runFSM.func2
+31603.61us 25.50% 63.63% 31603.61us 25.50%  runtime.chansend1
+         0     0% 63.63% 31516.04us 25.43%  github.com/hashicorp/raft.(*deferError).respond
+         0     0% 63.63% 31465.13us 25.38%  github.com/hashicorp/raft.(*Raft).runFSM.func1.1
+22780.61us 18.38% 82.01% 22959.59us 18.52%  runtime.selectgo
+         0     0% 82.01% 14502.43us 11.70%  github.com/hashicorp/raft.(*netPipeline).decodeResponses
+         0     0% 82.01%  8843.23us  7.13%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+ 6058.23us  4.89% 86.90%  6058.23us  4.89%  runtime.selectnbsend
+         0     0% 86.90%  5939.35us  4.79%  github.com/hashicorp/raft.asyncNotifyCh
+         0     0% 86.90%  2744.16us  2.21%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+ 2631.48us  2.12% 89.02%  2631.48us  2.12%  runtime.systemstack_switch
+         0     0% 89.02%  2504.97us  2.02%  github.com/rqlite/raft-boltdb/v2.(*BoltStore).StoreLogs
+         0     0% 89.02%  2249.76us  1.81%  github.com/hashicorp/raft.(*Raft).processLogs
+         0     0% 89.02%  2249.76us  1.81%  github.com/hashicorp/raft.(*Raft).processLogs.func1
+         0     0% 89.02%  2138.92us  1.73%  go.etcd.io/bbolt.(*Tx).Commit
+         0     0% 89.02%  2066.61us  1.67%  github.com/rqlite/rqlite/v10/cluster.(*Service).handleConn
+         0     0% 89.02%  2066.61us  1.67%  github.com/rqlite/rqlite/v10/cluster.(*Service).serve.func1
+         0     0% 89.02%  1891.44us  1.53%  runtime.gcBgMarkWorker
+  335.32us  0.27% 89.29%  1755.78us  1.42%  runtime.gcMarkDone
+   27.58us 0.022% 89.31%  1564.94us  1.26%  runtime.mallocgc
+         0     0% 89.31%  1420.46us  1.15%  runtime.gcMarkTermination
+         0     0% 89.31%  1075.35us  0.87%  runtime.gcStart
+    1.72us 0.0014% 89.32%   978.64us  0.79%  runtime.makeslice

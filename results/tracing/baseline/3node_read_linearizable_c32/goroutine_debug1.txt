@@ -1,0 +1,291 @@
+﻿goroutine profile: total 110
+32 @ 0x7ff684c6f7aa 0x7ff684c2e3f7 0x7ff684c6e905 0x7ff684cf4ce7 0x7ff684cf5e85 0x7ff684cf62be 0x7ff684cf6de7 0x7ff684d5a265 0x7ff684d6e9c5 0x7ff684f97eb2 0x7ff684c76ee1
+#	0x7ff684c6e904	internal/poll.runtime_pollWait+0x84		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/runtime/netpoll.go:351
+#	0x7ff684cf4ce6	internal/poll.(*pollDesc).wait+0x26		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_poll_runtime.go:84
+#	0x7ff684cf5e84	internal/poll.(*FD).waitIO+0x44			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:233
+#	0x7ff684cf62bd	internal/poll.(*FD).execIO+0x27d		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:310
+#	0x7ff684cf6de6	internal/poll.(*FD).Read+0x226			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:633
+#	0x7ff684d5a264	net.(*netFD).Read+0x24				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/fd_posix.go:68
+#	0x7ff684d6e9c4	net.(*conn).Read+0x44				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/net.go:196
+#	0x7ff684f97eb1	net/http.(*connReader).backgroundRead+0x31	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:742
+
+26 @ 0x7ff684c6c0de 0x7ff68579ab30 0x7ff6857b75f9 0x7ff6857b75b8 0x7ff6857a9dc4 0x7ff6857c6365 0x7ff685787fe2 0x7ff685792a9a 0x7ff685788c62 0x7ff68578aeaf 0x7ff6857d00c7 0x7ff6857cb885 0x7ff6857cb875 0x7ff6857d557c 0x7ff6859d4f7f 0x7ff685a5f407 0x7ff685a70865 0x7ff685a670d1 0x7ff684fc30ce 0x7ff684f9e3fc 0x7ff684c76ee1
+#	0x7ff68579ab2f	github.com/rqlite/go-sqlite3._Cfunc_sqlite3_exec+0x4f			_cgo_gotypes.go:1122
+#	0x7ff6857b75f8	github.com/rqlite/go-sqlite3.(*SQLiteDriver).Open.func6.1+0x78		C:/Users/10443/go/pkg/mod/github.com/rqlite/go-sqlite3@v1.63.0/sqlite3.go:1932
+#	0x7ff6857b75b7	github.com/rqlite/go-sqlite3.(*SQLiteDriver).Open.func6+0x37		C:/Users/10443/go/pkg/mod/github.com/rqlite/go-sqlite3@v1.63.0/sqlite3.go:1932
+#	0x7ff6857a9dc3	github.com/rqlite/go-sqlite3.(*SQLiteDriver).Open+0x4543		C:/Users/10443/go/pkg/mod/github.com/rqlite/go-sqlite3@v1.63.0/sqlite3.go:2142
+#	0x7ff6857c6364	github.com/rqlite/rqlite/v10/db.(*connector).Connect+0x24		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/db/conn_config.go:115
+#	0x7ff685787fe1	database/sql.(*DB).conn+0x861						C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/database/sql/sql.go:1436
+#	0x7ff685792a99	database/sql.(*DB).Conn.func1+0x39					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/database/sql/sql.go:1955
+#	0x7ff685788c61	database/sql.(*DB).retry+0x41						C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/database/sql/sql.go:1581
+#	0x7ff68578aeae	database/sql.(*DB).Conn+0x6e						C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/database/sql/sql.go:1954
+#	0x7ff6857d00c6	github.com/rqlite/rqlite/v10/db.(*pool).acquire+0xc6			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/db/sources.go:53
+#	0x7ff6857cb884	github.com/rqlite/rqlite/v10/db.(*DB).AcquireReader+0xe4		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/db/db.go:334
+#	0x7ff6857cb874	github.com/rqlite/rqlite/v10/db.(*DB).QueryWithContext+0xd4		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/db/db.go:976
+#	0x7ff6857d557b	github.com/rqlite/rqlite/v10/db.(*SwappableDB).QueryWithContext+0xdb	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/db/swappable_db.go:140
+#	0x7ff6859d4f7e	github.com/rqlite/rqlite/v10/store.(*Store).Query+0x51e			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/store/store.go:1634
+#	0x7ff685a5f406	github.com/rqlite/rqlite/v10/proxy.(*Proxy).Query+0x66			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/proxy/proxy.go:163
+#	0x7ff685a70864	github.com/rqlite/rqlite/v10/http.(*Service).handleQuery+0x804		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/http/service.go:1693
+#	0x7ff685a670d0	github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP+0x970		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/http/service.go:500
+#	0x7ff684fc30cd	net/http.serverHandler.ServeHTTP+0x8d					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:3440
+#	0x7ff684f9e3fb	net/http.(*conn).serve+0x6db						C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:2161
+
+7 @ 0x7ff684c6f7aa 0x7ff684c2e3f7 0x7ff684c6e905 0x7ff684cf4ce7 0x7ff684cf5e85 0x7ff684cf62be 0x7ff684cf6de7 0x7ff684d5a265 0x7ff684d6e9c5 0x7ff684f982d0 0x7ff684f015a3 0x7ff684f02049 0x7ff684f02285 0x7ff684f059ad 0x7ff684f90965 0x7ff684f90980 0x7ff684f99065 0x7ff684f9e14e 0x7ff684c76ee1
+#	0x7ff684c6e904	internal/poll.runtime_pollWait+0x84		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/runtime/netpoll.go:351
+#	0x7ff684cf4ce6	internal/poll.(*pollDesc).wait+0x26		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_poll_runtime.go:84
+#	0x7ff684cf5e84	internal/poll.(*FD).waitIO+0x44			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:233
+#	0x7ff684cf62bd	internal/poll.(*FD).execIO+0x27d		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:310
+#	0x7ff684cf6de6	internal/poll.(*FD).Read+0x226			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:633
+#	0x7ff684d5a264	net.(*netFD).Read+0x24				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/fd_posix.go:68
+#	0x7ff684d6e9c4	net.(*conn).Read+0x44				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/net.go:196
+#	0x7ff684f982cf	net/http.(*connReader).Read+0x14f		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:852
+#	0x7ff684f015a2	bufio.(*Reader).fill+0x102			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/bufio/bufio.go:113
+#	0x7ff684f02048	bufio.(*Reader).ReadSlice+0x28			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/bufio/bufio.go:377
+#	0x7ff684f02284	bufio.(*Reader).ReadLine+0x24			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/bufio/bufio.go:406
+#	0x7ff684f059ac	net/textproto.(*Reader).readLineSlice+0xac	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/textproto/reader.go:64
+#	0x7ff684f90964	net/textproto.(*Reader).ReadLine+0xa4		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/textproto/reader.go:44
+#	0x7ff684f9097f	net/http.readRequestLimit+0xbf			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/request.go:1109
+#	0x7ff684f99064	net/http.(*conn).readRequest+0x184		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:1050
+#	0x7ff684f9e14d	net/http.(*conn).serve+0x42d			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:2079
+
+6 @ 0x7ff684c6f7aa 0x7ff684c2e3f7 0x7ff684c6e905 0x7ff684cf4ce7 0x7ff684cf5e85 0x7ff684cf62be 0x7ff684cf6de7 0x7ff684d5a265 0x7ff684d6e9c5 0x7ff684f982d0 0x7ff684f015a3 0x7ff684f016d2 0x7ff684f9e553 0x7ff684c76ee1
+#	0x7ff684c6e904	internal/poll.runtime_pollWait+0x84	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/runtime/netpoll.go:351
+#	0x7ff684cf4ce6	internal/poll.(*pollDesc).wait+0x26	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_poll_runtime.go:84
+#	0x7ff684cf5e84	internal/poll.(*FD).waitIO+0x44		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:233
+#	0x7ff684cf62bd	internal/poll.(*FD).execIO+0x27d	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:310
+#	0x7ff684cf6de6	internal/poll.(*FD).Read+0x226		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:633
+#	0x7ff684d5a264	net.(*netFD).Read+0x24			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/fd_posix.go:68
+#	0x7ff684d6e9c4	net.(*conn).Read+0x44			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/net.go:196
+#	0x7ff684f982cf	net/http.(*connReader).Read+0x14f	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:852
+#	0x7ff684f015a2	bufio.(*Reader).fill+0x102		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/bufio/bufio.go:113
+#	0x7ff684f016d1	bufio.(*Reader).Peek+0x51		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/bufio/bufio.go:152
+#	0x7ff684f9e552	net/http.(*conn).serve+0x832		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:2197
+
+2 @ 0x7ff684c6f7aa 0x7ff684c2e3f7 0x7ff684c6e905 0x7ff684cf4ce7 0x7ff684cf5e85 0x7ff684cf62be 0x7ff684cf6de7 0x7ff684d5a265 0x7ff684d6e9c5 0x7ff684f015a3 0x7ff684f01ca7 0x7ff6857f0105 0x7ff6857f600c 0x7ff6857f5fa5 0x7ff68580dae5 0x7ff68580dade 0x7ff6857f6871 0x7ff6857f6748 0x7ff685821e17 0x7ff685820110 0x7ff6859e0698 0x7ff6859e063c 0x7ff68583813b 0x7ff68584005f 0x7ff6858405b0 0x7ff684c76ee1
+#	0x7ff684c6e904	internal/poll.runtime_pollWait+0x84							C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/runtime/netpoll.go:351
+#	0x7ff684cf4ce6	internal/poll.(*pollDesc).wait+0x26							C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_poll_runtime.go:84
+#	0x7ff684cf5e84	internal/poll.(*FD).waitIO+0x44								C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:233
+#	0x7ff684cf62bd	internal/poll.(*FD).execIO+0x27d							C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:310
+#	0x7ff684cf6de6	internal/poll.(*FD).Read+0x226								C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:633
+#	0x7ff684d5a264	net.(*netFD).Read+0x24									C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/fd_posix.go:68
+#	0x7ff684d6e9c4	net.(*conn).Read+0x44									C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/net.go:196
+#	0x7ff684f015a2	bufio.(*Reader).fill+0x102								C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/bufio/bufio.go:113
+#	0x7ff684f01ca6	bufio.(*Reader).ReadByte+0x26								C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/bufio/bufio.go:273
+#	0x7ff6857f0104	github.com/hashicorp/go-msgpack/v2/codec.(*ioDecReader).readn1+0x24			C:/Users/10443/go/pkg/mod/github.com/hashicorp/go-msgpack/v2@v2.1.5/codec/decode.go:447
+#	0x7ff6857f600b	github.com/hashicorp/go-msgpack/v2/codec.(*decReaderSwitch).readn1IO+0x2b		C:/Users/10443/go/pkg/mod/github.com/hashicorp/go-msgpack/v2@v2.1.5/codec/decode.go:2230
+#	0x7ff6857f5fa4	github.com/hashicorp/go-msgpack/v2/codec.(*decReaderSwitch).readn1+0x44			C:/Users/10443/go/pkg/mod/github.com/hashicorp/go-msgpack/v2@v2.1.5/codec/decode.go:2224
+#	0x7ff68580dae4	github.com/hashicorp/go-msgpack/v2/codec.(*msgpackDecDriver).readNextBd+0x24		C:/Users/10443/go/pkg/mod/github.com/hashicorp/go-msgpack/v2@v2.1.5/codec/msgpack.go:751
+#	0x7ff68580dadd	github.com/hashicorp/go-msgpack/v2/codec.(*msgpackDecDriver).TryDecodeAsNil+0x1d	C:/Users/10443/go/pkg/mod/github.com/hashicorp/go-msgpack/v2@v2.1.5/codec/msgpack.go:800
+#	0x7ff6857f6870	github.com/hashicorp/go-msgpack/v2/codec.(*Decoder).mustDecode+0x30			C:/Users/10443/go/pkg/mod/github.com/hashicorp/go-msgpack/v2@v2.1.5/codec/decode.go:2538
+#	0x7ff6857f6747	github.com/hashicorp/go-msgpack/v2/codec.(*Decoder).Decode+0x87				C:/Users/10443/go/pkg/mod/github.com/hashicorp/go-msgpack/v2@v2.1.5/codec/decode.go:2521
+#	0x7ff685821e16	github.com/hashicorp/raft.decodeResponse+0x56						C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/net_transport.go:771
+#	0x7ff68582010f	github.com/hashicorp/raft.(*NetworkTransport).genericRPC+0xcf				C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/net_transport.go:499
+#	0x7ff6859e0697	github.com/hashicorp/raft.(*NetworkTransport).AppendEntries+0x157			C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/net_transport.go:467
+#	0x7ff6859e063b	github.com/rqlite/rqlite/v10/store.(*NodeTransport).AppendEntries+0xfb			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/store/transport.go:169
+#	0x7ff68583813a	github.com/hashicorp/raft.(*Raft).heartbeat+0x4fa					C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/replication.go:412
+#	0x7ff68584005e	github.com/hashicorp/raft.(*Raft).replicate.func1+0x1e					C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/replication.go:141
+#	0x7ff6858405af	github.com/hashicorp/raft.(*raftState).goFunc.func1+0x4f				C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/state.go:149
+
+2 @ 0x7ff684c6f7aa 0x7ff684c492f7 0x7ff685787309 0x7ff684c76ee1
+#	0x7ff685787308	database/sql.(*DB).connectionOpener+0x88	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/database/sql/sql.go:1266
+
+2 @ 0x7ff684c6f7aa 0x7ff684c492f7 0x7ff6858222b3 0x7ff684c76ee1
+#	0x7ff6858222b2	github.com/hashicorp/raft.(*netPipeline).decodeResponses+0x92	C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/net_transport.go:841
+
+2 @ 0x7ff684c6f7aa 0x7ff684c492f7 0x7ff685838d2b 0x7ff6858361e6 0x7ff68583e6fb 0x7ff6858405b0 0x7ff684c76ee1
+#	0x7ff685838d2a	github.com/hashicorp/raft.(*Raft).pipelineReplicate+0x5ca		C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/replication.go:475
+#	0x7ff6858361e5	github.com/hashicorp/raft.(*Raft).replicate+0x4e5			C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/replication.go:188
+#	0x7ff68583e6fa	github.com/hashicorp/raft.(*Raft).startStopReplication.func1+0x1a	C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/raft.go:613
+#	0x7ff6858405af	github.com/hashicorp/raft.(*raftState).goFunc.func1+0x4f		C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/state.go:149
+
+2 @ 0x7ff684c6f7aa 0x7ff684c492f7 0x7ff6858393c7 0x7ff68584012b 0x7ff6858405b0 0x7ff684c76ee1
+#	0x7ff6858393c6	github.com/hashicorp/raft.(*Raft).pipelineDecode+0x106		C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/replication.go:538
+#	0x7ff68584012a	github.com/hashicorp/raft.(*Raft).pipelineReplicate.func2+0x2a	C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/replication.go:467
+#	0x7ff6858405af	github.com/hashicorp/raft.(*raftState).goFunc.func1+0x4f	C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/state.go:149
+
+2 @ 0x7ff684c6f7aa 0x7ff684c492f7 0x7ff685841685 0x7ff6859d5124 0x7ff6859db065 0x7ff6859d4b45 0x7ff685a5f407 0x7ff685a70865 0x7ff685a670d1 0x7ff684fc30ce 0x7ff684f9e3fc 0x7ff684c76ee1
+#	0x7ff685841684	github.com/hashicorp/raft.(*deferError).Error+0x84				C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/future.go:113
+#	0x7ff6859d5123	github.com/rqlite/rqlite/v10/store.(*Store).VerifyLeader+0xa3			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/store/store.go:1653
+#	0x7ff6859db064	github.com/rqlite/rqlite/v10/store.(*Store).waitForLinearizableRead+0x84	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/store/store.go:2558
+#	0x7ff6859d4b44	github.com/rqlite/rqlite/v10/store.(*Store).Query+0xe4				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/store/store.go:1576
+#	0x7ff685a5f406	github.com/rqlite/rqlite/v10/proxy.(*Proxy).Query+0x66				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/proxy/proxy.go:163
+#	0x7ff685a70864	github.com/rqlite/rqlite/v10/http.(*Service).handleQuery+0x804			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/http/service.go:1693
+#	0x7ff685a670d0	github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP+0x970			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/http/service.go:500
+#	0x7ff684fc30cd	net/http.serverHandler.ServeHTTP+0x8d						C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:3440
+#	0x7ff684f9e3fb	net/http.(*conn).serve+0x6db							C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:2161
+
+1 @ 0x7ff684c00e91 0x7ff684c46705 0x7ff684c6c5ea 0x7ff68519ffe5 0x7ff684c76ee1
+#	0x7ff684c6c5e9	runtime/pprof.readProfile+0x49		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/runtime/cpuprof.go:251
+#	0x7ff68519ffe4	runtime/pprof.profileWriter+0x44	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/runtime/pprof/pprof.go:927
+
+1 @ 0x7ff684c00e91 0x7ff684c717d8 0x7ff684ffc2f3 0x7ff684c76ee1
+#	0x7ff684c717d7	os/signal.signal_recv+0x97	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/runtime/sigqueue.go:152
+#	0x7ff684ffc2f2	os/signal.loop+0x12		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/os/signal/signal_unix.go:23
+
+1 @ 0x7ff684c2ac31 0x7ff684c6e4fd 0x7ff68519fbf1 0x7ff68519f8c5 0x7ff68519c829 0x7ff685a1adf4 0x7ff685a1b83c 0x7ff685a71f8b 0x7ff685a66e68 0x7ff684fc30ce 0x7ff684f9e3fc 0x7ff684c76ee1
+#	0x7ff68519fbf0	runtime/pprof.writeRuntimeProfile+0xb0				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/runtime/pprof/pprof.go:848
+#	0x7ff68519f8c4	runtime/pprof.writeGoroutine+0x44				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/runtime/pprof/pprof.go:781
+#	0x7ff68519c828	runtime/pprof.(*Profile).WriteTo+0x148				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/runtime/pprof/pprof.go:405
+#	0x7ff685a1adf3	net/http/pprof.handler.ServeHTTP+0x553				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/pprof/pprof.go:272
+#	0x7ff685a1b83b	net/http/pprof.Index+0xdb					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/pprof/pprof.go:391
+#	0x7ff685a71f8a	github.com/rqlite/rqlite/v10/http.(*Service).handlePprof+0x10a	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/http/service.go:1862
+#	0x7ff685a66e67	github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP+0x707	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/http/service.go:543
+#	0x7ff684fc30cd	net/http.serverHandler.ServeHTTP+0x8d				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:3440
+#	0x7ff684f9e3fb	net/http.(*conn).serve+0x6db					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:2161
+
+1 @ 0x7ff684c6c0de 0x7ff685798490 0x7ff6857a85b8 0x7ff6857a8561 0x7ff6857c6365 0x7ff685787fe2 0x7ff685792a9a 0x7ff685788c62 0x7ff68578aeaf 0x7ff6857d00c7 0x7ff6857cb885 0x7ff6857cb875 0x7ff6857d557c 0x7ff6859d4f7f 0x7ff685a5f407 0x7ff685a70865 0x7ff685a670d1 0x7ff684fc30ce 0x7ff684f9e3fc 0x7ff684c76ee1
+#	0x7ff68579848f	github.com/rqlite/go-sqlite3._Cfunc__sqlite3_open_v2+0x4f		_cgo_gotypes.go:522
+#	0x7ff6857a85b7	github.com/rqlite/go-sqlite3.(*SQLiteDriver).Open.func3+0x2d37		C:/Users/10443/go/pkg/mod/github.com/rqlite/go-sqlite3@v1.63.0/sqlite3.go:1890
+#	0x7ff6857a8560	github.com/rqlite/go-sqlite3.(*SQLiteDriver).Open+0x2ce0		C:/Users/10443/go/pkg/mod/github.com/rqlite/go-sqlite3@v1.63.0/sqlite3.go:1890
+#	0x7ff6857c6364	github.com/rqlite/rqlite/v10/db.(*connector).Connect+0x24		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/db/conn_config.go:115
+#	0x7ff685787fe1	database/sql.(*DB).conn+0x861						C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/database/sql/sql.go:1436
+#	0x7ff685792a99	database/sql.(*DB).Conn.func1+0x39					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/database/sql/sql.go:1955
+#	0x7ff685788c61	database/sql.(*DB).retry+0x41						C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/database/sql/sql.go:1581
+#	0x7ff68578aeae	database/sql.(*DB).Conn+0x6e						C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/database/sql/sql.go:1954
+#	0x7ff6857d00c6	github.com/rqlite/rqlite/v10/db.(*pool).acquire+0xc6			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/db/sources.go:53
+#	0x7ff6857cb884	github.com/rqlite/rqlite/v10/db.(*DB).AcquireReader+0xe4		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/db/db.go:334
+#	0x7ff6857cb874	github.com/rqlite/rqlite/v10/db.(*DB).QueryWithContext+0xd4		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/db/db.go:976
+#	0x7ff6857d557b	github.com/rqlite/rqlite/v10/db.(*SwappableDB).QueryWithContext+0xdb	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/db/swappable_db.go:140
+#	0x7ff6859d4f7e	github.com/rqlite/rqlite/v10/store.(*Store).Query+0x51e			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/store/store.go:1634
+#	0x7ff685a5f406	github.com/rqlite/rqlite/v10/proxy.(*Proxy).Query+0x66			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/proxy/proxy.go:163
+#	0x7ff685a70864	github.com/rqlite/rqlite/v10/http.(*Service).handleQuery+0x804		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/http/service.go:1693
+#	0x7ff685a670d0	github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP+0x970		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/http/service.go:500
+#	0x7ff684fc30cd	net/http.serverHandler.ServeHTTP+0x8d					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:3440
+#	0x7ff684f9e3fb	net/http.(*conn).serve+0x6db						C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:2161
+
+1 @ 0x7ff684c6c0de 0x7ff685799f30 0x7ff6857aae7c 0x7ff6857aae54 0x7ff6857919b2 0x7ff685791211 0x7ff6857851a5 0x7ff6857850a2 0x7ff685788954 0x7ff68578b865 0x7ff68578b83b 0x7ff6857d6a0f 0x7ff6857d6a04 0x7ff684c8668b 0x7ff6857bf77b 0x7ff6857bf74f 0x7ff6857cb967 0x7ff6857d557c 0x7ff6859d4f7f 0x7ff685a5f407 0x7ff685a70865 0x7ff685a670d1 0x7ff684fc30ce 0x7ff684f9e3fc 0x7ff684c76ee1
+#	0x7ff685799f2f	github.com/rqlite/go-sqlite3._Cfunc_sqlite3_close_v2+0x4f		_cgo_gotypes.go:950
+#	0x7ff6857aae7b	github.com/rqlite/go-sqlite3.(*SQLiteConn).Close.func1+0xdb		C:/Users/10443/go/pkg/mod/github.com/rqlite/go-sqlite3@v1.63.0/sqlite3.go:2225
+#	0x7ff6857aae53	github.com/rqlite/go-sqlite3.(*SQLiteConn).Close+0xb3			C:/Users/10443/go/pkg/mod/github.com/rqlite/go-sqlite3@v1.63.0/sqlite3.go:2225
+#	0x7ff6857919b1	database/sql.(*driverConn).finalClose.func2+0x31			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/database/sql/sql.go:700
+#	0x7ff685791210	database/sql.withLock+0x70						C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/database/sql/sql.go:3621
+#	0x7ff6857851a4	database/sql.(*driverConn).finalClose+0xe4				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/database/sql/sql.go:698
+#	0x7ff6857850a1	database/sql.(*driverConn).Close+0x141					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/database/sql/sql.go:679
+#	0x7ff685788953	database/sql.(*DB).putConn+0x2d3					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/database/sql/sql.go:1533
+#	0x7ff68578b864	database/sql.(*driverConn).releaseConn+0xc4				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/database/sql/sql.go:583
+#	0x7ff68578b83a	database/sql.(*Conn).close+0x9a						C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/database/sql/sql.go:2146
+#	0x7ff6857d6a0e	database/sql.(*Conn).Close+0x2e						C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/database/sql/sql.go:2158
+#	0x7ff6857d6a03	github.com/rqlite/rqlite/v10/db.(*Conn).Close.func1+0x23		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/db/conn.go:54
+#	0x7ff684c8668a	sync.(*Once).doSlow+0xaa						C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/sync/once.go:78
+#	0x7ff6857bf77a	sync.(*Once).Do+0x3a							C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/sync/once.go:69
+#	0x7ff6857bf74e	github.com/rqlite/rqlite/v10/db.(*Conn).Close+0xe			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/db/conn.go:53
+#	0x7ff6857cb966	github.com/rqlite/rqlite/v10/db.(*DB).QueryWithContext+0x1c6		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/db/db.go:981
+#	0x7ff6857d557b	github.com/rqlite/rqlite/v10/db.(*SwappableDB).QueryWithContext+0xdb	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/db/swappable_db.go:140
+#	0x7ff6859d4f7e	github.com/rqlite/rqlite/v10/store.(*Store).Query+0x51e			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/store/store.go:1634
+#	0x7ff685a5f406	github.com/rqlite/rqlite/v10/proxy.(*Proxy).Query+0x66			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/proxy/proxy.go:163
+#	0x7ff685a70864	github.com/rqlite/rqlite/v10/http.(*Service).handleQuery+0x804		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/http/service.go:1693
+#	0x7ff685a670d0	github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP+0x970		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/http/service.go:500
+#	0x7ff684fc30cd	net/http.serverHandler.ServeHTTP+0x8d					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:3440
+#	0x7ff684f9e3fb	net/http.(*conn).serve+0x6db						C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:2161
+
+1 @ 0x7ff684c6f7aa 0x7ff684bfb68e 0x7ff684bfb1b2 0x7ff685baebb2 0x7ff684c3735b 0x7ff684c76ee1
+#	0x7ff685baebb1	main.main+0x1d51	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/cmd/rqlited/main.go:280
+#	0x7ff684c3735a	runtime.main+0x3fa	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/runtime/proc.go:302
+
+1 @ 0x7ff684c6f7aa 0x7ff684bfb68e 0x7ff684bfb1b2 0x7ff685bb4ee5 0x7ff684c76ee1
+#	0x7ff685bb4ee4	main.HandleSignals.func1+0x84	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/cmd/rqlited/signals.go:21
+
+1 @ 0x7ff684c6f7aa 0x7ff684bfb68e 0x7ff684bfb1b2 0x7ff685bb5045 0x7ff684c76ee1
+#	0x7ff685bb5044	main.CreateContext.func1+0x24	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/cmd/rqlited/signals.go:34
+
+1 @ 0x7ff684c6f7aa 0x7ff684bfb68e 0x7ff684bfb1d2 0x7ff68576a525 0x7ff685768bbb 0x7ff6859dfe9b 0x7ff6858206ca 0x7ff684c76ee1
+#	0x7ff68576a524	github.com/rqlite/rqlite/v10/tcp.(*listener).Accept+0x24	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/tcp/mux.go:346
+#	0x7ff685768bba	github.com/rqlite/rqlite/v10/tcp.(*Layer).Accept+0x1a		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/tcp/mux.go:63
+#	0x7ff6859dfe9a	github.com/rqlite/rqlite/v10/store.(*Transport).Accept+0x1a	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/store/transport.go:43
+#	0x7ff6858206c9	github.com/hashicorp/raft.(*NetworkTransport).listen+0x49	C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/net_transport.go:568
+
+1 @ 0x7ff684c6f7aa 0x7ff684bfb68e 0x7ff684bfb1d2 0x7ff68576a525 0x7ff68577762b 0x7ff684c76ee1
+#	0x7ff68576a524	github.com/rqlite/rqlite/v10/tcp.(*listener).Accept+0x24	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/tcp/mux.go:346
+#	0x7ff68577762a	github.com/rqlite/rqlite/v10/cluster.(*Service).serve+0x2a	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/cluster/service.go:361
+
+1 @ 0x7ff684c6f7aa 0x7ff684c2e3f7 0x7ff684c6e905 0x7ff684cf4ce7 0x7ff684cf5e85 0x7ff684cf62be 0x7ff684cfa105 0x7ff684cfa38d 0x7ff684d5c24b 0x7ff684d7745b 0x7ff684d76670 0x7ff684fa3599 0x7ff685a74f76 0x7ff684c76ee1
+#	0x7ff684c6e904	internal/poll.runtime_pollWait+0x84				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/runtime/netpoll.go:351
+#	0x7ff684cf4ce6	internal/poll.(*pollDesc).wait+0x26				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_poll_runtime.go:84
+#	0x7ff684cf5e84	internal/poll.(*FD).waitIO+0x44					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:233
+#	0x7ff684cf62bd	internal/poll.(*FD).execIO+0x27d				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:310
+#	0x7ff684cfa104	internal/poll.(*FD).acceptOne+0x84				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:1133
+#	0x7ff684cfa38c	internal/poll.(*FD).Accept+0x18c				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:1168
+#	0x7ff684d5c24a	net.(*netFD).accept+0x4a					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/fd_windows.go:201
+#	0x7ff684d7745a	net.(*TCPListener).accept+0x1a					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/tcpsock_posix.go:159
+#	0x7ff684d7666f	net.(*TCPListener).Accept+0x2f					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/tcpsock.go:387
+#	0x7ff684fa3598	net/http.(*Server).Serve+0x378					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:3578
+#	0x7ff685a74f75	github.com/rqlite/rqlite/v10/http.(*Service).Start.func2+0x35	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/http/service.go:416
+
+1 @ 0x7ff684c6f7aa 0x7ff684c2e3f7 0x7ff684c6e905 0x7ff684cf4ce7 0x7ff684cf5e85 0x7ff684cf62be 0x7ff684cfa105 0x7ff684cfa38d 0x7ff684d5c24b 0x7ff684d7745b 0x7ff684d76670 0x7ff6857692ba 0x7ff684c76ee1
+#	0x7ff684c6e904	internal/poll.runtime_pollWait+0x84			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/runtime/netpoll.go:351
+#	0x7ff684cf4ce6	internal/poll.(*pollDesc).wait+0x26			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_poll_runtime.go:84
+#	0x7ff684cf5e84	internal/poll.(*FD).waitIO+0x44				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:233
+#	0x7ff684cf62bd	internal/poll.(*FD).execIO+0x27d			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:310
+#	0x7ff684cfa104	internal/poll.(*FD).acceptOne+0x84			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:1133
+#	0x7ff684cfa38c	internal/poll.(*FD).Accept+0x18c			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:1168
+#	0x7ff684d5c24a	net.(*netFD).accept+0x4a				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/fd_windows.go:201
+#	0x7ff684d7745a	net.(*TCPListener).accept+0x1a				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/tcpsock_posix.go:159
+#	0x7ff684d7666f	net.(*TCPListener).Accept+0x2f				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/tcpsock.go:387
+#	0x7ff6857692b9	github.com/rqlite/rqlite/v10/tcp.(*Mux).Serve+0x199	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/tcp/mux.go:173
+
+1 @ 0x7ff684c6f7aa 0x7ff684c492f7 0x7ff68578689e 0x7ff684c76ee1
+#	0x7ff68578689d	database/sql.(*DB).connectionCleaner+0x9d	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/database/sql/sql.go:1109
+
+1 @ 0x7ff684c6f7aa 0x7ff684c492f7 0x7ff68581c7bd 0x7ff6858405b0 0x7ff684c76ee1
+#	0x7ff68581c7bc	github.com/hashicorp/raft.(*Raft).runFSM+0x25c			C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/fsm.go:240
+#	0x7ff6858405af	github.com/hashicorp/raft.(*raftState).goFunc.func1+0x4f	C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/state.go:149
+
+1 @ 0x7ff684c6f7aa 0x7ff684c492f7 0x7ff68581de2b 0x7ff684c76ee1
+#	0x7ff68581de2a	github.com/hashicorp/raft.emitLogStoreMetrics+0xca	C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/log.go:179
+
+1 @ 0x7ff684c6f7aa 0x7ff684c492f7 0x7ff685829690 0x7ff685828706 0x7ff68582458a 0x7ff6858405b0 0x7ff684c76ee1
+#	0x7ff68582968f	github.com/hashicorp/raft.(*Raft).leaderLoop+0x3ef		C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/raft.go:683
+#	0x7ff685828705	github.com/hashicorp/raft.(*Raft).runLeader+0x485		C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/raft.go:576
+#	0x7ff685824589	github.com/hashicorp/raft.(*Raft).run+0x49			C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/raft.go:153
+#	0x7ff6858405af	github.com/hashicorp/raft.(*raftState).goFunc.func1+0x4f	C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/state.go:149
+
+1 @ 0x7ff684c6f7aa 0x7ff684c492f7 0x7ff68583a9c5 0x7ff6858405b0 0x7ff684c76ee1
+#	0x7ff68583a9c4	github.com/hashicorp/raft.(*Raft).runSnapshots+0x1c4		C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/snapshot.go:75
+#	0x7ff6858405af	github.com/hashicorp/raft.(*raftState).goFunc.func1+0x4f	C:/Users/10443/go/pkg/mod/github.com/hashicorp/raft@v1.8.0/state.go:149
+
+1 @ 0x7ff684c6f7aa 0x7ff684c492f7 0x7ff685854e35 0x7ff684c87e0a 0x7ff684c76ee1
+#	0x7ff685854e34	github.com/rqlite/rqlite/v10/snapshot.(*Store).reapLoop+0x74	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/snapshot/store.go:817
+#	0x7ff684c87e09	sync.(*WaitGroup).Go.func1+0x49					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/sync/waitgroup.go:258
+
+1 @ 0x7ff684c6f7aa 0x7ff684c492f7 0x7ff6859e405a 0x7ff684c76ee1
+#	0x7ff6859e4059	github.com/rqlite/rqlite/v10/store.(*Store).observe.func1+0xf9	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/store/store.go:3013
+
+1 @ 0x7ff684c6f7aa 0x7ff684c492f7 0x7ff6859e4eff 0x7ff684c76ee1
+#	0x7ff6859e4efe	github.com/rqlite/rqlite/v10/store.(*Store).runWALSnapshotting.func1+0xfe	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/store/store.go:3145
+
+1 @ 0x7ff684c6f7aa 0x7ff684c492f7 0x7ff6859e52f3 0x7ff684c76ee1
+#	0x7ff6859e52f2	github.com/rqlite/rqlite/v10/store.(*Store).runAutoOptimize.func1+0xf2	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/store/store.go:3179
+
+1 @ 0x7ff684c6f7aa 0x7ff684c492f7 0x7ff6859e5945 0x7ff684c76ee1
+#	0x7ff6859e5944	github.com/rqlite/rqlite/v10/store.(*NodeTransport).consume.func1+0xc4	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/store/transport.go:190
+
+1 @ 0x7ff684c6f7aa 0x7ff684c492f7 0x7ff6859f293f 0x7ff684c76ee1
+#	0x7ff6859f293e	github.com/rqlite/rqlite/v10/queue.(*Queue[...]).run+0x13e	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/queue/queue.go:211
+
+1 @ 0x7ff684c6f7aa 0x7ff684c492f7 0x7ff685a19515 0x7ff685a19cb7 0x7ff685a71f5f 0x7ff685a66e68 0x7ff684fc30ce 0x7ff684f9e3fc 0x7ff684c76ee1
+#	0x7ff685a19514	net/http/pprof.sleep+0x94					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/pprof/pprof.go:117
+#	0x7ff685a19cb6	net/http/pprof.Profile+0x356					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/pprof/pprof.go:163
+#	0x7ff685a71f5e	github.com/rqlite/rqlite/v10/http.(*Service).handlePprof+0xde	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/http/service.go:1858
+#	0x7ff685a66e67	github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP+0x707	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/http/service.go:543
+#	0x7ff684fc30cd	net/http.serverHandler.ServeHTTP+0x8d				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:3440
+#	0x7ff684f9e3fb	net/http.(*conn).serve+0x6db					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:2161
+
+1 @ 0x7ff684c6f7aa 0x7ff684c492f7 0x7ff685a7293d 0x7ff684c76ee1
+#	0x7ff685a7293c	github.com/rqlite/rqlite/v10/http.(*Service).runQueue+0x11c	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/rqlite/http/service.go:1988
+
+1 @ 0x7ff684c6f7aa 0x7ff684c71274 0x7ff684c71254 0x7ff684c85e33 0x7ff684f98096 0x7ff684f9d5c7 0x7ff684f9e43b 0x7ff684c76ee1
+#	0x7ff684c71253	sync.runtime_notifyListWait+0x193		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/runtime/sema.go:617
+#	0x7ff684c85e32	sync.(*Cond).Wait+0x72				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/sync/cond.go:71
+#	0x7ff684f98095	net/http.(*connReader).abortPendingRead+0x95	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:790
+#	0x7ff684f9d5c6	net/http.(*response).finishRequest+0x86		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:1730
+#	0x7ff684f9e43a	net/http.(*conn).serve+0x71a			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:2168
+
+1 @ 0x7ff684cf0e2b 0x7ff684cf631b 0x7ff684cf6de7 0x7ff684d5a265 0x7ff684d6e9c5 0x7ff684f97eb2 0x7ff684c76ee1
+#	0x7ff684cf0e2a	internal/syscall/windows.WSAGetOverlappedResult+0x12a	C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/syscall/windows/zsyscall_windows.go:656
+#	0x7ff684cf631a	internal/poll.(*FD).execIO+0x2da			C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:315
+#	0x7ff684cf6de6	internal/poll.(*FD).Read+0x226				C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/internal/poll/fd_windows.go:633
+#	0x7ff684d5a264	net.(*netFD).Read+0x24					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/fd_posix.go:68
+#	0x7ff684d6e9c4	net.(*conn).Read+0x44					C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/net.go:196
+#	0x7ff684f97eb1	net/http.(*connReader).backgroundRead+0x31		C:/Users/10443/.gemini/antigravity/scratch/rqlite-perf-opt/.tools/go/src/net/http/server.go:742
+
+

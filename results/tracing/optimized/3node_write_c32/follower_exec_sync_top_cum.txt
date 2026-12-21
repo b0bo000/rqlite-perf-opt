@@ -1,0 +1,24 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 17473.09ms, 100% of 17473.48ms total
+Dropped 3 nodes (cum <= 87.37ms)
+      flat  flat%   sum%        cum   cum%
+12564.32ms 71.91% 71.91% 12564.32ms 71.91%  runtime.selectgo
+         0     0% 71.91%  4908.77ms 28.09%  runtime.(*wakeableSleep).sleep
+ 4908.77ms 28.09%   100%  4908.77ms 28.09%  runtime.chanrecv1
+         0     0%   100%  3000.04ms 17.17%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0%   100%  3000.04ms 17.17%  github.com/rqlite/rqlite/v10/http.(*Service).handlePprof
+         0     0%   100%  3000.04ms 17.17%  net/http.(*conn).serve
+         0     0%   100%  3000.04ms 17.17%  net/http.serverHandler.ServeHTTP
+         0     0%   100%  3000.04ms 17.17%  net/http/pprof.Trace
+         0     0%   100%  3000.04ms 17.17%  net/http/pprof.sleep
+         0     0%   100%  2985.20ms 17.08%  github.com/rqlite/rqlite/v10/tcp/pool.(*channelPool).watchScanner
+         0     0%   100%  2951.32ms 16.89%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0%   100%  2935.75ms 16.80%  github.com/rqlite/rqlite/v10/store.(*NodeTransport).consume.func1
+         0     0%   100%  2908.17ms 16.64%  runtime.traceStartReadCPU.func1
+         0     0%   100%  2253.56ms 12.90%  github.com/hashicorp/raft.(*Raft).run
+         0     0%   100%  2253.56ms 12.90%  github.com/hashicorp/raft.(*Raft).runFollower
+         0     0%   100%  2000.96ms 11.45%  runtime.(*traceAdvancerState).start.func1
+         0     0%   100%   697.76ms  3.99%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0%   100%   692.01ms  3.96%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand
+         0     0%   100%   692.01ms  3.96%  github.com/hashicorp/raft.(*NetworkTransport).handleConn

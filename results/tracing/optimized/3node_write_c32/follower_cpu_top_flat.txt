@@ -1,0 +1,34 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: cpu
+Time: 2026-12-20 01:47:22 CST
+Duration: 8s, Total samples = 7.75s (96.87%)
+Showing nodes accounting for 7.53s, 97.16% of 7.75s total
+Dropped 157 nodes (cum <= 0.04s)
+Showing top 25 nodes out of 74
+      flat  flat%   sum%        cum   cum%
+     7.52s 97.03% 97.03%      7.52s 97.03%  runtime.cgocall
+     0.01s  0.13% 97.16%      0.04s  0.52%  runtime.findRunnable
+         0     0% 97.16%      4.23s 54.58%  database/sql.(*Conn).ExecContext
+         0     0% 97.16%      0.06s  0.77%  database/sql.(*Conn).Raw
+         0     0% 97.16%      4.23s 54.58%  database/sql.(*DB).execDC
+         0     0% 97.16%      4.23s 54.58%  database/sql.(*DB).execDC.func2
+         0     0% 97.16%      4.23s 54.58%  database/sql.ctxDriverExec
+         0     0% 97.16%      4.23s 54.58%  database/sql.withLock
+         0     0% 97.16%      3.18s 41.03%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0% 97.16%      3.19s 41.16%  github.com/hashicorp/raft.(*Raft).appendEntries
+         0     0% 97.16%      3.19s 41.16%  github.com/hashicorp/raft.(*Raft).processRPC
+         0     0% 97.16%      3.19s 41.16%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 97.16%      4.37s 56.39%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0% 97.16%      4.27s 55.10%  github.com/hashicorp/raft.(*Raft).runFSM.func2 (inline)
+         0     0% 97.16%      0.10s  1.29%  github.com/hashicorp/raft.(*Raft).runFSM.func4 (inline)
+         0     0% 97.16%      3.19s 41.16%  github.com/hashicorp/raft.(*Raft).runFollower
+         0     0% 97.16%      0.05s  0.65%  github.com/hashicorp/raft.(*Raft).runSnapshots
+         0     0% 97.16%      0.05s  0.65%  github.com/hashicorp/raft.(*Raft).takeSnapshot
+         0     0% 97.16%      7.61s 98.19%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0% 97.16%      4.23s 54.58%  github.com/rqlite/go-sqlite3.(*SQLiteConn).ExecContext
+         0     0% 97.16%      0.05s  0.65%  github.com/rqlite/go-sqlite3.(*SQLiteConn).WALCheckpoint
+         0     0% 97.16%      0.05s  0.65%  github.com/rqlite/go-sqlite3.(*SQLiteConn).WALCheckpoint.func2 (inline)
+         0     0% 97.16%      4.23s 54.58%  github.com/rqlite/go-sqlite3.(*SQLiteConn).exec
+         0     0% 97.16%      3.52s 45.42%  github.com/rqlite/go-sqlite3.(*SQLiteConn).execNoArgs
+         0     0% 97.16%      3.52s 45.42%  github.com/rqlite/go-sqlite3.(*SQLiteConn).execNoArgs.func1 (inline)

@@ -1,0 +1,38 @@
+﻿File: rqlited-baseline.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-baseline.exe2026-12-20 00:12:15.9221299 +0800 CST
+Type: alloc_objects
+Time: 2026-12-20 00:34:07 CST
+Showing nodes accounting for 3587474, 13.86% of 25885108 total
+Dropped 155 nodes (cum <= 129425)
+Showing top 30 nodes out of 170
+      flat  flat%   sum%        cum   cum%
+     32768  0.13%  0.13%   23870574 92.22%  net/http.(*conn).serve
+         0     0%  0.13%   21512107 83.11%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0%  0.13%   21512107 83.11%  net/http.serverHandler.ServeHTTP
+    252339  0.97%  1.10%   20525218 79.29%  github.com/rqlite/rqlite/v10/http.(*Service).handleQuery
+         0     0%  1.10%   13351193 51.58%  github.com/rqlite/rqlite/v10/proxy.(*Proxy).Query
+         0     0%  1.10%   13351193 51.58%  github.com/rqlite/rqlite/v10/store.(*Store).Query
+         0     0%  1.10%   12282882 47.45%  github.com/rqlite/rqlite/v10/db.(*DB).QueryWithContext
+         0     0%  1.10%   12282882 47.45%  github.com/rqlite/rqlite/v10/db.(*SwappableDB).QueryWithContext
+    262146  1.01%  2.11%    9289532 35.89%  github.com/rqlite/rqlite/v10/db.(*Conn).Query
+    777023  3.00%  5.12%    9027386 34.87%  github.com/rqlite/rqlite/v10/db.(*Conn).queryStmt
+         0     0%  5.12%    3282193 12.68%  github.com/rqlite/rqlite/v10/http.(*Service).writeResponse
+         0     0%  5.12%    2971505 11.48%  github.com/rqlite/rqlite/v10/db.(*DB).AcquireReader (inline)
+    294916  1.14%  6.26%    2971505 11.48%  github.com/rqlite/rqlite/v10/db.(*pool).acquire
+         0     0%  6.26%    2922582 11.29%  encoding/json.Marshal (inline)
+         0     0%  6.26%    2922582 11.29%  encoding/json/v2.Marshal
+    688134  2.66%  8.91%    2790764 10.78%  github.com/rqlite/rqlite/v10/http.ParseRequest
+         0     0%  8.91%    2790764 10.78%  github.com/rqlite/rqlite/v10/http.requestQueries
+         0     0%  8.91%    2760064 10.66%  encoding/json/v2.makeMethodArshaler.func3
+         0     0%  8.91%    2760064 10.66%  encoding/json/v2.makePointerArshaler.func2
+     12289 0.047%  8.96%    2760064 10.66%  encoding/json/v2.makeStructArshaler.func2
+         0     0%  8.96%    2760064 10.66%  encoding/json/v2.marshalEncode
+    152920  0.59%  9.55%    2758015 10.65%  github.com/rqlite/rqlite/v10/http.(*DBResults).MarshalJSON
+         0     0%  9.55%    2605095 10.06%  github.com/rqlite/rqlite/v10/command/encoding.(*Encoder).JSONMarshal (inline)
+    349529  1.35% 10.90%    2605095 10.06%  github.com/rqlite/rqlite/v10/command/encoding.(*Encoder).marshal
+    124527  0.48% 11.38%    2552062  9.86%  database/sql.(*DB).Conn
+         0     0% 11.38%    2427535  9.38%  database/sql.(*DB).Conn.func1
+     12289 0.047% 11.43%    2427535  9.38%  database/sql.(*DB).conn
+         0     0% 11.43%    2427535  9.38%  database/sql.(*DB).retry
+    262180  1.01% 12.44%    2293309  8.86%  net/http.(*conn).readRequest
+    366414  1.42% 13.86%    2287400  8.84%  github.com/rqlite/go-sqlite3.(*SQLiteDriver).Open

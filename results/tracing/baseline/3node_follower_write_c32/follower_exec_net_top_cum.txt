@@ -1,0 +1,38 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 286.11s, 100% of 286.11s total
+Dropped 48 nodes (cum <= 1.43s)
+      flat  flat%   sum%        cum   cum%
+   286.11s   100%   100%    286.11s   100%  internal/poll.(*FD).execIO
+         0     0%   100%    269.93s 94.34%  internal/poll.(*FD).Read
+         0     0%   100%    269.93s 94.34%  net.(*conn).Read
+         0     0%   100%    269.93s 94.34%  net.(*netFD).Read
+         0     0%   100%    131.07s 45.81%  net/http.(*conn).serve
+         0     0%   100%    100.38s 35.08%  net/http.(*connReader).backgroundRead
+         0     0%   100%    100.19s 35.02%  github.com/rqlite/rqlite/v10/cluster.(*Client).retry
+         0     0%   100%    100.19s 35.02%  github.com/rqlite/rqlite/v10/cluster.(*Client).roundTrip
+         0     0%   100%    100.19s 35.02%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0%   100%    100.19s 35.02%  net/http.serverHandler.ServeHTTP
+         0     0%   100%    100.19s 35.02%  github.com/rqlite/rqlite/v10/cluster.readResponse
+         0     0%   100%    100.19s 35.02%  github.com/rqlite/rqlite/v10/cluster.writeCommandReadResponse
+         0     0%   100%    100.19s 35.02%  io.ReadAtLeast
+         0     0%   100%    100.19s 35.02%  io.ReadFull
+         0     0%   100%    100.19s 35.02%  github.com/rqlite/rqlite/v10/cluster.(*Client).Execute
+         0     0%   100%    100.19s 35.02%  github.com/rqlite/rqlite/v10/http.(*Service).execute
+         0     0%   100%    100.19s 35.02%  github.com/rqlite/rqlite/v10/http.(*Service).handleExecute
+         0     0%   100%    100.19s 35.02%  github.com/rqlite/rqlite/v10/proxy.(*Proxy).Execute
+         0     0%   100%     38.61s 13.49%  bufio.(*Reader).fill
+         0     0%   100%     30.87s 10.79%  net/http.(*connReader).Read
+         0     0%   100%     30.77s 10.75%  bufio.(*Reader).Peek
+         0     0%   100%     30.75s 10.75%  github.com/rqlite/rqlite/v10/tcp/pool.(*idleConn).watch
+         0     0%   100%     16.18s  5.66%  internal/poll.(*FD).Accept
+         0     0%   100%     16.18s  5.66%  internal/poll.(*FD).acceptOne
+         0     0%   100%     16.18s  5.66%  net.(*TCPListener).Accept
+         0     0%   100%     16.18s  5.66%  net.(*TCPListener).accept
+         0     0%   100%     16.18s  5.66%  net.(*netFD).accept
+         0     0%   100%      8.09s  2.83%  github.com/rqlite/rqlite/v10/tcp.(*Mux).Serve
+         0     0%   100%      8.09s  2.83%  github.com/rqlite/rqlite/v10/http.(*Service).Start.func2
+         0     0%   100%      8.09s  2.83%  net/http.(*Server).Serve
+         0     0%   100%      7.73s  2.70%  bufio.(*Reader).ReadByte
+         0     0%   100%      7.52s  2.63%  github.com/hashicorp/raft.(*NetworkTransport).handleCommand
+         0     0%   100%      7.52s  2.63%  github.com/hashicorp/raft.(*NetworkTransport).handleConn

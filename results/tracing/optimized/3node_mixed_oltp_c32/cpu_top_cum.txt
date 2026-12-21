@@ -1,0 +1,39 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: cpu
+Time: 2026-12-20 01:47:43 CST
+Duration: 8s, Total samples = 7.27s (90.87%)
+Showing nodes accounting for 6.62s, 91.06% of 7.27s total
+Dropped 273 nodes (cum <= 0.04s)
+Showing top 30 nodes out of 111
+      flat  flat%   sum%        cum   cum%
+     6.62s 91.06% 91.06%      6.63s 91.20%  runtime.cgocall
+         0     0% 91.06%      6.47s 89.00%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0% 91.06%      5.24s 72.08%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0% 91.06%      5.15s 70.84%  database/sql.withLock
+         0     0% 91.06%      5.09s 70.01%  github.com/hashicorp/raft.(*Raft).runFSM.func2 (inline)
+         0     0% 91.06%      5.09s 70.01%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).Process
+         0     0% 91.06%      5.09s 70.01%  github.com/rqlite/rqlite/v10/store.(*FSM).ApplyBatch
+         0     0% 91.06%      5.09s 70.01%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply
+         0     0% 91.06%      5.09s 70.01%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply.func2
+         0     0% 91.06%      5.09s 70.01%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApplyBatch
+         0     0% 91.06%      5.07s 69.74%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).ProcessCommand
+         0     0% 91.06%      5.06s 69.60%  github.com/rqlite/rqlite/v10/db.(*Conn).ExecuteBatch
+         0     0% 91.06%      5.06s 69.60%  github.com/rqlite/rqlite/v10/db.(*DB).ExecuteBatch
+         0     0% 91.06%      5.06s 69.60%  github.com/rqlite/rqlite/v10/db.(*SwappableDB).ExecuteBatch
+         0     0% 91.06%      5.05s 69.46%  database/sql.(*Conn).ExecContext
+         0     0% 91.06%      5.05s 69.46%  database/sql.(*DB).execDC
+         0     0% 91.06%      5.05s 69.46%  database/sql.(*DB).execDC.func2
+         0     0% 91.06%      5.05s 69.46%  database/sql.ctxDriverExec
+         0     0% 91.06%      5.05s 69.46%  github.com/rqlite/go-sqlite3.(*SQLiteConn).ExecContext
+         0     0% 91.06%      5.05s 69.46%  github.com/rqlite/go-sqlite3.(*SQLiteConn).exec
+         0     0% 91.06%      5.05s 69.46%  github.com/rqlite/go-sqlite3.(*SQLiteConn).execNoArgs
+         0     0% 91.06%      5.05s 69.46%  github.com/rqlite/go-sqlite3.(*SQLiteConn).execNoArgs.func1 (inline)
+         0     0% 91.06%      5.05s 69.46%  github.com/rqlite/go-sqlite3._Cfunc__sqlite3_exec_no_args
+         0     0% 91.06%      5.05s 69.46%  github.com/rqlite/rqlite/v10/db.(*Conn).ExecuteBatch.func3
+         0     0% 91.06%      5.05s 69.46%  github.com/rqlite/rqlite/v10/db.(*Conn).ExecuteBatch.func3.1
+         0     0% 91.06%      1.47s 20.22%  syscall.SyscallN
+         0     0% 91.06%      1.47s 20.22%  syscall.syscalln
+         0     0% 91.06%      1.18s 16.23%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0% 91.06%      1.18s 16.23%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 91.06%      1.18s 16.23%  github.com/hashicorp/raft.(*Raft).run

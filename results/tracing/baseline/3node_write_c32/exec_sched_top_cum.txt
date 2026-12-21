@@ -1,0 +1,41 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 48477.56us, 87.58% of 55352.74us total
+Dropped 382 nodes (cum <= 276.76us)
+Showing top 35 nodes out of 74
+      flat  flat%   sum%        cum   cum%
+         0     0%     0% 30131.59us 54.44%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+22139.09us 40.00% 40.00% 22140.21us 40.00%  runtime.selectgo
+         0     0% 40.00% 19308.50us 34.88%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 40.00% 19283.09us 34.84%  github.com/hashicorp/raft.(*Raft).runLeader
+         0     0% 40.00% 19222.87us 34.73%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 40.00% 15569.68us 28.13%  github.com/hashicorp/raft.(*netPipeline).decodeResponses
+         0     0% 40.00% 10251.68us 18.52%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0% 40.00% 10177.33us 18.39%  github.com/hashicorp/raft.(*Raft).runFSM.func1
+         0     0% 40.00% 10177.33us 18.39%  github.com/hashicorp/raft.(*Raft).runFSM.func2
+         0     0% 40.00%  8680.03us 15.68%  github.com/hashicorp/raft.(*deferError).respond
+ 8666.29us 15.66% 55.65%  8666.29us 15.66%  runtime.chansend1
+         0     0% 55.65%  8621.25us 15.58%  github.com/hashicorp/raft.(*Raft).runFSM.func1.1
+         0     0% 55.65%  6969.36us 12.59%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+ 6097.98us 11.02% 66.67%  6097.98us 11.02%  runtime.selectnbrecv
+ 5479.92us  9.90% 76.57%  5479.92us  9.90%  runtime.selectnbsend
+         0     0% 76.57%  5399.28us  9.75%  github.com/hashicorp/raft.asyncNotifyCh
+         0     0% 76.57%  2579.24us  4.66%  net/http.(*connReader).backgroundRead
+ 2579.24us  4.66% 81.23%  2579.24us  4.66%  sync.(*Cond).Broadcast
+         0     0% 81.23%  2489.87us  4.50%  net/http.(*conn).serve
+         0     0% 81.23%  2339.21us  4.23%  internal/poll.(*FD).SetReadDeadline
+ 2339.21us  4.23% 85.46%  2339.21us  4.23%  internal/poll.setDeadlineImpl
+         0     0% 85.46%  2339.21us  4.23%  net.(*conn).SetReadDeadline
+         0     0% 85.46%  2339.21us  4.23%  net.(*netFD).SetReadDeadline
+         0     0% 85.46%  2339.21us  4.23%  net/http.(*connReader).abortPendingRead
+         0     0% 85.46%  2339.21us  4.23%  net/http.(*response).finishRequest
+         0     0% 85.46%  1556.08us  2.81%  github.com/rqlite/rqlite/v10/store.(*FSM).Apply
+         0     0% 85.46%  1556.08us  2.81%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply
+    4.12us 0.0074% 85.46%  1541.95us  2.79%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).Process
+         0     0% 85.46%  1541.95us  2.79%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply.func2
+         0     0% 85.46%  1416.45us  2.56%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0% 85.46%  1349.52us  2.44%  github.com/rqlite/raft-boltdb/v2.(*BoltStore).StoreLogs
+         0     0% 85.46%  1221.13us  2.21%  github.com/rqlite/rqlite/v10/db.(*DB).Execute
+         0     0% 85.46%  1221.13us  2.21%  github.com/rqlite/rqlite/v10/db.(*DB).ExecuteWithContext
+         0     0% 85.46%  1221.13us  2.21%  github.com/rqlite/rqlite/v10/db.(*SwappableDB).Execute
+ 1171.71us  2.12% 87.58%  1171.71us  2.12%  runtime.systemstack_switch

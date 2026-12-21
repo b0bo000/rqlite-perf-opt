@@ -1,0 +1,31 @@
+﻿Main binary filename not available.
+Type: delay
+Showing nodes accounting for 3585.60us, 15.18% of 23619.66us total
+Dropped 66 nodes (cum <= 118.10us)
+Showing top 25 nodes out of 115
+      flat  flat%   sum%        cum   cum%
+  931.69us  3.94%  3.94%   931.69us  3.94%  runtime.selectgo
+  523.83us  2.22%  6.16%   523.83us  2.22%  runtime.chansend1
+  518.02us  2.19%  8.36%   518.02us  2.19%  internal/poll.setDeadlineImpl
+  506.92us  2.15% 10.50%   506.92us  2.15%  sync.(*Mutex).Unlock
+  475.85us  2.01% 12.52%   475.85us  2.01%  runtime.systemstack_switch
+  333.64us  1.41% 13.93%   333.64us  1.41%  sync.(*Cond).Broadcast
+   89.72us  0.38% 14.31%    89.72us  0.38%  github.com/rqlite/rqlite/v10/tcp/pool.(*idleConn).watch
+   51.07us  0.22% 14.52%    51.07us  0.22%  github.com/rqlite/go-sqlite3.sqlTail
+   49.06us  0.21% 14.73%    49.06us  0.21%  runtime.(*inlineUnwinder).next
+   23.10us 0.098% 14.83%    53.51us  0.23%  go.etcd.io/bbolt.(*Tx).close
+   19.15us 0.081% 14.91%    19.15us 0.081%  internal/poll.(*FD).Fsync
+   17.38us 0.074% 14.99%    25.54us  0.11%  syscall.GetEnvironmentVariable
+   13.63us 0.058% 15.04%    97.94us  0.41%  runtime.makeslice
+    9.21us 0.039% 15.08%    19.40us 0.082%  internal/poll.(*FD).execIO
+    8.91us 0.038% 15.12%    90.09us  0.38%  database/sql.withLock
+    8.18us 0.035% 15.15%   393.42us  1.67%  runtime.gcMarkDone
+    6.22us 0.026% 15.18%    84.31us  0.36%  runtime.mallocgc
+         0     0% 15.18%    90.09us  0.38%  database/sql.(*Conn).ExecContext
+         0     0% 15.18%    90.09us  0.38%  database/sql.(*DB).execDC
+         0     0% 15.18%    81.18us  0.34%  database/sql.(*DB).execDC.func2
+         0     0% 15.18%    81.18us  0.34%  database/sql.ctxDriverExec
+         0     0% 15.18%   275.53us  1.17%  fmt.Errorf
+         0     0% 15.18%   275.53us  1.17%  fmt.errorf
+         0     0% 15.18%   275.53us  1.17%  fmt.newPrinter
+         0     0% 15.18%   203.34us  0.86%  github.com/hashicorp/raft.(*LogCache).StoreLogs

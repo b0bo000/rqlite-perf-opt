@@ -1,0 +1,39 @@
+﻿File: rqlited-baseline.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-baseline.exe2026-12-20 00:12:15.9221299 +0800 CST
+Type: cpu
+Time: 2026-12-20 00:34:24 CST
+Duration: 8s, Total samples = 15.63s (195.37%)
+Showing nodes accounting for 15.40s, 98.53% of 15.63s total
+Dropped 216 nodes (cum <= 0.08s)
+Showing top 30 nodes out of 73
+      flat  flat%   sum%        cum   cum%
+    15.39s 98.46% 98.46%     15.40s 98.53%  runtime.cgocall
+         0     0% 98.46%     15.29s 97.82%  github.com/hashicorp/raft.(*raftState).goFunc.func1
+         0     0% 98.46%      7.73s 49.46%  syscall.SyscallN
+         0     0% 98.46%      7.73s 49.46%  syscall.syscalln
+         0     0% 98.46%      7.63s 48.82%  github.com/hashicorp/raft.(*Raft).runFSM
+         0     0% 98.46%      7.49s 47.92%  internal/poll.(*FD).Fsync
+         0     0% 98.46%      7.49s 47.92%  os.(*File).Sync
+         0     0% 98.46%      7.49s 47.92%  syscall.FlushFileBuffers
+         0     0% 98.46%      7.49s 47.92%  syscall.Fsync (inline)
+         0     0% 98.46%      7.46s 47.73%  github.com/hashicorp/raft.(*Raft).leaderLoop
+         0     0% 98.46%      7.46s 47.73%  github.com/hashicorp/raft.(*Raft).run
+         0     0% 98.46%      7.46s 47.73%  github.com/hashicorp/raft.(*Raft).runFSM.func1
+         0     0% 98.46%      7.46s 47.73%  github.com/hashicorp/raft.(*Raft).runFSM.func2 (inline)
+         0     0% 98.46%      7.46s 47.73%  github.com/hashicorp/raft.(*Raft).runLeader
+         0     0% 98.46%      7.46s 47.73%  github.com/rqlite/rqlite/v10/store.(*CommandProcessor).Process
+         0     0% 98.46%      7.46s 47.73%  github.com/rqlite/rqlite/v10/store.(*FSM).Apply
+         0     0% 98.46%      7.46s 47.73%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply
+         0     0% 98.46%      7.46s 47.73%  github.com/rqlite/rqlite/v10/store.(*Store).fsmApply.func2
+         0     0% 98.46%      7.45s 47.66%  github.com/hashicorp/raft.(*Raft).dispatchLogs
+         0     0% 98.46%      7.44s 47.60%  github.com/hashicorp/raft.(*LogCache).StoreLogs
+         0     0% 98.46%      7.44s 47.60%  github.com/rqlite/raft-boltdb/v2.(*BoltStore).StoreLogs
+         0     0% 98.46%      7.44s 47.60%  github.com/rqlite/rqlite/v10/db.(*Conn).Execute
+     0.01s 0.064% 98.53%      7.44s 47.60%  github.com/rqlite/rqlite/v10/db.(*Conn).executeStmt
+         0     0% 98.53%      7.44s 47.60%  github.com/rqlite/rqlite/v10/db.(*DB).Execute (inline)
+         0     0% 98.53%      7.44s 47.60%  github.com/rqlite/rqlite/v10/db.(*DB).ExecuteWithContext
+         0     0% 98.53%      7.44s 47.60%  github.com/rqlite/rqlite/v10/db.(*SwappableDB).Execute
+         0     0% 98.53%      7.43s 47.54%  database/sql.(*Conn).ExecContext
+         0     0% 98.53%      7.43s 47.54%  database/sql.(*DB).execDC
+         0     0% 98.53%      7.43s 47.54%  database/sql.(*DB).execDC.func2
+         0     0% 98.53%      7.43s 47.54%  database/sql.ctxDriverExec

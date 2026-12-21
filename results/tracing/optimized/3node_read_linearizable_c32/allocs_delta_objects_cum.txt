@@ -1,0 +1,38 @@
+﻿File: rqlited-opt-full.exe
+Build ID: C:\Users\10443\.gemini\antigravity\scratch\rqlite-perf-opt\bin\rqlited-opt-full.exe2026-12-20 01:21:40.311978 +0800 CST
+Type: alloc_objects
+Time: 2026-12-20 01:48:02 CST
+Showing nodes accounting for 10337490, 13.59% of 76084959 total
+Dropped 148 nodes (cum <= 380424)
+Showing top 30 nodes out of 150
+      flat  flat%   sum%        cum   cum%
+    524295  0.69%  0.69%   73469101 96.56%  net/http.(*conn).serve
+         0     0%  0.69%   64938529 85.35%  github.com/rqlite/rqlite/v10/http.(*Service).ServeHTTP
+         0     0%  0.69%   64938529 85.35%  net/http.serverHandler.ServeHTTP
+    952822  1.25%  1.94%   61024619 80.21%  github.com/rqlite/rqlite/v10/http.(*Service).handleQuery
+         0     0%  1.94%   36953267 48.57%  github.com/rqlite/rqlite/v10/proxy.(*Proxy).Query
+         0     0%  1.94%   36953267 48.57%  github.com/rqlite/rqlite/v10/store.(*Store).Query
+         0     0%  1.94%   33218569 43.66%  github.com/rqlite/rqlite/v10/db.(*DB).QueryWithContext
+         0     0%  1.94%   33218569 43.66%  github.com/rqlite/rqlite/v10/db.(*SwappableDB).QueryWithContext
+    524291  0.69%  2.63%   32028548 42.10%  github.com/rqlite/rqlite/v10/db.(*Conn).Query
+   2784196  3.66%  6.29%   31504257 41.41%  github.com/rqlite/rqlite/v10/db.(*Conn).queryStmt
+         0     0%  6.29%   10240344 13.46%  github.com/rqlite/rqlite/v10/http.(*Service).writeResponse
+   1867795  2.45%  8.74%    9222755 12.12%  github.com/rqlite/rqlite/v10/http.ParseRequest
+         0     0%  8.74%    9222755 12.12%  github.com/rqlite/rqlite/v10/http.requestQueries
+         0     0%  8.74%    8859500 11.64%  encoding/json.Marshal (inline)
+         0     0%  8.74%    8859500 11.64%  encoding/json/v2.Marshal
+         0     0%  8.74%    8411264 11.06%  encoding/json/v2.makeMethodArshaler.func3
+         0     0%  8.74%    8411264 11.06%  encoding/json/v2.makePointerArshaler.func2
+     16386 0.022%  8.77%    8411264 11.06%  encoding/json/v2.makeStructArshaler.func2
+         0     0%  8.77%    8411264 11.06%  encoding/json/v2.marshalEncode
+    415070  0.55%  9.31%    8411264 11.06%  github.com/rqlite/rqlite/v10/http.(*DBResults).MarshalJSON
+         0     0%  9.31%    7996194 10.51%  github.com/rqlite/rqlite/v10/command/encoding.(*Encoder).JSONMarshal (inline)
+    830135  1.09% 10.40%    7996194 10.51%  github.com/rqlite/rqlite/v10/command/encoding.(*Encoder).marshal
+   1024682  1.35% 11.75%    7995234 10.51%  net/http.(*conn).readRequest
+         0     0% 11.75%    7435695  9.77%  database/sql.(*Conn).QueryContext
+    426055  0.56% 12.31%    7140779  9.39%  database/sql.(*DB).queryDC
+         0     0% 12.31%    6123113  8.05%  database/sql.(*Rows).Next
+    512976  0.67% 12.98%    6041214  7.94%  net/http.readRequestLimit
+         0     0% 12.98%    5729892  7.53%  database/sql.(*Rows).Next.func1
+    458787   0.6% 13.59%    5729892  7.53%  database/sql.(*Rows).nextLocked
+         0     0% 13.59%    5271105  6.93%  github.com/rqlite/go-sqlite3.(*SQLiteRows).Next

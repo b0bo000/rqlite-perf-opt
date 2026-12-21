@@ -1,0 +1,22 @@
+# Local portable toolchains & compiled binaries (rebuildable from rqlite/ & bench/)
+.tools/
+bin/
+*.exe
+
+# Temporary cluster runtime data directories generated during benchmarks
+bench/data_run/
+
+# Unmodified upstream rqlite v10.10.2 reference tree (see patches/ for exact unified diffs)
+rqlite-orig/
+
+# Large raw Go runtime binary traces (39–45 MB each); derived pprof/trace text & JSON analyses are committed
+results/**/*.trace
+*.trace
+
+# Python & OS scratch artifacts
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
