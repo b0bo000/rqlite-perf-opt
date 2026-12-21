@@ -236,7 +236,7 @@ def build_report():
     hp._p.get_or_add_pPr().append(parse_xml(
         f'<w:pBdr {nsdecls("w")}><w:bottom w:val="single" w:sz="4" w:space="3" w:color="94A3B8"/></w:pBdr>'
     ))
-    hr = hp.add_run("大连理工大学课程实验报告  |  rqlite 分布式数据库性能优化（李从斌）")
+    hr = hp.add_run("大连理工大学软件学院  |  分布式数据库课程实践报告（李从斌）")
     set_font(hr, cn="宋体", en="Times New Roman", size_pt=8.5, color=MUTED)
 
     # Simple centered page number footer
@@ -285,11 +285,10 @@ def build_report():
     # Clean centered underlined info table (standard Chinese university cover block)
     fields = [
         ("学　　校：", "大连理工大学"),
-        ("学　　院：", "【请填写所在学院】"),
-        ("课程名称：", "【请填写课程名称】"),
+        ("学　　院：", "软件学院"),
+        ("课程名称：", "分布式数据库"),
         ("姓　　名：", "李从斌（独立完成）"),
-        ("学　　号：", "【请填写学号】"),
-        ("指导教师：", "【请填写指导教师】"),
+        ("学　　号：", "22517079"),
         ("实验对象：", "rqlite v10.10.2（3 节点 Raft 集群）"),
         ("开源仓库：", "https://github.com/b0bo000/rqlite-perf-opt"),
         ("完成日期：", "2026 年 12 月 21 日"),

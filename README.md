@@ -1,7 +1,8 @@
 # rqlite v10.10.2 Distributed Performance Optimization
 
-**学校**：大连理工大学（Dalian University of Technology）  
-**完成人**：李从斌（独立完成，个人贡献 100%）  
+**学校 / 学院**：大连理工大学 软件学院  
+**课程名称**：分布式数据库  
+**完成人**：李从斌（学号：`22517079`，独立完成）  
 **目标系统**：`rqlite v10.10.2`（Go 1.27.5 + HashiCorp Raft v1.8.0 + SQLite 3.55.0 + bbolt v1.5.1）
 
 本项目面向主流开源分布式关系型数据库 **`rqlite v10.10.2`**，在不削弱 Raft 日志落盘持久性（`NoSync=false`）与严格线性一致性的前提下，完整实施了「**负载建模与瓶颈发现 → 在线动态追踪（`pprof` + `runtime/trace`）定位热点 → 4 阶段保安全性内核优化 → 18 场景同窗口消融与 Leader 硬崩溃容灾验证 → 动态追踪前后闭环**」全链路工程研究。
