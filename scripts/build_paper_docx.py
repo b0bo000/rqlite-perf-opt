@@ -346,7 +346,7 @@ def build_paper():
     paf.alignment = WD_ALIGN_PARAGRAPH.CENTER
     paf.paragraph_format.space_before = Pt(0)
     paf.paragraph_format.space_after = Pt(8)
-    raf = paf.add_run("（大连理工大学 软件学院，辽宁 大连 116620；学号：22517079）")
+    raf = paf.add_run("（大连理工大学 软件学院，辽宁 大连 116620；学号：22517079；组长：李从斌，组员：无，单人独立完成）")
     set_font(raf, cn="宋体", en="Times New Roman", size_pt=9.0, color=SUB_INK)
 
     # Chinese Abstract (indented journal abstract style)
@@ -730,7 +730,7 @@ def build_paper():
     pbio.paragraph_format.line_spacing = 1.1
     rb1 = pbio.add_run("作者简介：")
     set_font(rb1, cn="黑体", size_pt=7.9, bold=True, color=INK)
-    rb2 = pbio.add_run("李从斌，大连理工大学软件学院（学号：22517079），本文为《分布式数据库》课程独立完成研究论文，主要关注分布式共识与关系数据库存储引擎性能优化。")
+    rb2 = pbio.add_run("李从斌，大连理工大学软件学院（学号：22517079），本小组共 1 人（组长：李从斌，无其他组员，排序第 1，贡献度 100%），本文为《分布式数据库》课程独立完成研究论文。")
     set_font(rb2, cn="宋体", en="Times New Roman", size_pt=7.9, color=SUB_INK)
 
     doc.save(DOCX_PATH)
